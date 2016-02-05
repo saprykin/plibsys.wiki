@@ -1,5 +1,6 @@
 ## Solaris
-* Versions: **11.3 (x64)**. 
+Configurations
+* Version: **11.3 (x64)**. 
 * Compilers: **GCC 4.8.2 (x86, x64)**, **Oracle Solaris Studio (OSS) 12.4 (x86, x64)**.
 * Status: **Compiled (GCC, OSS)**.
 * Tests: **Passed (GCC)**.
@@ -8,10 +9,11 @@ _Solaris 11_ is available for free download from [Oracle](http://www.oracle.com/
 
 There no _CMake_ and _Boost_ packages in repository, but they can be built from sources using _GCC_. It seems that _OSS 12.4_ still couldn't be used to build the _Boost_ libraries (see [blog post](https://blogs.oracle.com/studiocpp/entry/test) if you want to fight it), so unit tests were not compiled and run for _OSS_ compiler.
 
-By default _GCC_ and _OSS_ compiles x86 binaries so you should explicitly pass `-m64` flag to compilers to produce x64 binaries.
+By default _GCC_ and _OSS_ compile x86 binaries so you should explicitly pass `-m64` flag to compilers to produce x64 binaries.
 
 ## UnixWare
-* Versions: **7.1.4 (x86)**. 
+Configurations
+* Version: **7.1.4 (x86)**. 
 * Compilers: **GCC 2.95 (x86)**.
 * Status: **Not compiled**.
 * Tests: **Not run**.
