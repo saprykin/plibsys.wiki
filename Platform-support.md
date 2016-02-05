@@ -1,15 +1,17 @@
 ## Solaris
 Configurations
 * Version: **11.3 (x64)**. 
-* Compilers: **GCC 4.8.2 (x86, x64)**, **Oracle Solaris Studio (OSS) 12.4 (x86, x64)**.
+* Compilers: **GCC 4.8.2 (x86, x64)**, **Oracle Solaris Studio (OSS) 12.4, 12.5 Beta (x86, x64)**.
 * Status: **Compiled (GCC, OSS)**.
-* Tests: **Passed (GCC)**.
+* Tests: **Passed (GCC, OSS)**.
 
-_Solaris 11_ is available for free download from [Oracle](http://www.oracle.com/technetwork/server-storage/solaris11/downloads/index.html). It comes with _GCC_ in base installation, more packages are available from official [repository](http://pkg.oracle.com/solaris/release/en/index.shtml). Use `pkg add <package_name>` to install any automatically (repository is autoconfigured during the installation). Follow [download instructions](http://www.oracle.com/technetwork/server-storage/solarisstudio/downloads/index.html) to get the latest version of _OSS_.
+_Solaris 11_ is available for free download from [Oracle](http://www.oracle.com/technetwork/server-storage/solaris11/downloads/index.html). It comes with _GCC_ in base installation, more packages are available from official [repository](http://pkg.oracle.com/solaris/release/en/index.shtml). Use `pkg add <package_name>` to install any package automatically (repository is autoconfigured during the system installation). Follow [download instructions](http://www.oracle.com/technetwork/server-storage/solarisstudio/downloads/index.html) to get the latest version of _OSS_.
 
-There no _CMake_ and _Boost_ packages in repository, but they can be built from sources using _GCC_. It seems that _OSS 12.4_ still couldn't be used to build the _Boost_ libraries (see [blog post](https://blogs.oracle.com/studiocpp/entry/test) if you want to fight it), so unit tests were not compiled and run for _OSS_ compiler.
+There are no _CMake_ and _Boost_ packages in the repository, but they can be built from sources using _GCC_. It seems that _OSS 12.4_ still couldn't be used to build all the _Boost_ libraries in easy way (see [blog post](https://blogs.oracle.com/studiocpp/entry/test) if you want to fight it). Take a note that you should pass to _OSS_ the same flags you have used to compile _Boost_.
 
 By default _GCC_ and _OSS_ compile x86 binaries so you should explicitly pass `-m64` flag to compilers to produce x64 binaries.
+
+**Update.** A new version of _OSS_ 12.5 Beta with improved _Boost_ support has beed released. Just follow the configuration instructions from the above given blog post.
 
 ## UnixWare
 Configurations
