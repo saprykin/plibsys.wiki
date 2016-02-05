@@ -1,1 +1,1 @@
-[[OS Support]]
+[[Platform support]]
