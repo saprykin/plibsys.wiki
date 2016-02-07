@@ -16,6 +16,21 @@ Configurations
 
 _DragonFlyBSD_ can be downloaded from the official [page](https://www.dragonflybsd.org/download/). After installation it should be configured for package repository. More information about package management is available [here](https://www.dragonflybsd.org/docs/howtos/HowToDPorts/). Repository contains all required packages (_GCC_, _Clang_, _CMake_ and _Boost_). But for _Clang_ you need to build _Boost_ by yourself.
 
+## AIX
+Configurations
+* **Version:** 7.1 (PPC64be).
+* **Compilers:** GCC 4.6.3 (PPC32, PPC64).
+* **Status:** Compiled (GCC).
+* **Tests:** Passed (GCC).
+
+_AIX_ is a UNIX-like proprietary _IBM_'s operating system. Usually you can get it only with the hardware from _IBM_.
+
+By default _GCC_ compiles PPC32 binaries so you should explicitly pass `-maix64` flag to compiler to produce PPC64 binaries. If you are building a static library you should also pass `-X64` option to the _AIX_ native linker, but for the some reasons _CMake_ puts `CMAKE_STATIC_LINKER_FLAGS` (introduced in 2.8.10) variable in wrong order (it should be passed before `cr` parameters). See [this answer](http://stackoverflow.com/questions/5659225/how-to-set-the-options-for-cmake-ar) to make it work properly.
+
+Single header _Boost_ test framework was used.
+
+More information about compiling programs with _GCC_ on _AIX_ can be found in [this article](http://www.ibm.com/developerworks/aix/library/au-gnu.html). Also lot of useful information regarding _AIX_ development is presented in the free book ["Developing and Porting C and C++ Application on AIX"](http://www.redbooks.ibm.com/redbooks/pdfs/sg245674.pdf).
+
 ## Solaris
 Configurations
 * **Version:** 11.3 (x64).
