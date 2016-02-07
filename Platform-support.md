@@ -56,3 +56,23 @@ Configurations
 Currently _UnixWare_ is distributed by _Xinuos_. _UnixWare_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Compiler is not included in base distribution and can be downloaded with the other software packages from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/uw7/Packages/) repository. I would also recommend you to install at least _bash_, _tar_, _gzip_ and _openssh_ packages to make life a bit easier. Any package (a .pkg file) can be installed using the following command: `pkgadd -d /full/path/to/package all`. _Boost_ library and _CMake_ are not available.
 
 I have failed to build _CMake_ 2.8.x or 3.4.x with _GCC_ 2.95 installed from the _Skunkware_. It also fails to compile a newer version of _GCC_ 3.4.6 for unknown reason (may be _UnixWare_ support was removed from _GCC_ due to [SCO patent battles](https://en.wikipedia.org/wiki/SCO/Linux_controversies)).
+
+## OpenVMS/VAX
+Configurations
+* **Version:** 7.3 (VAXserver 3900).
+* **Compilers:** Compaq C 6.4.
+* **Status:** Not compiled.
+* **Tests:** Not run.
+
+_OpenVMS/VAX_ is a proprietary operating system distributed by _HP_. According to numerous discussions regarding _CMake_ on _OpenVMS_ for now there was no success in bootstrapping _CMake_ on this system. _VAXserver_ 3900 is a 32-bit machine.
+
+[Here](http://saf.bio.caltech.edu/vms_beginners_faq.html#PROC16) is a good FAQ to start working with _OpenVMS_ system.
+
+## OpenVMS/Alpha
+Configurations
+* **Version:** 7.3 (AlphaServer ES40).
+* **Compilers:** Compaq C 6.5.
+* **Status:** Not compiled.
+* **Tests:** Not run.
+
+The same thing as with _OpenVMS/VAX_. AlphaServer ES40 is a 64-bit machine.
