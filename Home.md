@@ -1,1 +1,11 @@
+# Overview
+_PLib_ is a cross-platform system C library with some helpful routines. It's main purpose is to provide operating system abstraction layer for the higher level software. It is designed to be lightweight and memory efficient as well as easy to use. It was tested on a wide range of operating systems, architectures and compilers to deliver as much errorless and robust code as possible.
+
+## Building
+[CMake](https://www.cmake.org) is used throughout the whole configuration and building process. Read more about [[building|Building library]].
+
+## Testing
+[CTest](https://www.cmake.org/Wiki/CMake/Testing_With_CTest) from _CMake_ is used for tests management, while the [Boost](http://www.boost.org/) libraries are used to write unit tests. Read more about [[testing|Building tests]].
+
+## More
 [[Platform support]]
