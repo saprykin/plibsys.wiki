@@ -46,6 +46,8 @@ By default _GCC_ and _OSS_ compile x86 binaries so you should explicitly pass `-
 
 **Update.** A new version of _OSS_ 12.5 Beta with improved _Boost_ support has beed released. Just follow the configuration instructions from the above given blog post.
 
+If you are building static tests with OSS compiler pass `-std=c++03` to C++ compiler flags.
+
 ## UnixWare
 Configurations
 * **Version:** 7.1.4 (x86).
