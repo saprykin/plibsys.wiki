@@ -31,6 +31,8 @@ Single header _Boost_ test framework was used.
 
 More information about compiling programs with _GCC_ on _AIX_ can be found in [this article](http://www.ibm.com/developerworks/aix/library/au-gnu.html). Also lot of useful information regarding _AIX_ development is presented in the free book ["Developing and Porting C and C++ Application on AIX"](http://www.redbooks.ibm.com/redbooks/pdfs/sg245674.pdf).
 
+Use `LIBPATH` variable if `LD_LIBRARY_PATH` is not working ([could happen](http://www-01.ibm.com/support/docview.wss?uid=isg3T1015835) on AIX prior 5.3).
+
 ## Solaris
 Configurations
 * **Version:** 11.3 (x64).
