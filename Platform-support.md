@@ -35,6 +35,23 @@ More information about compiling programs with _GCC_ on _AIX_ can be found in [t
 
 Use `LIBPATH` variable if `LD_LIBRARY_PATH` is not working ([could happen](http://www-01.ibm.com/support/docview.wss?uid=isg3T1015835) on AIX prior 5.3).
 
+## HP-UX
+Configurations
+* **Version:** B.11.31 (IA-64).
+* **Compilers:** GCC 4.2.3 (IA-64/32, IA-64).
+* **Status:** Compiled.
+* **Tests:** Passed.
+
+_HP-UX_ is _Hewlett-Packard_'s (_HP_) enterprise proprietary operating system (UNIX-based). Recent versions run on _Intel_'s _Itanium_ and _HP_'s _PA-RISC 2.0_ architectures. It is not available for download and is only shipped with new hardware or by contracts.
+
+By default _GCC_ compiles _IA-64/32_ binaries so you should explicitly pass `-mlp64` flag to compiler to produce _IA-64_ binaries.
+
+_HP-UX_ has _Adaptive Address Space (AAS)_ technology which affects shared memory exchange between 32-bit and 64-bit processes. Also it seems that due to _AAS_ every single process couldn't attach to the same shared memory segment twice. You can read more about the _AAS_ in an ["Adaptive Address Space"](http://h21007.www2.hp.com/portal/download/files/unprot/Itanium/aas_white_paper.pdf) white papper (PDF).
+
+Single header _Boost_ test framework was used.
+
+Use `SHLIB_PATH` variable if `LD_LIBRARY_PATH` is not working.
+
 ## Solaris
 Configurations
 * **Version:** 11.3 (x64).
