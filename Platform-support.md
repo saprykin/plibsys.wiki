@@ -1,5 +1,5 @@
 ## OS X
-Configurations
+Configuration
 * **Version:** El Capitan (x64).
 * **Compilers:** GCC 5.2.0 (x64), Apple Clang 7.0.2 (x64).
 * **Status:** Compiled (GCC, Apple Clang).
@@ -10,7 +10,7 @@ _Apple Clang_ compiler comes with _Xcode_, all other required packages can be do
 Use `DYLD_LIBRARY_PATH` variable instead of `LD_LIBRARY_PATH`.
 
 ## DragonFlyBSD
-Configurations
+Configuration
 * **Version:** 4.4.1 (x64).
 * **Compilers:** GCC 5.2.1 (x64), Clang 3.7.1 (x64).
 * **Status:** Compiled (GCC, Clang).
@@ -19,7 +19,7 @@ Configurations
 _DragonFlyBSD_ can be downloaded from the official [page](https://www.dragonflybsd.org/download/). After installation it should be configured for package repository. More information about package management is available [here](https://www.dragonflybsd.org/docs/howtos/HowToDPorts/). Repository contains all required packages (_GCC_, _Clang_, _CMake_ and _Boost_). But for _Clang_ you need to build _Boost_ by yourself.
 
 ## AIX
-Configurations
+Configuration
 * **Version:** 7.1 (PPC64be).
 * **Compilers:** GCC 4.6.3 (PPC32, PPC64).
 * **Status:** Compiled (GCC).
@@ -36,15 +36,23 @@ More information about compiling programs with _GCC_ on _AIX_ can be found in [t
 Use `LIBPATH` variable if `LD_LIBRARY_PATH` is not working ([could happen](http://www-01.ibm.com/support/docview.wss?uid=isg3T1015835) on AIX prior 5.3).
 
 ## HP-UX
-Configurations
+Configuration 1
 * **Version:** B.11.31 (IA-64).
 * **Compilers:** GCC 4.2.3 (IA-64/32, IA-64).
 * **Status:** Compiled.
 * **Tests:** Passed.
 
+Configuration 2
+* **Version:** B.11.11 (PA-RISC 2.0).
+* **Compilers:** GCC 4.2.3 (HPPA2.0-32).
+* **Status:** Compiled.
+* **Tests:** Passed.
+
 _HP-UX_ is _Hewlett-Packard_'s (_HP_) enterprise proprietary operating system (UNIX-based). Recent versions run on _Intel_'s _Itanium_ and _HP_'s _PA-RISC 2.0_ architectures. It is not available for download and is only shipped with new hardware or by contracts.
 
-By default _GCC_ compiles _IA-64/32_ binaries so you should explicitly pass `-mlp64` flag to compiler to produce _IA-64_ binaries.
+_GCC_ for _IA64_ by default compiles _IA-64/32_ binaries so you should explicitly pass `-mlp64` flag to compiler to produce _IA-64_ binaries.
+
+_GCC_ for _PA-RISC_ couldn't switch between _ABI_'s so you should have two distinct installed targets for HPPA2.0-32 and _HPPA2.0-64_ architectures.
 
 _HP-UX_ has _Adaptive Address Space (AAS)_ technology which affects shared memory exchange between 32-bit and 64-bit processes. Also it seems that due to _AAS_ every single process couldn't attach to the same shared memory segment twice. You can read more about the _AAS_ in an ["Adaptive Address Space"](http://h21007.www2.hp.com/portal/download/files/unprot/Itanium/aas_white_paper.pdf) white papper (PDF).
 
@@ -53,7 +61,7 @@ Single header _Boost_ test framework was used.
 Use `SHLIB_PATH` variable if `LD_LIBRARY_PATH` is not working.
 
 ## Solaris
-Configurations
+Configuration
 * **Version:** 11.3 (x64).
 * **Compilers:** GCC 4.8.2 (x86, x64), Oracle Solaris Studio (OSS) 12.4, 12.5 Beta (x86, x64).
 * **Status:** Compiled (GCC, OSS).
@@ -70,7 +78,7 @@ By default _GCC_ and _OSS_ compile x86 binaries so you should explicitly pass `-
 If you are building static tests with OSS compiler pass `-std=c++03` to C++ compiler flags.
 
 ## UnixWare
-Configurations
+Configuration
 * **Version:** 7.1.4 (x86).
 * **Compilers:** GCC 2.95 (x86).
 * **Status:** Not compiled.
@@ -81,7 +89,7 @@ Currently _UnixWare_ is distributed by _Xinuos_. _UnixWare_ is a closed-source s
 I have failed to build _CMake_ 2.8.x or 3.4.x with _GCC_ 2.95 installed from the _Skunkware_. It also fails to compile a newer version of _GCC_ 3.4.6 for unknown reason (may be _UnixWare_ support was removed from _GCC_ due to [SCO patent battles](https://en.wikipedia.org/wiki/SCO/Linux_controversies)).
 
 ## OpenVMS/VAX
-Configurations
+Configuration
 * **Version:** 7.3 (VAXserver 3900).
 * **Compilers:** Compaq C 6.4.
 * **Status:** Not compiled.
@@ -92,7 +100,7 @@ _OpenVMS/VAX_ is a proprietary operating system distributed by _HP_. According t
 [Here](http://saf.bio.caltech.edu/vms_beginners_faq.html#PROC16) is a good FAQ to start working with _OpenVMS_ system.
 
 ## OpenVMS/Alpha
-Configurations
+Configuration
 * **Version:** 7.3 (AlphaServer ES40).
 * **Compilers:** Compaq C 6.5.
 * **Status:** Not compiled.
