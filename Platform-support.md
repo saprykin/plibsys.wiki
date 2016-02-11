@@ -7,6 +7,8 @@ Configurations
 
 _Apple Clang_ compiler comes with _Xcode_, all other required packages can be downloaded (or built) using [MacPorts](https://www.macports.org) or [Homebrew](http://www.brew.sh). But probably you need to build _Boost_ by yourself depending on which compiler was used for compiling packages (usually _Apple Clang_ is used by default). Building _Boost_ on _OS X_ using _GCC_ may be a bit tricky due to Apple's linker differences with GNU's one, perhaps [this tip](http://stackoverflow.com/questions/25346443/how-to-install-boost-with-specified-compiler-say-gcc) or [this one](https://svn.boost.org/trac/boost/ticket/9306) will help you to save a time.
 
+Use `DYLD_LIBRARY_PATH` variable instead of `LD_LIBRARY_PATH`.
+
 ## DragonFlyBSD
 Configurations
 * **Version:** 4.4.1 (x64).
