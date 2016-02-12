@@ -7,6 +7,6 @@ This way you need to build _Boost_ libraries or install it from the package on a
 ## Single header
 Sometimes you do not have possibility to build _Boost_ libraries or you have constrained resources on a building host. In that case you can pass to _CMake_ `PLIB_TESTS_STATIC=ON` variable to tell it to use single header variant of the _Boost_ UTF. This way the _Boost_ UTF will be included completely in every test executable, so the compilation process will be rather slow. But as an advantage you do not need _Boost_ anymore after the compilation. Even to run tests.
 
-For a convince a stripped version of _Boost_ 1.60 is shipped with the library. It contains only the necessary files to build static tests.
+For a convince a stripped version of _Boost_ 1.60 is shipped with the library. It contains only the necessary files to build static tests. It also already contains a patch to make build possible on _OpenBSD_.
 
 You can read more about using the _Boost_ UTF on the [documentation page](http://www.boost.org/doc/libs/1_60_0/libs/test/doc/html/boost_test/usage_variants.html).
