@@ -9,6 +9,26 @@ _Apple Clang_ compiler comes with _Xcode_, all other required packages can be do
 
 Use `DYLD_LIBRARY_PATH` variable instead of `LD_LIBRARY_PATH`.
 
+## FreeBSD
+Configuration
+* **Version:** 10.1 (x86).
+* **Compilers:** GCC 4.8.5 (x86), Clang 3.4.1 (x86).
+* **Status:** Compiled (GCC, Clang).
+* **Tests:** Passed (GCC, Clang).
+
+_FreeBSD_ can be downloaded from the official [page](https://www.freebsd.org/where.html). After installation you can use available binary packages or build ports from source to get required software. Read [more](https://www.freebsd.org/doc/handbook/ports.html) about package management on _FreeBSD_. _GCC_, _Clang_ and _Boost_ are all distributed through the packages.
+
+## OpenBSD
+Configuration
+* **Version:** 5.6 (x64).
+* **Compilers:** GCC 4.2.1 (x64), Clang 3.5-trunk (x64).
+* **Status:** Compiled (GCC, Clang).
+* **Tests:** Passed (GCC, Clang).
+
+_OpenBSD_ can be downloaded from the official [page](http://www.openbsd.org/ftp.html). After installation you should manually configure package repository. Read [more](http://www.openbsd.org/faq/faq15.html) about package management on _OpenBSD_. _GCC_, _Clang_ and _Boost_ are all distributed through the packages.
+
+_OpenBSD_ doesn't support multilib configuration so you coudn't build and run _x86_ binaries on _x64_ machine.
+
 ## DragonFlyBSD
 Configuration
 * **Version:** 4.4.1 (x64).
