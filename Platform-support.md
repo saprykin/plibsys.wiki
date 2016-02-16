@@ -1,3 +1,18 @@
+## GNU/Linux
+Configuration
+* **Version:** Debian 8 (x64).
+* **Compilers:** GCC 4.9.2 (x86, x64), Clang 3.4.2 (x86, x64), Intel XE 2016 Update 1 (x64).
+* **Status:** Compiled (GCC, Clang, Intel).
+* **Tests:** Passed (GCC, Clang, Intel).
+
+There a lot of _GNU/Linux_ distributions all around the world, you can choose whatever you want. _Debian_ is used for test builds thanks to its huge packages database and easy-to-use concept. Please refer to documentation of your distribution to obtain information on how to install or build required software.
+
+_Intel_ C/C++ compiler is a part of the [Intel Parallel Studio (XE)](https://software.intel.com/en-us/intel-parallel-studio-xe) which is a commercial software. But you may have a possibillity to [get it for free](https://software.intel.com/en-us/qualify-for-free-software), at least for _GNU/Linux_. On some old distributions you may encounter problems with _Parallel Studio (XE)_ installation due to _wget_ security certificates check for _Intel_'s site. To fix it you can edit an installtaion script and pass `--no-check-certificate` option to _wget_ everywhere in the script. You should also setup `LD_LIBRARY_PATH` variable to make _Intel_ libraries avaialble for dynamic linker to run compiled binaries.
+
+To build _x86_ binaries on a _x64_ host (_GCC_ and _Clang_ only, for _Intel_ compiler you need _x86_ _Parallel Studio (XE)_ version separately) you may need to install additional multilib packages. For example on _Debian_ it is called `g++-multilib`. After that you should pass `-m32` option to the compilers.
+
+**Note.** It seems that default _Clang_ 3.5.0 package in _Debian_ repository has a bug with int-char type cast. Use _Clang_ 3.4.2 instead.
+
 ## OS X
 Configuration
 * **Version:** El Capitan (x64).
