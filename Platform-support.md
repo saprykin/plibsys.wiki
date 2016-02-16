@@ -18,6 +18,15 @@ Configuration
 
 _FreeBSD_ can be downloaded from the official [page](https://www.freebsd.org/where.html). After installation you can use available binary packages or build ports from source to get required software. Read [more](https://www.freebsd.org/doc/handbook/ports.html) about package management on _FreeBSD_. _GCC_, _Clang_ and _Boost_ are all distributed through the packages.
 
+## NetBSD
+Configuration
+* **Version:** 7.0 (x64).
+* **Compilers:** GCC 4.8.4 (x86, x64), Clang 3.6.2 (x86, x64).
+* **Status:** Compiled (GCC, Clang).
+* **Tests:** Passed (GCC, Clang).
+
+_NetBSD_ can be downloaded from the official [page](https://www.netbsd.org/releases/). After installation you can configure repository for [pkksrc](https://www.netbsd.org/docs/pkgsrc/using.html) with binary and source based packages to get required software. Read [more](https://www.netbsd.org/docs/pkgsrc/) about package management on _NetBSD_. _GCC_, _Clang_ and _Boost_ are all distributed through the packages.
+
 ## OpenBSD
 Configuration
 * **Version:** 5.6 (x64).
@@ -49,8 +58,6 @@ _AIX_ is a UNIX-like proprietary _IBM_'s operating system. Usually you can get i
 
 By default _GCC_ compiles PPC32 binaries so you should explicitly pass `-maix64` flag to compiler to produce PPC64 binaries. If you are building a static library you should also pass `-X64` option to the _AIX_ native linker, but for the some reasons _CMake_ puts `CMAKE_STATIC_LINKER_FLAGS` (introduced in 2.8.10) variable in wrong order (it should be passed before `cr` parameters). See [this answer](http://stackoverflow.com/questions/5659225/how-to-set-the-options-for-cmake-ar) to make it work properly.
 
-Single header _Boost_ test framework was used.
-
 More information about compiling programs with _GCC_ on _AIX_ can be found in [this article](http://www.ibm.com/developerworks/aix/library/au-gnu.html). Also lot of useful information regarding _AIX_ development is presented in the free book ["Developing and Porting C and C++ Application on AIX"](http://www.redbooks.ibm.com/redbooks/pdfs/sg245674.pdf).
 
 Use `LIBPATH` variable if `LD_LIBRARY_PATH` is not working ([could happen](http://www-01.ibm.com/support/docview.wss?uid=isg3T1015835) on AIX prior 5.3).
@@ -75,8 +82,6 @@ _GCC_ for _IA64_ by default compiles _IA-64/32_ binaries so you should explicitl
 _GCC_ for _PA-RISC_ couldn't switch between _ABI_'s so you should have two distinct installed targets for HPPA2.0-32 and _HPPA2.0-64_ architectures.
 
 _HP-UX_ has _Adaptive Address Space (AAS)_ technology which affects shared memory exchange between 32-bit and 64-bit processes. Also it seems that due to _AAS_ every single process couldn't attach to the same shared memory segment twice. You can read more about the _AAS_ in an ["Adaptive Address Space"](http://h21007.www2.hp.com/portal/download/files/unprot/Itanium/aas_white_paper.pdf) white papper (PDF).
-
-Single header _Boost_ test framework was used.
 
 Use `SHLIB_PATH` variable if `LD_LIBRARY_PATH` is not working.
 
