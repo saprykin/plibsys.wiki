@@ -9,4 +9,6 @@ Sometimes you do not have possibility to build _Boost_ libraries or you have con
 
 For a convince a stripped version of _Boost_ 1.60 is shipped with the library. It contains only the necessary files to build static tests. It also already contains a patch to make build possible on _OpenBSD_.
 
+If you are using old compilers (i.e. _GCC_ pre-4.2.x) it is probably better to use the older versions of _Boost_ around 1.40.
+
 You can read more about using the _Boost_ UTF on the [documentation page](http://www.boost.org/doc/libs/1_60_0/libs/test/doc/html/boost_test/usage_variants.html).
