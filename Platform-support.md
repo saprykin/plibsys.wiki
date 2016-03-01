@@ -14,11 +14,17 @@ To build _x86_ binaries on a _x64_ host (_GCC_ and _Clang_ only, for _Intel_ com
 **Note.** It seems that default _Clang_ 3.5.0 package in _Debian_ repository has a bug with int-char type cast. Use _Clang_ 3.4.2 instead.
 
 ## OS X
-Configuration
-* **Version:** El Capitan (x64).
+Configuration 1
+* **Version:** El Capitan 10.11.3 (x64).
 * **Compilers:** GCC 5.2.0 (x64), Apple Clang 7.0.2 (x64).
 * **Status:** Compiled (GCC, Apple Clang).
 * **Tests:** Passed (GCC, Apple Clang).
+
+Configuration 2
+* **Version:** Leopard 10.5.8 (PPC32be).
+* **Compilers:** Apple GCC 4.2.1 (PPC32)
+* **Status:** Compiled.
+* **Tests:** Passed.
 
 _Apple Clang_ compiler comes with _Xcode_, all other required packages can be downloaded (or built) using [MacPorts](https://www.macports.org) or [Homebrew](http://www.brew.sh). But probably you need to build _Boost_ by yourself depending on which compiler was used for compiling packages (usually _Apple Clang_ is used by default). Building _Boost_ on _OS X_ using _GCC_ may be a bit tricky due to Apple's linker differences with GNU's one, perhaps [this tip](http://stackoverflow.com/questions/25346443/how-to-install-boost-with-specified-compiler-say-gcc) or [this one](https://svn.boost.org/trac/boost/ticket/9306) will help you to save a time.
 
