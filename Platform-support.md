@@ -147,9 +147,26 @@ Configuration
 * **Status:** Not compiled.
 * **Tests:** Not run.
 
-Currently _UnixWare_ is distributed by _Xinuos_. _UnixWare_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Compiler is not included in base distribution and can be downloaded with the other software packages from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/uw7/Packages/) repository. I would also recommend you to install at least _bash_, _tar_, _gzip_ and _openssh_ packages to make life a bit easier. Any package (a .pkg file) can be installed using the following command: `pkgadd -d /full/path/to/package all`. _Boost_ library and _CMake_ are not available.
+Currently _UnixWare_ is distributed by _Xinuos_, developed by _Novell_ and _SCO_. _UnixWare_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Lot of additional software packages are available from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/uw7/Packages/) repository. I would recommend you to install at least _bash_, _tar_, _gzip_ and _openssh_ packages to make life a bit easier. Any package (a .pkg file) can be installed using the following command: `pkgadd -d /full/path/to/package all`. _Boost_ library and _CMake_ are not available.
 
-I have failed to build _CMake_ 2.8.x or 3.4.x with _GCC_ 2.95 installed from the _Skunkware_. It also fails to compile a newer version of _GCC_ 3.4.6 for unknown reason (may be _UnixWare_ support was removed from _GCC_ due to [SCO patent battles](https://en.wikipedia.org/wiki/SCO/Linux_controversies)).
+According to [this article](http://osr507doc.sco.com/en/DevSysoview/Ccompil.html) there are three ways to develop software under the _UnixWare_ and _SCO_ _OpenServer_:
+* SCO OpenServer Development System: native C/C++ development system for _SCO_ _OpenServer_ only.
+* UnixWare and OpenServer Development Kit (UDK, or UODK): universal C/C++ development system for both _UnixWare_ and _OpenServer_.
+* GNU development tools: well-known _GCC_ compiler and related tools.
+_UnixWare_ is shipped with its own optimizing C Compilation System (CCS), but it lacks C++ compiler we are also need. The first two options require license from _SCO_ which can be quite expensive. You should contact _SCO_ (or _Xinuos_ now) or one its reseller to obtain a copy of _UDK_. Thus we have only one free option which is to use the _GCC_. Version 2.95.2 is available in the _Skunkware_ and should be installed.
+
+First of all, we need working _CMake_. Last version which can be built without the black magic is 2.8.10.2 (newer 2.8.x versions lead _GCC_ to crashes during bootstrap process). The building process is a bit tricky, so you should carefully follow the steps.
+* In system header `/usr/include/unistd.h` comment out `exit()` declaration which has C++ linkage): it would be messed up with C-styled one.
+* Since we are using native dynamic linker, we should merry it with _GCC_. Set `LDFLAGS` environment variable
+to `-Wl,-z,nodefs`.
+* Setup _GCC_ environment variables explicitly: set `CC` to `/usr/local/bin/gcc`, `CXX` to `/usr/local/bin/g++`, `CPP` to `/usr/local/bin/cpp`.
+* We also need to tell that _GCC_ is _C99_ compliant. Set `CFLAGS` and `CXXFLAGS` environment variables to `-D__STDC__ -D__STDC_VERSION__=199901L`.
+* Go to _CMake_ root directory and edit `Modules/Platforms/UnixWare.cmake` file: you need to replace `-K PIC` arguments to `-fPIC` because we will be using _CMake_ with _GCC_, not with bundled C compiler.
+* Run _CMake_ bootstrap process with `./bootstrap` command.
+* After bootstrapping edit `Utilities/cmlibarchive/config` file. We need to comment out `HAVE_FSTATAT` and `HAVE_FUTIMENS` definitions since _UnixWare_ doesn't have them, but it seems that _CMake_ finds them in `glibc` library.
+* Now you can compile _CMake_ with `make` command and after that build installation packages with `make package` command.
+
+I have failed to build a newer version of _GCC_ 3.4.6 for unknown reason (may be _UnixWare_ support was removed from _GCC_ due to [SCO patent battles](https://en.wikipedia.org/wiki/SCO/Linux_controversies)).
 
 ## OpenVMS/VAX
 Configuration
