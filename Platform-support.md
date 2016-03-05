@@ -155,24 +155,24 @@ According to [this article](http://osr507doc.sco.com/en/DevSysoview/Ccompil.html
 * GNU development tools: well-known _GCC_ compiler and related tools.
 _UnixWare_ is shipped with its own optimizing C Compilation System (CCS), but it lacks C++ compiler we are also need. The first two options require license from _SCO_ which can be quite expensive. You should contact _SCO_ (or _Xinuos_ now) or one its reseller to obtain a copy of _UDK_. Thus we have only one free option which is to use the _GCC_. Version 2.95.2 is available in the _Skunkware_ and should be installed.
 
-First of all, we need working _CMake_. Last version which can be built without the black magic is 2.8.10.2 (newer 2.8.x versions lead _GCC_ to crashes during bootstrap process). The building process is a bit tricky, so you should carefully follow the steps.
+First of all, we need _GNU_ assembler and linker because native friends have some bugs and not working as expected.
+* Install latest `make` utility package from _Skunkware_ (it should be version 3.79.1).
+* Download and unpack _GNU_ [binutils](http://ftp.gnu.org/gnu/binutils/), I have used version 2.14. Build and install it using installed `make` version, the process is fast and straight forward.
+* You need to replace native `as` and `ld` utilities: rename them in `/usr/bin` and `/usr/ccs/bin`, then prepend _binutils_ installation binary directory to the `PATH` environment variable.
+
+Now we can prepare working _CMake_. I have picked up version 2.8.12.2 (maybe 3.x branch can be also compiled, I haven't checked). The building process is a bit tricky, so you should carefully follow the steps.
 * In system header `/usr/include/unistd.h` comment out `exit()` declaration which has C++ linkage): it would be messed up with C-styled one.
 * You need to place proper `/usr/include/elf.h` header file instead of the system one which lacks several structures and definitions. You can take proper file from the [glibc](http://sourceware.org/git/?p=glibc.git;a=blob_plain;f=elf/elf.h).
-* Since we are using native dynamic linker, we should merry it with _GCC_. Set `LDFLAGS` environment variable
-to `-Wl,-z,nodefs`.
 * Setup _GCC_ environment variables explicitly: set `CC` to `/usr/local/bin/gcc`, `CXX` to `/usr/local/bin/g++`, `CPP` to `/usr/local/bin/cpp`.
 * We also need to tell that _GCC_ is _C99_ compliant. Set `CFLAGS` and `CXXFLAGS` environment variables to `-D__STDC__ -D__STDC_VERSION__=199901L`.
-* Go to _CMake_ root directory and edit `Modules/Platforms/UnixWare.cmake` file: you need to replace `-K PIC` arguments to `-fPIC` because we will be using _CMake_ with _GCC_, not with bundled C compiler.
+* Go to _CMake_ root directory and edit `Modules/Platforms/UnixWare.cmake` file: you need to replace `-K PIC` arguments to `-fPIC` because we will be using _CMake_ with _GCC_, not with bundled C compiler. Also remove `-Wl,-Bexport` linker flag since now we are using _GNU_ linker.
 * Run _CMake_ bootstrap process with `./bootstrap` command.
-* After bootstrapping edit `Utilities/cmlibarchive/config` file. We need to comment out `HAVE_FSTATAT` and `HAVE_FUTIMENS` definitions since _UnixWare_ doesn't have them, but it seems that _CMake_ finds them in `glibc` library.
 * Now you can compile _CMake_ with `make` command and after that build installation packages with `make package` command.
 
 Additional references:
 * [C and C++ compilers](http://osr507doc.sco.com/en/DevSysoview/Ccompil.html)
 * [Skunkware development tools](http://www.sco.com/skunkware/devtools/)
 * [Porting SCO OpenServer 5 Applications to SCO OpenServer 6](http://sco.com/support/docs/openserver/600/porting/portfrom507.html)
-
-I have failed to build a newer version of _GCC_ 3.4.6 for unknown reason (may be _UnixWare_ support was removed from _GCC_ due to [SCO patent battles](https://en.wikipedia.org/wiki/SCO/Linux_controversies)).
 
 ## OpenVMS/VAX
 Configuration
