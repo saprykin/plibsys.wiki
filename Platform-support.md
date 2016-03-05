@@ -157,6 +157,7 @@ _UnixWare_ is shipped with its own optimizing C Compilation System (CCS), but it
 
 First of all, we need working _CMake_. Last version which can be built without the black magic is 2.8.10.2 (newer 2.8.x versions lead _GCC_ to crashes during bootstrap process). The building process is a bit tricky, so you should carefully follow the steps.
 * In system header `/usr/include/unistd.h` comment out `exit()` declaration which has C++ linkage): it would be messed up with C-styled one.
+* You need to place proper `/usr/include/elf.h` header file instead of the system one which lacks several structures and definitions. You can take proper file from the [glibc](http://sourceware.org/git/?p=glibc.git;a=blob_plain;f=elf/elf.h).
 * Since we are using native dynamic linker, we should merry it with _GCC_. Set `LDFLAGS` environment variable
 to `-Wl,-z,nodefs`.
 * Setup _GCC_ environment variables explicitly: set `CC` to `/usr/local/bin/gcc`, `CXX` to `/usr/local/bin/g++`, `CPP` to `/usr/local/bin/cpp`.
