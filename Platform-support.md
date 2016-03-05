@@ -143,9 +143,9 @@ If you experience problems with certificates while using SSL-encrypted web proto
 ## UnixWare
 Configuration
 * **Version:** 7.1.4 (x86).
-* **Compilers:** GCC 2.95 (x86).
-* **Status:** Not compiled.
-* **Tests:** Not run.
+* **Compilers:** GCC 2.95.3 (x86).
+* **Status:** Compiled.
+* **Tests:** Passed.
 
 Currently _UnixWare_ is distributed by _Xinuos_, developed by _Novell_ and _SCO_. _UnixWare_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Lot of additional software packages are available from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/uw7/Packages/) repository. I would recommend you to install at least _bash_, _tar_, _gzip_ and _openssh_ packages to make life a bit easier. Any package (a .pkg file) can be installed using the following command: `pkgadd -d /full/path/to/package all`. _Boost_ library and _CMake_ are not available.
 
@@ -154,6 +154,8 @@ According to [this article](http://osr507doc.sco.com/en/DevSysoview/Ccompil.html
 * UnixWare and OpenServer Development Kit (UDK, or UODK): universal C/C++ development system for both _UnixWare_ and _OpenServer_.
 * GNU development tools: well-known _GCC_ compiler and related tools.
 _UnixWare_ is shipped with its own optimizing C Compilation System (CCS), but it lacks C++ compiler we are also need. The first two options require license from _SCO_ which can be quite expensive. You should contact _SCO_ (or _Xinuos_ now) or one its reseller to obtain a copy of _UDK_. Thus we have only one free option which is to use the _GCC_. Version 2.95.2 is available in the _Skunkware_ and should be installed.
+
+Please note that it is recommended to use `bash` for building, especially for _GCC_.
 
 First of all, we need _GNU_ assembler and linker because native friends have some bugs and not working as expected.
 * Install latest `make` utility package from _Skunkware_ (it should be version 3.79.1).
@@ -168,6 +170,15 @@ Now we can prepare working _CMake_. I have picked up version 2.8.12.2 (maybe 3.x
 * Go to _CMake_ root directory and edit `Modules/Platforms/UnixWare.cmake` file: you need to replace `-K PIC` arguments to `-fPIC` because we will be using _CMake_ with _GCC_, not with bundled C compiler. Also remove `-Wl,-Bexport` linker flag since now we are using _GNU_ linker.
 * Run _CMake_ bootstrap process with `./bootstrap` command.
 * Now you can compile _CMake_ with `make` command and after that build installation packages with `make package` command.
+
+From now you can use _CMake_ to build working library without _Boost_ tests. To build _Boost_ along with the tests you need at least _GCC_ 2.95.3. Building _GCC_ 2.95.3 is quite easy.
+* Install `bison` from _Skunkware_.
+* Download and unpack [GCC 2.95.3](https://ftp.gnu.org/gnu/gcc/).
+* Set `CFLAGS` and `CXXFLAGS` environment variables to `/usr/local/include/g++-3` because system itself lacks some required headers.
+* Configure _GCC_: `./configure --enable-threads=posix --with-gnu-as --with-gnu-ld`. You can also pass required `--prefix-path`.
+* Run building with `make bootstrap` command. Here and below use `make` utility installed from _Skunkware_.
+* During the building process you can get errors about some functions redefinitions (like `abs`) in new _GCC_'s headers. Just comment them out (in the building tree) and re-run building.
+* Install new _GCC_ with `make install` command.
 
 Additional references:
 * [C and C++ compilers](http://osr507doc.sco.com/en/DevSysoview/Ccompil.html)
