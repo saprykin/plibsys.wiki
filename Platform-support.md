@@ -167,6 +167,11 @@ to `-Wl,-z,nodefs`.
 * After bootstrapping edit `Utilities/cmlibarchive/config` file. We need to comment out `HAVE_FSTATAT` and `HAVE_FUTIMENS` definitions since _UnixWare_ doesn't have them, but it seems that _CMake_ finds them in `glibc` library.
 * Now you can compile _CMake_ with `make` command and after that build installation packages with `make package` command.
 
+Additional references:
+* [C and C++ compilers](http://osr507doc.sco.com/en/DevSysoview/Ccompil.html)
+* [Skunkware development tools](http://www.sco.com/skunkware/devtools/)
+* [Porting SCO OpenServer 5 Applications to SCO OpenServer 6](http://sco.com/support/docs/openserver/600/porting/portfrom507.html)
+
 I have failed to build a newer version of _GCC_ 3.4.6 for unknown reason (may be _UnixWare_ support was removed from _GCC_ due to [SCO patent battles](https://en.wikipedia.org/wiki/SCO/Linux_controversies)).
 
 ## OpenVMS/VAX
