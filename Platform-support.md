@@ -147,7 +147,11 @@ Configuration
 * **Status:** Compiled.
 * **Tests:** Passed.
 
-Currently _UnixWare_ is distributed by _Xinuos_, developed by _Novell_ and _SCO_. _UnixWare_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Lot of additional software packages are available from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/uw7/Packages/) repository. I would recommend you to install at least _bash_, _tar_, _gzip_ and _openssh_ packages to make life a bit easier. Any package (a .pkg file) can be installed using the following command: `pkgadd -d /full/path/to/package all`. _Boost_ library and _CMake_ are not available.
+Currently _UnixWare_ is distributed by _Xinuos_, developed by _Novell_ and _SCO_. _UnixWare_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Lot of additional software packages are available from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/uw7/Packages/) repository. I would recommend you to install at least _bash_, _tar_, _gzip_ and _openssh_ packages to make life a bit easier. _Boost_ library and _CMake_ are not available.
+
+Quick tips for the package management:
+* To install a package (a .pkg file) use the following command: `pkgadd -d /full/path/to/package all`.
+* To remove a package use the following command: `pkgrm <package_name>`.
 
 According to [this article](http://osr507doc.sco.com/en/DevSysoview/Ccompil.html) there are three ways to develop software under the _UnixWare_ and _SCO_ _OpenServer_:
 * SCO OpenServer Development System: native C/C++ development system for _SCO_ _OpenServer_ only.
@@ -175,7 +179,7 @@ From now you can use _CMake_ to build working library without _Boost_ tests. To 
 * Install `bison` from _Skunkware_.
 * Download and unpack [GCC 2.95.3](https://ftp.gnu.org/gnu/gcc/).
 * Set `CFLAGS` and `CXXFLAGS` environment variables to `/usr/local/include/g++-3` because system itself lacks some required headers.
-* Configure _GCC_: `./configure --enable-threads=posix --with-gnu-as --with-gnu-ld`. You can also pass required `--prefix-path`.
+* Configure _GCC_: `./configure --enable-threads=posix --with-gnu-as --with-gnu-ld`. You can also pass required `--prefix`.
 * Run building with `make bootstrap` command. Here and below use `make` utility installed from _Skunkware_.
 * During the building process you can get errors about some functions redefinitions (like `abs`) in new _GCC_'s headers. Just comment them out (in the building tree) and re-run building.
 * Install new _GCC_ with `make install` command.
@@ -183,6 +187,7 @@ From now you can use _CMake_ to build working library without _Boost_ tests. To 
 Additional references:
 * [C and C++ compilers](http://osr507doc.sco.com/en/DevSysoview/Ccompil.html)
 * [Skunkware development tools](http://www.sco.com/skunkware/devtools/)
+* [Skunkware FAQ](http://www.sco.com/skunkware/faq.html)
 * [Porting SCO OpenServer 5 Applications to SCO OpenServer 6](http://sco.com/support/docs/openserver/600/porting/portfrom507.html)
 
 ## OpenVMS/VAX
