@@ -153,11 +153,11 @@ Quick tips for the package management:
 * To install a package (a .pkg file) use the following command: `pkgadd -d /full/path/to/package all`.
 * To remove a package use the following command: `pkgrm <package_name>`.
 
-According to [this article](http://osr507doc.sco.com/en/DevSysoview/Ccompil.html) there are three ways to develop software under the _UnixWare_ and _SCO_ _OpenServer_:
-* SCO OpenServer Development System: native C/C++ development system for _SCO_ _OpenServer_ only.
-* UnixWare and OpenServer Development Kit (UDK, or UODK): universal C/C++ development system for both _UnixWare_ and _OpenServer_.
+Generally speaking there are two ways to develop software under the _UnixWare_:
+* UnixWare and OpenServer Development Kit (UDK, or UODK): universal C/C++ development system for both _UnixWare_ and _OpenServer_. On older 2.x versions of _UnixWare_ it was also named as _C/C++ Compilation System_ (CCS).
 * GNU development tools: well-known _GCC_ compiler and related tools.
-_UnixWare_ is shipped with its own optimizing C Compilation System (CCS), but it lacks C++ compiler we are also need. The first two options require license from _SCO_ which can be quite expensive. You should contact _SCO_ (or _Xinuos_ now) or one its reseller to obtain a copy of _UDK_. Thus we have only one free option which is to use the _GCC_. Version 2.95.2 is available in the _Skunkware_ and should be installed.
+
+_UnixWare_ is shipped with its own optimizing CCS, but it lacks C++ compiler we are also need. The _UDK_ requires license from _SCO_ which can be quite expensive. You should contact _SCO_ (or _Xinuos_ now) or one its reseller to obtain a copy of _UDK_. Thus we have only one free option which is to use the _GCC_. Version 2.95.2 is available in the _Skunkware_ and should be installed.
 
 Please note that it is recommended to use `bash` for building, especially for _GCC_.
 
@@ -185,10 +185,29 @@ From now you can use _CMake_ to build working library without _Boost_ tests. To 
 * Install new _GCC_ with `make install` command.
 
 Additional references:
-* [C and C++ compilers](http://osr507doc.sco.com/en/DevSysoview/Ccompil.html)
+* [About UDK features](http://www.sco.com/developers/products/udk.html)
 * [Skunkware development tools](http://www.sco.com/skunkware/devtools/)
 * [Skunkware FAQ](http://www.sco.com/skunkware/faq.html)
-* [Porting SCO OpenServer 5 Applications to SCO OpenServer 6](http://sco.com/support/docs/openserver/600/porting/portfrom507.html)
+* [Skunkware release notes](http://www.sco.com/skunkware/relnotes.html)
+* [UnixWare 7 announcement](http://www.informatica.co.cr/unix/research/1998/0310.htm)
+
+## SCO OpenServer 5
+Configuration
+* **Version:** 5.0.7 (x86).
+* **Compilers:** GCCC 2.95.3.
+* **Status:** Not compiled.
+* **Tests:** Not run.
+
+Additional references:
+* [Latest updates](ftp://ftp.sco.com/pub/openserver5/507/)
+* [C and C++ compilers](http://osr507doc.sco.com/en/DevSysoview/Ccompil.html)
+* [About UDK features](http://www.sco.com/developers/products/udk.html)
+* [Skunkware development tools](http://www.sco.com/skunkware/devtools/)
+* [Skunkware FAQ](http://www.sco.com/skunkware/faq.html)
+* [Skunkware release notes](http://www.sco.com/skunkware/relnotes.html)
+* [Supplement CD 5](ftp://ftp.sco.com/pub/openserver5/507/iso/osr507suppcd5/)
+* [GNU development tools](ftp://ftp.sco.com/pub/openserver5/507/opensrc/gnutools-5.0.7Kj/)
+* [FSU-threads](ftp://ftp2.sco.com/pub/skunkware/osr5/libraries/pthreads/)
 
 ## OpenVMS/VAX
 Configuration
