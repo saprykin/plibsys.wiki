@@ -1,3 +1,31 @@
+## Windows
+Configuration 1
+* **Version:** Windows 7 SP1 (x64).
+* **Compilers:** MinGW GCC 5.3.0 (x86, x64).
+* **Status:** Compiled.
+* **Tests:** Passed.
+
+Configuration 2
+* **Version:** Windows 7 SP1 (x64).
+* **Compilers:** Visual Studio (VS) 2012 (x86, x64), Visual Studio 2015 (x86, x64)
+* **Status:** Compiled (VS2012, VS2015).
+* **Tests:** Passed (VS2012, VS2015).
+
+[MinGW-W64](http://mingw-w64.org/doku.php) is an advance of the original [MinGW](http://www.mingw.org) project to provide _GCC_ support on _Windows_ including 64-bit API. It has easy-to-use online installer where you can select all required packages. You should have no problems with compilation using _MinGW-W64_.
+
+Using _Visual Studio_ is really easy: run _CMake_, choose required solution generator, run it and open generated solution in _Visual Studio_.
+
+## Cygwin
+Configuration
+* **Version:** Windows 7 SP1 (x64).
+* **Compilers:** GCC 5.3.0 (x86, x64).
+* **Status:** Compiled.
+* **Tests:** Passed.
+
+[Cygwin](https://cygwin.com/install.html) is some sort of _UNIX_ API emulation under the _Windows_ so you do not need to modify existing UNIX-driven code. It has easy-to-use online installer with all required packages (including _CMake_ and _Boost_). If you need to add more packages after installation re-run the installer again and check required packages.
+
+You need to install _cygrunsrv_ package in order to emulate _IPC_ related API. After package installation run `cygserver-config` to initialize configuration file and then `net start cygserver` or `cygrunsrv -S cygserver`.
+
 ## GNU/Linux
 Configuration
 * **Version:** Debian 8 (x64).
@@ -183,6 +211,8 @@ From now you can use _CMake_ to build working library without _Boost_ tests. To 
 * Run building with `make bootstrap` command. Here and below use `make` utility installed from _Skunkware_.
 * During the building process you can get errors about some functions redefinitions (like `abs`) in new _GCC_'s headers. Just comment them out (in the building tree) and re-run building.
 * Install new _GCC_ with `make install` command.
+
+You can use _Boost_ 1.34.1 (use static tests option, I haven't tried to build the whole _Boost_) for the tests. Also pass `-ftemplate-depth-30` to C++ compiler flags.
 
 Additional references:
 * [About UDK features](http://www.sco.com/developers/products/udk.html)
