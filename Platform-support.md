@@ -211,6 +211,7 @@ From now you can use _CMake_ to build working library without _Boost_ tests. To 
 * Run building with `make bootstrap` command. Here and below use `make` utility installed from _Skunkware_.
 * During the building process you can get errors about some functions redefinitions (like `abs`) in new _GCC_'s headers. Just comment them out (in the building tree) and re-run building.
 * Install new _GCC_ with `make install` command.
+* Fix `<prefix>/lib/gcc-lib/i686-UnixWare*-sysv5/2.95.3/include/syslimits.h` header: append `LL` suffix to `LLONG_MAX` constant value and `ULL` to `ULLONG_MAX`.
 
 You can use _Boost_ 1.34.1 (use static tests option, I haven't tried to build the whole _Boost_) for the tests. Also pass `-ftemplate-depth-30` to C++ compiler flags.
 
