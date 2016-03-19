@@ -11,9 +11,19 @@ Configuration 2
 * **Status:** Compiled (VS2012, VS2015).
 * **Tests:** Passed (VS2012, VS2015).
 
+Configuration 3
+* **Version:** Windows XP SP3 (x86).
+* **Compilers:** Open Watcom 1.9 (x86), Borland 5.82 (x86).
+* **Status:** Compiled (Open Watcom, Borland).
+* **Tests:** Not run (Open Watcom), Passed (Borland).
+
 [MinGW-W64](http://mingw-w64.org/doku.php) is an advance of the original [MinGW](http://www.mingw.org) project to provide _GCC_ support on _Windows_ including 64-bit API. It has easy-to-use online installer where you can select all required packages. You should have no problems with compilation using _MinGW-W64_.
 
 Using _Visual Studio_ is really easy: run _CMake_, choose required solution generator, run it and open generated solution in _Visual Studio_.
+
+[Open Watcom](http://www.openwatcom.org) is an open source compiler with cross-compiling support. It is [not officially supported](https://svn.boost.org/trac/boost/ticket/718) by _Boost_ so I'm not able to run tests though the library itself compiles fine.
+
+[Borland C++](https://en.wikipedia.org/wiki/Borland_C%2B%2B) is a compiler developed by [Borland](https://en.wikipedia.org/wiki/Borland) and [CodeGear](https://en.wikipedia.org/wiki/CodeGear). Now it is developed by [Embarcadero](https://en.wikipedia.org/wiki/Embarcadero_Technologies). I do not recommend you to use versions prior 5.7 (_Borland C++ Builder 2006_) because they have brain-damaged socket subsystem implementation which is not fully compatible with _WinSock2_ behavior. Those old versions are not fully supported by _Boost_.
 
 ## Cygwin
 Configuration
