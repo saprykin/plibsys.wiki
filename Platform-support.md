@@ -1,25 +1,19 @@
 ## Windows
 Configuration 1
 * **Version:** Windows 7 SP1 (x64).
-* **Compilers:** MinGW GCC 5.3.0 (x86, x64).
-* **Status:** Compiled.
-* **Tests:** Passed.
+* **Compilers:** MinGW GCC 5.3.0 (x86, x64), Intel XE 2013 (x86, x64), Visual Studio (VS) 2012 (x86, x64), Visual Studio 2015 (x86, x64).
+* **Status:** Compiled (MinGW, Intel, VS2012, VS2015).
+* **Tests:** Passed (MinGW, Intel, VS2012, VS2015).
 
 Configuration 2
-* **Version:** Windows 7 SP1 (x64).
-* **Compilers:** Visual Studio (VS) 2012 (x86, x64), Visual Studio 2015 (x86, x64)
-* **Status:** Compiled (VS2012, VS2015).
-* **Tests:** Passed (VS2012, VS2015).
-
-Configuration 3
 * **Version:** Windows XP SP3 (x86).
-* **Compilers:** Open Watcom 1.9 (x86), Borland 5.82 (x86).
-* **Status:** Compiled (Open Watcom, Borland).
-* **Tests:** Not run (Open Watcom), Passed (Borland).
+* **Compilers:** Open Watcom 1.9 (x86), Borland 5.82 (x86), VS2010 (x86).
+* **Status:** Compiled (Open Watcom, Borland, VS2010).
+* **Tests:** Not run (Open Watcom), Passed (Borland, VS2010).
 
 [MinGW-W64](http://mingw-w64.org/doku.php) is an advance of the original [MinGW](http://www.mingw.org) project to provide _GCC_ support on _Windows_ including 64-bit API. It has easy-to-use online installer where you can select all required packages. You should have no problems with compilation using _MinGW-W64_.
 
-Using _Visual Studio_ is really easy: run _CMake_, choose required solution generator, run it and open generated solution in _Visual Studio_.
+Using _Visual Studio_ is really easy: run _CMake_, choose required solution generator, run it and open generated solution in _Visual Studio_. If you are building on old _Windows_ versions (i.e. _Windows XP_) you may need to pass `_WIN32_WINNT` and `NTDDI_VERSION` constants to compiler flags to disable unsupported APIs. This is especially important if you are using newer _SDKs_ (i.e. 7.0a). Also take attention that you must define `NTDDI_VERSION` properly or it fails to work: in most cases it should be the same as `_WIN32_WINNT` plus four zeros. I have also encountered situations when _SDK_'s headers were broken, i.e. unsupported APIs were not wrapped with conditional checking for target _Windows_ versions. You can read more about using _Windows_ headers on [MSDN](https://msdn.microsoft.com/ru-ru/library/windows/desktop/aa383745(v=vs.85).aspx).
 
 [Open Watcom](http://www.openwatcom.org) is an open source compiler with cross-compiling support. It is [not officially supported](https://svn.boost.org/trac/boost/ticket/718) by _Boost_ so I'm not able to run tests though the library itself compiles fine.
 
