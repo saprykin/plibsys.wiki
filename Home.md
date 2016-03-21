@@ -7,5 +7,5 @@ _PLib_ is a cross-platform system C library with some helpful routines. Its main
 ## Testing
 [CTest](https://www.cmake.org/Wiki/CMake/Testing_With_CTest) from _CMake_ is used for tests management, while the [Boost](http://www.boost.org/) libraries are used to write unit tests. Read more about [[testing|Building tests]].
 
-## More
-[[Platform support]]
+## Platforms
+You can easily create [[custom platforms|Custom platform]] and modify existing for additional tuning and porting. Read more about [[supported platforms|Platform support]].
