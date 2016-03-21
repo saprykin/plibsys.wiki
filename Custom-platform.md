@@ -1,0 +1,44 @@
+# Custom platform
+In some cases you may need to create a custom platform (_OS_ + compiler) or tune an existing one. All platform configuration files are located in the `platforms` subdirectory. _CMake_ configuration script forms platform name using `<os>-<compiler>` pattern and tries to load configuration file named `platform.cmake` from the `platforms/<os>-<compiler>` subdirectory. If you want to add a new platform simply create new subdirectory and place configuration file there, and then re-run _CMake_.
+
+## Tuning platform
+Every platform configuration file must specify implementation models for the following parts of the library:
+* Threading (threads, mutexes, conditional variables).
+* IPC (semaphores, shared memory).
+* Time profiler.
+* Directory iterating.
+
+### Threading models
+Use `PLIB_THREAD_MODEL` _CMake_ variable to define threading model:
+* win: Windows native threading model.
+* posix: _POSIX_ (pthreads) threading model, uses `pthread_create()` and friends.
+* solaris: _Unix International_ threading model found on _Solaris_ and _UnixWare_, uses `thr_create()` and friends.
+* none: Empty implementation.
+
+### IPC models
+Use `PLIB_IPC_MODEL` _CMake_ variable to define _IPC_ model:
+* win: _Windows_ native _IPC_ model.
+* posix: _POSIX IPC_ model, uses `sem_open()`, `shm_open()` and friends.
+* sysv: _UNIX System V IPC_ model, uses `semget()`, `shmget()` and friends.
+* none: Empty implementation.
+
+### Time profiler models
+Use `PLIB_TIME_PROFILER_MODEL` _CMake_ variable to define time profiler model:
+* win: _Windows_ time profiler model, uses `QueryPerformanceCounter()` call.
+* posix: _POSIX_ time profiler model, uses momotonic `clock_gettime()` or `gettimeofday()` calls.
+* solaris: _Solaris_ way, uses `gethrtime()`, can be found also on _HP-UX_.
+* mach: _OS X_ native way, uses `mach_absolute_time()`.
+* generic: Almost unusable approach based on seconds accuracy using `time()` call.
+
+### Directory iterating models
+Use `PLIB_DIR_MODEL` _CMake_ variable to define directory iterating model:
+* win: _Windows_ native directory iterating model.
+* posix: _POSIX_ approach based on _dirent_ structures and calls.
+* none: Empty implementation.
+
+## Additional variables
+You can also tune compilation process using the following _CMake_ variables:
+* `PLIB_PLATFORM_DEFINES` - compiler definitions.
+* `PLIB_PLATFORM_CFLAGS` - compiler flags.
+* `PLIB_PLATFORM_LINK_LIBRARIES` - linker libraries.
+* `PLIB_PLATFORM_LDLAGS` - linker flags.
