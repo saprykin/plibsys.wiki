@@ -11,6 +11,8 @@ Configuration 2
 * **Status:** Compiled (Open Watcom, Borland, VS2010).
 * **Tests:** Not run (Open Watcom), Passed (Borland, VS2010).
 
+Regular test builds are run on [AppVeyor](https://ci.appveyor.com/project/saprykin/plib).
+
 [MinGW-W64](http://mingw-w64.org/doku.php) is an advance of the original [MinGW](http://www.mingw.org) project to provide _GCC_ support on _Windows_ including 64-bit API. It has easy-to-use online installer where you can select all required packages. You should have no problems with compilation using _MinGW-W64_.
 
 Using _Visual Studio_ is really easy: run _CMake_, choose required solution generator, run it and open generated solution in _Visual Studio_. If you are building on old _Windows_ versions (i.e. _Windows XP_) you may need to pass `_WIN32_WINNT` and `NTDDI_VERSION` constants to compiler flags to disable unsupported APIs. This is especially important if you are using newer _SDKs_ (i.e. 7.0a). Also take attention that you must define `NTDDI_VERSION` properly or it fails to work: in most cases it should be the same as `_WIN32_WINNT` plus four zeros. I have also encountered situations when _SDK_'s headers were broken, i.e. unsupported APIs were not wrapped with conditional checking for target _Windows_ versions. You can read more about using _Windows_ headers on [MSDN](https://msdn.microsoft.com/ru-ru/library/windows/desktop/aa383745(v=vs.85).aspx).
@@ -39,6 +41,8 @@ Configuration
 * **Status:** Compiled (GCC, Clang, Intel).
 * **Tests:** Passed (GCC, Clang, Intel).
 
+Regular test builds are run on [Travis CI](https://travis-ci.org/saprykin/plib).
+
 There a lot of _GNU/Linux_ distributions all around the world, you can choose whatever you want. _Debian_ is used for test builds thanks to its huge packages database and easy-to-use concept. Please refer to documentation of your distribution to obtain information on how to install or build required software.
 
 _Intel_ C/C++ compiler is a part of the [Intel Parallel Studio (XE)](https://software.intel.com/en-us/intel-parallel-studio-xe) which is a commercial software. But you may have a possibillity to [get it for free](https://software.intel.com/en-us/qualify-for-free-software), at least for _GNU/Linux_. On some old distributions you may encounter problems with _Parallel Studio (XE)_ installation due to _wget_ security certificates check for _Intel_'s site. To fix it you can edit an installtaion script and pass `--no-check-certificate` option to _wget_ everywhere in the script. You should also setup `LD_LIBRARY_PATH` variable to make _Intel_ libraries avaialble for dynamic linker to run compiled binaries.
@@ -59,6 +63,8 @@ Configuration 2
 * **Compilers:** Apple GCC 4.2.1 (PPC32)
 * **Status:** Compiled.
 * **Tests:** Passed.
+
+Regular test builds are run on [Travis CI](https://travis-ci.org/saprykin/plib).
 
 _Apple Clang_ compiler comes with _Xcode_, all other required packages can be downloaded (or built) using [MacPorts](https://www.macports.org) or [Homebrew](http://www.brew.sh). But probably you need to build _Boost_ by yourself depending on which compiler was used for compiling packages (usually _Apple Clang_ is used by default). Building _Boost_ on _OS X_ using _GCC_ may be a bit tricky due to Apple's linker differences with GNU's one, perhaps [this tip](http://stackoverflow.com/questions/25346443/how-to-install-boost-with-specified-compiler-say-gcc) or [this one](https://svn.boost.org/trac/boost/ticket/9306) will help you to save a time.
 
