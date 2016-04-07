@@ -19,6 +19,8 @@ Using _Visual Studio_ is really easy: run _CMake_, choose required solution gene
 
 [Borland C++](https://en.wikipedia.org/wiki/Borland_C%2B%2B) is a compiler developed by [Borland](https://en.wikipedia.org/wiki/Borland) and [CodeGear](https://en.wikipedia.org/wiki/CodeGear). Now it is developed by [Embarcadero](https://en.wikipedia.org/wiki/Embarcadero_Technologies). I do not recommend you to use versions prior 5.7 (_Borland C++ Builder 2006_) because they have brain-damaged socket subsystem implementation which is not fully compatible with _WinSock2_ behavior. Those old versions are not fully supported by _Boost_.
 
+Using _Intel_ C/C++ compiler is straightforward: setup development environment using supplied scripts with appropriate _Visual Studio_ version and target architecture (_Intel_ doesn't supply linker). Run _CMake from the prepared environment and point out path to _Intel_ C/C++ compiler for selected target architecture.
+
 ## Cygwin
 Configuration
 * **Version:** Windows 7 SP1 (x64).
