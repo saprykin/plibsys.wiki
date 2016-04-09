@@ -42,6 +42,12 @@ Configuration 1
 * **Tests:** Passed (GCC, Clang, Intel).
 
 Configuration 2
+* **Version:** Debian 8.4 (Mac mini (Late 2005) - PPC32be).
+* **Compilers:** GCC 4.9.2.
+* **Status:** Compiled (GCC).
+* **Tests:** Passed (GCC).
+
+Configuration 3
 * **Version:** Raspbian 7 (armv6l).
 * **Compilers:** GCC 4.6.3.
 * **Status:** Compiled (GCC).
@@ -50,6 +56,8 @@ Configuration 2
 Regular test builds are run on [Travis CI](https://travis-ci.org/saprykin/plib).
 
 There a lot of _GNU/Linux_ distributions all around the world, you can choose whatever you want. _Debian_ is used for test builds thanks to its huge packages database and easy-to-use concept. Please refer to documentation of your distribution to obtain information on how to install or build required software.
+
+[Raspbian](https://www.raspbian.org) is a _Debian_-based _GNU/Linux_ distribution optimized for the _Raspberry Pi_ hardware.
 
 _Intel_ C/C++ compiler is a part of the [Intel Parallel Studio (XE)](https://software.intel.com/en-us/intel-parallel-studio-xe) which is a commercial software. But you may have a possibillity to [get it for free](https://software.intel.com/en-us/qualify-for-free-software), at least for _GNU/Linux_. On some old distributions you may encounter problems with _Parallel Studio (XE)_ installation due to _wget_ security certificates check for _Intel_'s site. To fix it you can edit an installtaion script and pass `--no-check-certificate` option to _wget_ everywhere in the script. You should also setup `LD_LIBRARY_PATH` variable to make _Intel_ libraries avaialble for dynamic linker to run compiled binaries.
 
