@@ -13,6 +13,8 @@ Configuration 2
 
 Regular test builds are run on [AppVeyor](https://ci.appveyor.com/project/saprykin/plib).
 
+If you need _IPv6_ support on _Windows XP_ you must enable it manually using the following command: `netsh int ipv6 install`. Without enabled _IPv6_ all calls related to _IPv6_ addresses and sockets will fail.
+
 [MinGW-W64](http://mingw-w64.org/doku.php) is an advance of the original [MinGW](http://www.mingw.org) project to provide _GCC_ support on _Windows_ including 64-bit API. It has easy-to-use online installer where you can select all required packages. You should have no problems with compilation using _MinGW-W64_.
 
 Using _Visual Studio_ is really easy: run _CMake_, choose required solution generator, run it and open generated solution in _Visual Studio_. If you are building on old _Windows_ versions (i.e. _Windows XP_) you may need to pass `_WIN32_WINNT` and `NTDDI_VERSION` constants to compiler flags to disable unsupported APIs. This is especially important if you are using newer _SDKs_ (i.e. 7.0a). Also take attention that you must define `NTDDI_VERSION` properly or it fails to work: in most cases it should be the same as `_WIN32_WINNT` plus four zeros. I have also encountered situations when _SDK_'s headers were broken, i.e. unsupported APIs were not wrapped with conditional checking for target _Windows_ versions. You can read more about using _Windows_ headers on [MSDN](https://msdn.microsoft.com/ru-ru/library/windows/desktop/aa383745(v=vs.85).aspx).
