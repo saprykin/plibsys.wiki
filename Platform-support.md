@@ -35,11 +35,17 @@ Configuration
 You need to install _cygrunsrv_ package in order to emulate _IPC_ related API. After package installation run `cygserver-config` to initialize configuration file and then `net start cygserver` or `cygrunsrv -S cygserver`.
 
 ## GNU/Linux
-Configuration
+Configuration 1
 * **Version:** Debian 8 (x64).
 * **Compilers:** GCC 4.9.2 (x86, x64), Clang 3.4.2 (x86, x64), Intel XE 2016 Update 1 (x64).
 * **Status:** Compiled (GCC, Clang, Intel).
 * **Tests:** Passed (GCC, Clang, Intel).
+
+Configuration 2
+* **Version:** Raspbian 7 (armv6l).
+* **Compilers:** GCC 4.6.3.
+* **Status:** Compiled (GCC).
+* **Tests:** Passed (GCC).
 
 Regular test builds are run on [Travis CI](https://travis-ci.org/saprykin/plib).
 
@@ -159,17 +165,27 @@ _HP-UX_ has _Adaptive Address Space (AAS)_ technology which affects shared memor
 Use `SHLIB_PATH` variable if `LD_LIBRARY_PATH` is not working.
 
 ## Solaris
-Configuration
+Configuration 1
 * **Version:** 11.3 (x64).
 * **Compilers:** GCC 4.8.2 (x86, x64), Oracle Solaris Studio (OSS) 12.4, 12.5 Beta (x86, x64).
 * **Status:** Compiled (GCC, OSS).
 * **Tests:** Passed (GCC, OSS).
 
-_Solaris 11_ is available for free download from [Oracle](http://www.oracle.com/technetwork/server-storage/solaris11/downloads/index.html). It comes with _GCC_ in base installation, more packages are available from official [repository](http://pkg.oracle.com/solaris/release/en/index.shtml). Use `pkg add <package_name>` to install any package automatically (repository is autoconfigured during the system installation). Follow [download instructions](http://www.oracle.com/technetwork/server-storage/solarisstudio/downloads/index.html) to get the latest version of _OSS_.
+Configuration 2
+* **Version:** 10 1/13 (Sun Fire V210 - SPARCv9).
+* **Compilers:** GCC 4.9.2 (m32, m64), Oracle Solaris Studio 12.3 (m32, m64).
+* **Status:** Compiled (GCC, OSS).
+* **Tests:** Passed (GCC, OSS).
+
+_Solaris 10_ is available for free download from [Oracle](http://www.oracle.com/technetwork/server-storage/solaris10/downloads/index.html).
+
+_Solaris 11_ is available for free download from [Oracle](http://www.oracle.com/technetwork/server-storage/solaris11/downloads/index.html).
+
+Distribution comes with _GCC_ in base installation, more packages are available from official [repository](http://pkg.oracle.com/solaris/release/en/index.shtml). Use `pkg add <package_name>` to install any package automatically (repository is autoconfigured during the system installation). Follow [download instructions](http://www.oracle.com/technetwork/server-storage/solarisstudio/downloads/index.html) to get the latest version of _OSS_.
 
 There are no _CMake_ and _Boost_ packages in the repository, but they can be built from sources using _GCC_. It seems that _OSS 12.4_ still couldn't be used to build all the _Boost_ libraries in easy way (see [blog post](https://blogs.oracle.com/studiocpp/entry/test) if you want to fight it). Take a note that you should pass to _OSS_ the same flags you have used to compile _Boost_.
 
-By default _GCC_ and _OSS_ compile x86 binaries so you should explicitly pass `-m64` flag to compilers to produce x64 binaries.
+By default _GCC_ and _OSS_ compile x86 binaries so you should explicitly pass `-m64` flag to compilers to produce x64 binaries. On the _SPARC_-based workstation there is the same principle.
 
 **Update.** A new version of _OSS_ 12.5 Beta with improved _Boost_ support has beed released. Just follow the configuration instructions from the above given blog post.
 
