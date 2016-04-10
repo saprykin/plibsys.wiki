@@ -17,7 +17,11 @@ If you need _IPv6_ support on _Windows XP_ you must enable it manually using the
 
 [MinGW-W64](http://mingw-w64.org/doku.php) is an advance of the original [MinGW](http://www.mingw.org) project to provide _GCC_ support on _Windows_ including 64-bit API. It has easy-to-use online installer where you can select all required packages. You should have no problems with compilation using _MinGW-W64_.
 
-_MinGW-W64_ (_GCC_) from [MSYS](https://msys2.github.io) installation may have some problems with optimizations which can lead compiled programs to unpredictable crashes. In that case you can try to compile code with `-fno-aggressive-loop-optimizations` flag (introduced in _GCC_ 4.8.0). 
+[MSYS2](https://msys2.github.io) provides _POSIX_ environment to build native _Windows_ binaries. After installing core _MSYS2_ distribution you need to install required _MinGW-W64_ toolchains and utilities: look for `mingw-w64-i686-*` and `mingw-w64-x86_64-*` package prefixes. You need at least _GCC_ and `make` utility which provides `mingw32-make` binary. _CMake_ and _Boost_ are also available for the each of toolchains. You may need to explicitly pass to _CMake_ name of the `make` utility and project generator: `-DCMAKE_MAKE_PROGRAM=mingw32-make -G"Unix Makefiles"`. You can read more about _MSYS2_ in the below section.
+
+_MinGW-W64_ (_GCC_) builds from the _MSYS2_ distribution may have some problems with optimizations which can lead compiled programs to unpredictable crashes. In that case you can try to compile code with `-fno-aggressive-loop-optimizations` flag (introduced in _GCC_ 4.8.0).
+
+**Note.** You must use _MinGW-W64_ shell to build native binaries, do not use _MSYS2_ shell directly.
 
 Using _Visual Studio_ is really easy: run _CMake_, choose required solution generator, run it and open generated solution in _Visual Studio_. If you are building on old _Windows_ versions (i.e. _Windows XP_) you may need to pass `_WIN32_WINNT` and `NTDDI_VERSION` constants to compiler flags to disable unsupported APIs. This is especially important if you are using newer _SDKs_ (i.e. 7.0a). Also take attention that you must define `NTDDI_VERSION` properly or it fails to work: in most cases it should be the same as `_WIN32_WINNT` plus four zeros. I have also encountered situations when _SDK_'s headers were broken, i.e. unsupported APIs were not wrapped with conditional checking for target _Windows_ versions. You can read more about using _Windows_ headers on [MSDN](https://msdn.microsoft.com/ru-ru/library/windows/desktop/aa383745(v=vs.85).aspx).
 
@@ -37,6 +41,21 @@ Configuration
 [Cygwin](https://cygwin.com/install.html) is some sort of _UNIX_ API emulation under the _Windows_ so you do not need to modify existing UNIX-driven code. It has easy-to-use online installer with all required packages (including _CMake_ and _Boost_). If you need to add more packages after installation re-run the installer again and check required packages.
 
 You need to install _cygrunsrv_ package in order to emulate _IPC_ related API. After package installation run `cygserver-config` to initialize configuration file and then `net start cygserver` or `cygrunsrv -S cygserver`.
+
+## MSYS
+Configuration
+* **Version:** MSYS2 on Windows 7 SP1 (x64).
+* **Compilers:** GCC 5.3.0 (x86, x64).
+* **Status:** Compiled.
+* **Tests:** Passed.
+
+[MSYS](http://www.mingw.org/wiki/msys) had been started as a _MinGW_ add-on and was forked from the _Cygwin_. Its main goal was to provide _POSIX_ environment to build native _Windows_ binaries, not to run them. [MSYS2](https://msys2.github.io) is a modern version which aims to be as closest to _Cygwin_ current state as possible, plus it offers great package management through the ported `pacman` utility from the _Arch Linux_. More over, _MSYS2_ provides package build infrastructure to maintain them in an updated state. That is _MSYS2_ is a preferable choice.
+
+Please, do not confuse _MSYS_ with _Cygwin_ because they have different goals. You can read more about their differences [here](https://sourceforge.net/p/msys2/wiki/How%20does%20MSYS2%20differ%20from%20Cygwin/).
+
+To read about _MSYS2_ installation and package management refer to [installation manual](https://sourceforge.net/p/msys2/wiki/MSYS2%20installation/).
+
+**Note.** As _MSYS_ is a build environment and it lacks `cygserver` support from the _Cygwin_ there is no mean to use IPC related calls (semaphores, shared memory and buffer). This functionality is not runnable under the _MSYS_.
 
 ## GNU/Linux
 Configuration 1
