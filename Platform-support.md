@@ -1,9 +1,9 @@
 ## Windows
 Configuration 1
 * **Version:** Windows 7 SP1 (x64).
-* **Compilers:** MinGW GCC 5.3.0 (x86, x64), Intel XE 2013 (x86, x64), Visual Studio (VS) 2012 (x86, x64), Visual Studio 2015 (x86, x64).
-* **Status:** Compiled (MinGW, Intel, VS2012, VS2015).
-* **Tests:** Passed (MinGW, Intel, VS2012, VS2015).
+* **Compilers:** MinGW GCC 5.3.0 (x86, x64), Clang 3.8.0 (x64), Intel XE 2013 (x86, x64), Visual Studio (VS) 2012 (x86, x64), Visual Studio 2015 (x86, x64).
+* **Status:** Compiled (MinGW, Clang, Intel, VS2012, VS2015).
+* **Tests:** Passed (MinGW, Clang, Intel, VS2012, VS2015).
 
 Configuration 2
 * **Version:** Windows XP SP3 (x86).
@@ -22,6 +22,13 @@ If you need _IPv6_ support on _Windows XP_ you must enable it manually using the
 _MinGW-W64_ (_GCC_) builds from the _MSYS2_ distribution may have some problems with optimizations which can lead compiled programs to unpredictable crashes. In that case you can try to compile code with `-fno-aggressive-loop-optimizations` flag (introduced in _GCC_ 4.8.0).
 
 **Note.** You must use _MinGW-W64_ shell to build native binaries, do not use _MSYS2_ shell directly.
+
+_Clang_ on _Windows_ is still some sort of an exotic, but the situation is better with the every release. There are three general ways to use _Clang_ on _Windows_:
+* Starting from _Visual Studio_ 2015 Update 1 _Microsoft_ offers out-of-the box _Clang_ experience. [Read](https://blogs.msdn.microsoft.com/vcblog/2015/05/01/bringing-clang-to-windows/) about _Clang_ support in _Visual Studio_. You can also [read more](https://blogs.msdn.microsoft.com/vcblog/2015/12/04/clang-with-microsoft-codegen-in-vs-2015-update-1/) about supported features. Actually it is a _Clang_ parser with _Visual Studio_'s code generator and optimizer. This way has problems with _Boost_ compiling (it seems that _Boost_ treats such a compiler as pure _MSVC_).
+* Official [Windows builds](http://llvm.org/releases/download.html) of _Clang_ add custom toolsets into _Visual Studio_ (i.e. `LLVM-vs2014`). In the newer versions of _CMake_ you can pass toolset name using `-T` option. This way you can use original _Clang_ compiler for _Visual Studio_ projects. Latest _CMake_ refuses to work with these toolsets.
+* _MSYS2_ provides prebuilt packages of the latest _Clang_ versions. Use `pacman` to install it. It is a native _Clang_ compiler and the most easiest and good working path. Though it is working only for _x64_ builds.
+
+If you are going to build _Clang_ by yourself [this manual](http://here-be-braces.com/blog/building-clang-natively-on-windows-mingw) is quite a good starting point.
 
 Using _Visual Studio_ is really easy: run _CMake_, choose required solution generator, run it and open generated solution in _Visual Studio_. If you are building on old _Windows_ versions (i.e. _Windows XP_) you may need to pass `_WIN32_WINNT` and `NTDDI_VERSION` constants to compiler flags to disable unsupported APIs. This is especially important if you are using newer _SDKs_ (i.e. 7.0a). Also take attention that you must define `NTDDI_VERSION` properly or it fails to work: in most cases it should be the same as `_WIN32_WINNT` plus four zeros. I have also encountered situations when _SDK_'s headers were broken, i.e. unsupported APIs were not wrapped with conditional checking for target _Windows_ versions. You can read more about using _Windows_ headers on [MSDN](https://msdn.microsoft.com/ru-ru/library/windows/desktop/aa383745(v=vs.85).aspx).
 
