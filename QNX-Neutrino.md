@@ -1,0 +1,14 @@
+## QNX Neutrino
+Configuration
+* **Version:** 6.5.0 (x86).
+* **Compilers:** GCC 4.4.2 (x86).
+* **Status:** Compiled.
+* **Tests:** Passed.
+
+_QNX Neutrino_ is a _BlackBerry_'s real-time proprietary operating system. Version 6 (Neutrino) is claimed to be POSIX-compatible. You can download bootable ISO from the official [download center](http://www.qnx.com/download/). It has evaluation period or you can get free non-commercial license (requires registration at the _QNX_ portal).
+
+_QNX Neutrino_ has _GCC_ and a frontend called _qcc_. They can be installed from bootable ISO (not all bootable ISOs may contain compilers, check before downloading).
+
+You can install binary packages from the _NetBSD_ repository, [read more](http://community.qnx.com/sf/wiki/do/viewPage/projects.pkgsrc/wiki/BinaryPackages) about how to do it. Note that you should use bootstrap _pkgsrc_ archive from the repository root directory directly, because posted on the wiki above differs in version from the repository itself, so it will refuse to install packages.
+
+If you experience problems with certificates while using SSL-encrypted web protocols (i.e. https), you should install `mozilla-rootcerts` package and follow instructions on the screen after installation.
