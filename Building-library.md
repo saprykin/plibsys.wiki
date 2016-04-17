@@ -1,8 +1,27 @@
 # Building library
 [CMake](https://www.cmake.org) build system is used to configure the library for building. You can get more information about _CMake_ in the [documentation](https://cmake.org/cmake/help/latest/).
 
-By default shared and static libraries are built both. You can disable the static build by passing `PLIB_BUILD_STATIC=OFF` variable to _CMake_ while configuring the project.
-
 Use `CMAKE_C_COMPILER` variable to override default C compiler, and `CMAKE_CXX_COMPILER` variable to override default C++ compiler.
 
 Use `CMAKE_C_FLAGS` variable to add specific compilation flags to C compiler, and `CMAKE_CXX_FLAGS` variable for C++ compiler.
+
+## Atomic operations
+Atomic operations can be performed in a lock-free way or not. Lock-free way requires hardware and software support from the target platform. Non lock-free way utilizes simulation of the memory barrier through the thread synchronization primitives, i.e. mutexes. The latter approach is slower.
+
+Currently not all compilers provide support for lock-free atomic operations on all target platforms. Generally speaking there are two widely used models of lock-free atomic operations among the compilers:
+* _GCC_-styled __sync* calls. They are supported by some other compilers, but marked as deprecated.
+* _C++11_ memory model __atomic* calls. A modern approach, but a few compilers have support for these calls, though the situation is getting better.
+
+You can disable attempts to use lock-free atomic operations using `PLIB_ATOMIC_PREFER_LOCK_FREE` option. Instead mutex-based simulation will be used.
+
+By default _C++11_ memory model is used if available. But sometimes it can bring more troubles than the profit (you need to pass proper compiler flags, link with proper atomic libraries, implement atomic operations on unsupported platforms). If _C++11_ memory model is not available then _GCC_-styled model will be used if possible. You can disable the usage of _C++11_ memory model using `PLIB_ATOMIC_ALLOW_CXX11` option.
+
+More about _C++11_ memory model in _GCC_:
+* [C++11 Memory Model and GCC](https://gcc.gnu.org/wiki/Atomic/GCCMM).
+* [External Library Interface in GCC](https://gcc.gnu.org/wiki/Atomic/GCCMM/LIbrary).
+* [GCC __atomic builtins](https://gcc.gnu.org/onlinedocs/gcc/_005f_005fatomic-Builtins.html).
+
+## Other options
+By default shared and static libraries are built both. You can disable the static build by passing `PLIB_BUILD_STATIC=OFF` variable to _CMake_ while configuring the project.
+
+Code coverage build can be enabled using `PLIB_COVERAGE` option.
