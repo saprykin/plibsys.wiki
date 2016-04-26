@@ -1,9 +1,9 @@
 ## SCO OpenServer 5
-Configuration
-* **Version:** 5.0.7 (x86).
-* **Compilers:** GCC 2.95.3.
-* **Status:** Compiled.
-* **Tests:** Passed.
+Configurations
+
+Version | Compilers | Status | Tests
+--------|-----------|--------|------
+5.0.7 (x86) | GCC 2.95.3 | Compiled | Passed
 
 Currently _OpenServer_ is distributed by _Xinuos_, developed by _SCO_. _OpenServer_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Lot of additional software packages are available from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/osr5/) repository. _Boost_ library and _CMake_ are not available.
 
