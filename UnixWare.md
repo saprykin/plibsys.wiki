@@ -1,9 +1,9 @@
 ## UnixWare
-Configuration
-* **Version:** 7.1.4 (x86).
-* **Compilers:** GCC 2.95.3 (x86).
-* **Status:** Compiled.
-* **Tests:** Passed.
+Configurations
+
+Version | Compilers | Status | Tests
+--------|-----------|--------|------
+7.1.4 (x86) | GCC 2.95.3 (x86) | Compiled | Passed
 
 Currently _UnixWare_ is distributed by _Xinuos_, developed by _Novell_ and _SCO_. _UnixWare_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Lot of additional software packages are available from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/uw7/Packages/) repository. I would recommend you to install at least _bash_, _tar_, _gzip_ and _openssh_ packages to make life a bit easier. _Boost_ library and _CMake_ are not available.
 
