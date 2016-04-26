@@ -1,9 +1,10 @@
 ## OpenBSD
-Configuration
-* **Version:** 5.6 (x64).
-* **Compilers:** GCC 4.2.1 (x64), Clang 3.5-trunk (x64).
-* **Status:** Compiled (GCC, Clang).
-* **Tests:** Passed (GCC, Clang).
+Configurations
+
+Version | Compilers | Status | Tests
+--------|-----------|--------|------
+5.6 (x64) | GCC 4.2.1 (x64)       | Compiled | Passed
+5.6 (x64) | Clang 3.5-trunk (x64) | Compiled | Passed
 
 _OpenBSD_ can be downloaded from the official [page](http://www.openbsd.org/ftp.html). After installation you should manually configure package repository. Read [more](http://www.openbsd.org/faq/faq15.html) about package management on _OpenBSD_. _GCC_, _Clang_ and _Boost_ are all distributed through the packages.
 
