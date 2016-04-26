@@ -1,15 +1,16 @@
 ## Windows
-Configuration 1
-* **Version:** Windows 7 SP1 (x64).
-* **Compilers:** MinGW GCC 5.3.0 (x86, x64), Clang 3.8.0 (x64), Intel XE 2013 (x86, x64), Visual Studio (VS) 2012 (x86, x64), Visual Studio 2015 (x86, x64).
-* **Status:** Compiled (MinGW, Clang, Intel, VS2012, VS2015).
-* **Tests:** Passed (MinGW, Clang, Intel, VS2012, VS2015).
+Configurations
 
-Configuration 2
-* **Version:** Windows XP SP3 (x86).
-* **Compilers:** Open Watcom 1.9 (x86), Borland 5.82 (x86), VS2010 (x86).
-* **Status:** Compiled (Open Watcom, Borland, VS2010).
-* **Tests:** Not run (Open Watcom), Passed (Borland, VS2010).
+Version | Compilers | Status | Tests
+--------|-----------|--------|------
+Windows 7 SP1 (x64)  | MinGW GCC 5.3.0 (x86, x64)    | Compiled | Passed
+Windows 7 SP1 (x64)  | Clang 3.8.0 (x64)             | Compiled | Passed
+Windows 7 SP1 (x64)  | Intel XE 2013 (x86, x64)      | Compiled | Passed
+Windows 7 SP1 (x64)  | Visual Studio 2012 (x86, x64) | Compiled | Passed
+Windows 7 SP1 (x64)  | Visual Studio 2015 (x86, x64) | Compiled | Passed
+Windows XP SP3 (x86) | Visual Studio 2015 (x86)      | Compiled | Passed
+Windows XP SP3 (x86) | Borland 5.82 (x86)            | Compiled | Passed
+Windows XP SP3 (x86) | Open Watcom 1.9 (x86)         | Compiled | Not run
 
 Regular test builds are run on [AppVeyor](https://ci.appveyor.com/project/saprykin/plib).
 
