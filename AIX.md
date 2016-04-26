@@ -1,9 +1,9 @@
 ## AIX
 Configuration
-* **Version:** 7.1 (PPC64be).
-* **Compilers:** GCC 4.6.3 (PPC32, PPC64).
-* **Status:** Compiled (GCC).
-* **Tests:** Passed (GCC).
+
+Version | Compilers | Status | Tests
+--------|-----------|--------|------
+7.1 (PPC64be) | GCC 4.6.3 (PPC32, PPC64) | Compiled | Passed
 
 _AIX_ is a UNIX-like proprietary _IBM_'s operating system. Usually you can get it only with the hardware from _IBM_.
 
