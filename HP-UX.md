@@ -1,15 +1,10 @@
 ## HP-UX
-Configuration 1
-* **Version:** B.11.31 (IA-64).
-* **Compilers:** GCC 4.2.3 (IA-64/32, IA-64).
-* **Status:** Compiled.
-* **Tests:** Passed.
+Configurations
 
-Configuration 2
-* **Version:** B.11.11 (PA-RISC 2.0).
-* **Compilers:** GCC 4.2.3 (HPPA2.0-32).
-* **Status:** Compiled.
-* **Tests:** Passed.
+Version | Compilers | Status | Tests
+--------|-----------|--------|------
+B.11.31 (IA-64)       | GCC 4.2.3 (IA-64/32, IA-64) | Compiled | Passed
+B.11.11 (PA-RISC 2.0) | GCC 4.2.3 (HPPA2.0-32)      | Compiled | Passed
 
 _HP-UX_ is a _Hewlett-Packard_'s (_HP_) enterprise proprietary operating system (UNIX-based). Recent versions run on _Intel_'s _Itanium_ and _HP_'s _PA-RISC 2.0_ architectures. It is not available for download and is only shipped with new hardware or by contracts.
 
