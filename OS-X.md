@@ -1,15 +1,12 @@
 ## OS X
-Configuration 1
-* **Version:** El Capitan 10.11.3 (x64).
-* **Compilers:** GCC 5.2.0 (x64), Apple Clang 7.0.2 (x64), Intel XE 2016 Update 1 (x64).
-* **Status:** Compiled (GCC, Apple Clang, Intel).
-* **Tests:** Passed (GCC, Apple Clang, Intel).
+Configurations
 
-Configuration 2
-* **Version:** Leopard 10.5.8 (PPC32be).
-* **Compilers:** Apple GCC 4.2.1 (PPC32)
-* **Status:** Compiled.
-* **Tests:** Passed.
+Version | Compilers | Status | Tests
+--------|-----------|--------|------
+El Capitan 10.11.3 (x64) | GCC 5.2.0 (x64)              | Compiled | Passed
+El Capitan 10.11.3 (x64) | Apple Clang 7.0.2 (x64)      | Compiled | Passed
+El Capitan 10.11.3 (x64) | Intel XE 2016 Update 1 (x64) | Compiled | Passed
+Leopard 10.5.8 (PPC32be) | Apple GCC 4.2.1              | Compiled | Passed
 
 Regular test builds are run on [Travis CI](https://travis-ci.org/saprykin/plib).
 
