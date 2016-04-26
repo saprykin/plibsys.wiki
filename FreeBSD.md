@@ -1,15 +1,12 @@
 ## FreeBSD
-Configuration
-* **Version:** 10.1 (x86).
-* **Compilers:** GCC 4.8.5 (x86), Clang 3.4.1 (x86).
-* **Status:** Compiled (GCC, Clang).
-* **Tests:** Passed (GCC, Clang).
+Configurations
 
-Configuration
-* **Version:** 10.2 (x64).
-* **Compilers:** GCC 4.8.5 (x64), Clang 3.4.1 (x86, x64).
-* **Status:** Compiled (GCC, Clang).
-* **Tests:** Passed (GCC, Clang).
+Version | Compilers | Status | Tests
+--------|-----------|--------|------
+10.1 (x86) | GCC 4.8.5 (x86)        | Compiled | Passed
+10.1 (x86) | Clang 3.4.1 (x86)      | Compiled | Passed
+10.2 (x64) | GCC 4.8.5 (x64)        | Compiled | Passed
+10.2 (x64) | Clang 3.4.1 (x86, x64) | Compiled | Passed
 
 _FreeBSD_ can be downloaded from the official [page](https://www.freebsd.org/where.html). After installation you can use available binary packages or build ports from source to get required software. Read [more](https://www.freebsd.org/doc/handbook/ports.html) about package management on _FreeBSD_. _GCC_, _Clang_ and _Boost_ are all distributed through the packages.
 
