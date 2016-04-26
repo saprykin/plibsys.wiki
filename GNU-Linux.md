@@ -1,21 +1,13 @@
 ## GNU/Linux
-Configuration 1
-* **Version:** Debian 8 (x64).
-* **Compilers:** GCC 4.9.2 (x86, x64), Clang 3.4.2 (x86, x64), Intel XE 2016 Update 1 (x64).
-* **Status:** Compiled (GCC, Clang, Intel).
-* **Tests:** Passed (GCC, Clang, Intel).
+Configurations
 
-Configuration 2
-* **Version:** Debian 8.4 (Mac mini (Late 2005) - PPC32be).
-* **Compilers:** GCC 4.9.2.
-* **Status:** Compiled (GCC).
-* **Tests:** Passed (GCC).
-
-Configuration 3
-* **Version:** Raspbian 7 (armv6l).
-* **Compilers:** GCC 4.6.3.
-* **Status:** Compiled (GCC).
-* **Tests:** Passed (GCC).
+Version | Compilers | Status | Tests
+--------|-----------|--------|------
+Debian 8 (x64)       | GCC 4.9.2 (x86, x64)         | Compiled | Passed
+Debian 8 (x64)       | Clang 3.4.2 (x86, x64)       | Compiled | Passed
+Debian 8 (x64)       | Intel XE 2016 Update 1 (x64) | Compiled | Passed
+Debian 8.4 (PPC32be) | GCC 4.9.2                    | Compiled | Passed
+Raspbian 7 (armv6l)  | GCC 4.6.3                    | Compiled | Passed
 
 Regular test builds are run on [Travis CI](https://travis-ci.org/saprykin/plib).
 
