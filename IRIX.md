@@ -1,9 +1,10 @@
 ## IRIX
-Configuration
-* **Version:** 6.5.30 (MIPS R14000).
-* **Compilers:** GCC 3.3.0 (MIPS n32), MIPSpro 7.4.0 (n32).
-* **Status:** Compiled (GCC, MIPSpro).
-* **Tests:** Passed (GCC, MIPSpro).
+Configurations
+
+Version | Compilers | Status | Tests
+--------|-----------|--------|------
+6.5.30 (MIPS R14000) | GCC 3.3.0 (MIPS n32) | Compiled | Passed
+6.5.30 (MIPS R14000) | MIPSpro 7.4.0 (n32)  | Compiled | Passed
 
 [IRIX](https://en.wikipedia.org/wiki/IRIX) is an operating system developed by [Silicon Graphics](https://en.wikipedia.org/wiki/Silicon_Graphics) for their _MIPS_ powered workstations and servers. Its development is discontinued for the now.
 
