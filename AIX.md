@@ -1,5 +1,5 @@
 ## AIX
-Configuration
+Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
