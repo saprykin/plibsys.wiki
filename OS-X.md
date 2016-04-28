@@ -8,7 +8,7 @@ El Capitan 10.11.3 (x64) | Apple Clang 7.0.2 (x64)      | Compiled | Passed
 El Capitan 10.11.3 (x64) | Intel XE 2016 Update 1 (x64) | Compiled | Passed
 Leopard 10.5.8 (PPC32be) | Apple GCC 4.2.1              | Compiled | Passed
 
-Regular test builds are run on [Travis CI](https://travis-ci.org/saprykin/plib).
+Regular test builds are run on [Travis CI](https://travis-ci.org/saprykin/plibsys).
 
 Use `DYLD_LIBRARY_PATH` variable instead of `LD_LIBRARY_PATH`.
 
