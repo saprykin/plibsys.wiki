@@ -12,7 +12,7 @@ Windows XP SP3 (x86) | Visual Studio 2015 (x86)      | Compiled | Passed
 Windows XP SP3 (x86) | Borland 5.82 (x86)            | Compiled | Passed
 Windows XP SP3 (x86) | Open Watcom 1.9 (x86)         | Compiled | Not run
 
-Regular test builds are run on [AppVeyor](https://ci.appveyor.com/project/saprykin/plib).
+Regular test builds are run on [AppVeyor](https://ci.appveyor.com/project/saprykin/plibsys).
 
 If you need _IPv6_ support on _Windows XP_ you must enable it manually using the following command: `netsh int ipv6 install`. Without enabled _IPv6_ all calls related to _IPv6_ addresses and sockets will fail.
 
