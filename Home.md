@@ -1,5 +1,5 @@
 # Overview
-_PLib_ is a cross-platform system C library with some helpful routines. Its main purpose is to provide operating system abstraction layer for the higher level software. It is designed to be lightweight and memory efficient as well as easy to use. It was tested on a wide range of operating systems, architectures and compilers to deliver as much errorless and robust code as possible.
+_PLibSYS_ is a cross-platform system C library with some helpful routines. Its main purpose is to provide operating system abstraction layer for the higher level software. It is designed to be lightweight and memory efficient as well as easy to use. It was tested on a wide range of operating systems, architectures and compilers to deliver as much errorless and robust code as possible.
 
 ## Building
 [CMake](https://www.cmake.org) is used throughout the whole configuration and building process. Read more about [[building|Building library]].
