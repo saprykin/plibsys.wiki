@@ -9,7 +9,7 @@ Debian 8 (x64)       | Intel XE 2016 Update 1 (x64) | Compiled | Passed
 Debian 8.4 (PPC32be) | GCC 4.9.2                    | Compiled | Passed
 Raspbian 7 (armv6l)  | GCC 4.6.3                    | Compiled | Passed
 
-Regular test builds are run on [Travis CI](https://travis-ci.org/saprykin/plib).
+Regular test builds are run on [Travis CI](https://travis-ci.org/saprykin/plibsys).
 
 There a lot of _GNU/Linux_ distributions all around the world, you can choose whatever you want. _Debian_ is used for test builds thanks to its huge packages database and easy-to-use concept. Please refer to documentation of your distribution to obtain information on how to install or build required software.
 
