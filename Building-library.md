@@ -12,7 +12,7 @@ Currently not all compilers provide support for lock-free atomic operations on a
 * _GCC_-styled __sync* calls. They are supported by some other compilers, but marked as deprecated.
 * _C++11_ memory model (also introduced in _C11_) __atomic* calls. A modern approach, but a few compilers have support for these calls, though the situation is getting better.
 
-You can override automatically detected atomic model using `PLIB_ATOMIC_MODEL` _CMake_ variable with one of the following values:
+You can override automatically detected atomic model using `PLIBSYS_ATOMIC_MODEL` _CMake_ variable with one of the following values:
 * "sync" for __sync* calls.
 * "c11" for __atomic* cals.
 * "win" for _Windows_ atomic calls.
@@ -26,6 +26,6 @@ More about _C++11_ memory model in _GCC_:
 * [GCC __atomic builtins](https://gcc.gnu.org/onlinedocs/gcc/_005f_005fatomic-Builtins.html).
 
 ## Other options
-By default shared and static libraries are built both. You can disable the static build by passing `PLIB_BUILD_STATIC=OFF` variable to _CMake_ while configuring the project.
+By default shared and static libraries are built both. You can disable the static build by passing `PLIBSYS_BUILD_STATIC=OFF` variable to _CMake_ while configuring the project.
 
-Code coverage build can be enabled using `PLIB_COVERAGE` option.
+Code coverage build can be enabled using `PLIBSYS_COVERAGE` option.
