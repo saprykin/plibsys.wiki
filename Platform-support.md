@@ -13,6 +13,7 @@ Here is a list of operating systems and environments used for extensive library 
 * [[HP-UX|HP-UX]]
 * [[Solaris|Solaris]]
 * [[IRIX|IRIX]]
+* [[Haiku|Haiku]]
 * [[QNX Neutrino|QNX Neutrino]]
 * [[UnixWare|UnixWare]]
 * [[SCO OpenServer 5|SCO OpenServer 5]]
