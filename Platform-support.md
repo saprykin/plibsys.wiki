@@ -17,5 +17,4 @@ Here is a list of operating systems and environments used for extensive library 
 * [[QNX Neutrino|QNX Neutrino]]
 * [[UnixWare|UnixWare]]
 * [[SCO OpenServer 5|SCO OpenServer 5]]
-* [[OpenVMS/VAX|OpenVMS/VAX]]
-* [[OpenVMS/Alpha|OpenVMS/Alpha]]
+* [[OpenVMS|OpenVMS]]
