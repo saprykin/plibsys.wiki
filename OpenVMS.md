@@ -39,7 +39,8 @@ Refer to [build instructions](https://github.com/saprykin/plibsys/tree/master/pl
 * [OpenVMS Hobbyist Portal](http://www.openvmshobbyist.com/news.php) where you can find help and lot of people with _OpenVMS_ experience.
 * [comp.os.vms](https://groups.google.com/forum/#!forum/comp.os.vms) group to ask questions and discuss everything related to _OpenVMS_.
 * [HoffmanLabs FAQ](http://www.hoffmanlabs.com/vmsfaq/) is one of the best and comprehensive FAQs.
-* [FAQ](http://saf.bio.caltech.edu/vms_beginners_faq.html#PROC16) is also good to start working with _OpenVMS_ system.
+* [Commands FAQ](http://www.antapex.org/vms.txt) is an easy starting point for new _OpenVMS_ users.
+* [FAQ](http://saf.bio.caltech.edu/vms_beginners_faq.html) is also good to start working with _OpenVMS_ system.
 * [An OpenVMS Programming FAQ](http://vms.pdv-systeme.de/users/martinv/VMS_Programming_FAQ.html).
 * [VMS Software Inc.] (http://www.vmssoftware.com)
 
