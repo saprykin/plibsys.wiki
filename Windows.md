@@ -4,7 +4,7 @@ Configurations
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
 Windows 7 SP1 (x64)  | MinGW GCC 5.3.0 (x86, x64)    | Compiled | Passed
-Windows 7 SP1 (x64)  | Clang 3.8.0 (x64)             | Compiled | Passed
+Windows 7 SP1 (x64)  | Clang 3.9.0 (x86, x64)        | Compiled | Passed
 Windows 7 SP1 (x64)  | Intel XE 2013 (x86, x64)      | Compiled | Passed
 Windows 7 SP1 (x64)  | Visual Studio 2012 (x86, x64) | Compiled | Passed
 Windows 7 SP1 (x64)  | Visual Studio 2015 (x86, x64) | Compiled | Passed
