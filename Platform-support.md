@@ -4,7 +4,7 @@ Here is a list of operating systems and environments used for extensive library 
 * [[Cygwin|Cygwin]]
 * [[MSYS|MSYS]]
 * [[GNU/Linux|GNU/Linux]]
-* [[OS X|OS X]]
+* [[macOS|macOS]]
 * [[FreeBSD|FreeBSD]]
 * [[NetBSD|NetBSD]]
 * [[OpenBSD|OpenBSD]]
