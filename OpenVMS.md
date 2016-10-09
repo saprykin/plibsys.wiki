@@ -3,7 +3,8 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-8.4 (FreeAXP) | HP C 7.3-009 | Compiled | 24/27
+8.4 (FreeAXP) | HP C 7.3-009 (x86) | Compiled | 24/27
+8.4-1H1 (IA-64) | VSI C V7.4-001 (x64) | Compiled | 24/27
 
 _OpenVMS_ is a proprietary operating system originally developed by the _DEC_, continued by _Compaq_ and _HP_. For now it is developed and distributed by [VMS Software](http://www.vmssoftware.com/index.html), which consists of veteran developers from the _DEC_. _OpenVMS_ has several unique features like clustering, integrated database support (see [RMS](https://en.wikipedia.org/wiki/Record_Management_Services)), high security level, multiple programming languages support and more, which makes it still popular among enterprise customers.
 
@@ -42,6 +43,7 @@ Refer to [build instructions](https://github.com/saprykin/plibsys/tree/master/pl
 * [Commands FAQ](http://www.antapex.org/vms.txt) is an easy starting point for new _OpenVMS_ users.
 * [FAQ](http://saf.bio.caltech.edu/vms_beginners_faq.html) is also good to start working with _OpenVMS_ system.
 * [An OpenVMS Programming FAQ](http://vms.pdv-systeme.de/users/martinv/VMS_Programming_FAQ.html).
+* [OpenVMS: VAX + AXP + IA64](http://www3.sympatico.ca/n.rieck/links/openvms_resources.html) contains a lot of information about _OpenVMS_ and historical aspects of its development.
 * [VMS Software Inc.] (http://www.vmssoftware.com)
 
 Also some useful manuals which could be easily found:
