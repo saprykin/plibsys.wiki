@@ -8,6 +8,9 @@ Every platform configuration file must specify implementation models for the fol
 * Time profiler.
 * Directory iterating.
 
+Additionally (not required by default) you can specify implementation models for the following parts of the library:
+* Read-write lock.
+
 ### Threading models
 Use `PLIBSYS_THREAD_MODEL` _CMake_ variable to define threading model:
 * win: Windows native threading model.
@@ -35,6 +38,14 @@ Use `PLIBSYS_DIR_MODEL` _CMake_ variable to define directory iterating model:
 * win: _Windows_ native directory iterating model.
 * posix: _POSIX_ approach based on _dirent_ structures and calls.
 * none: Empty implementation.
+
+### Read-write lock models
+By default the same threading model is used for read-write lock implementation. But in some circumstances you may need to use different implementation model for a read-write lock (i.e. when a threading model lacks read-write lock implementation). 
+Use `PLIBSYS_RWLOCK_MODEL` _CMake_ variable to override default read-write lock model:
+* general: based on mutex and conditional variables.
+* none: Empty implementation.
+
+**Attention**: Mixing different threading and read-write lock models other than listed above may lead to unpredictable behaviour. Use it only when you know what are you doing.  
 
 ## Additional variables
 You can also tune compilation process using the following _CMake_ variables:
