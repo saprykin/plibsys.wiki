@@ -16,6 +16,7 @@ Use `PLIBSYS_THREAD_MODEL` _CMake_ variable to define threading model:
 * win: Windows native threading model.
 * posix: _POSIX_ (pthreads) threading model, uses `pthread_create()` and friends.
 * solaris: _Unix International_ threading model found on _Solaris_ and _UnixWare_, uses `thr_create()` and friends.
+* atheos: _Atheos_ threading model found on _Atheos_-based operating systems, uses `spawn_thread()` and friends.
 * none: Empty implementation.
 
 ### IPC models
