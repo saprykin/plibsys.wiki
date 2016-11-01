@@ -21,7 +21,7 @@ If you need _IPv6_ support on _Windows XP_ you must enable it manually using the
 
 [MSYS2](https://msys2.github.io) provides _POSIX_ environment to build native _Windows_ binaries. After installing core _MSYS2_ distribution you need to install required _MinGW-W64_ toolchains and utilities: look for `mingw-w64-i686-*` and `mingw-w64-x86_64-*` package prefixes. You need at least _GCC_ and `make` utility which provides `mingw32-make` binary. _CMake_ and _Boost_ are also available for the each of toolchains. You may need to explicitly pass to _CMake_ name of the `make` utility and project generator: `-DCMAKE_MAKE_PROGRAM=mingw32-make -G"Unix Makefiles"`. You can read more about _MSYS2_ on its [[page|MSYS]].
 
-_MinGW-W64_ (_GCC_) builds from the _MSYS2_ distribution may have some problems with optimizations which can lead compiled programs to unpredictable crashes. In that case you can try to compile code with `-fno-aggressive-loop-optimizations` flag (introduced in _GCC_ 4.8.0).
+_MinGW-W64_ (_GCC_) builds with version greater than 4.9.x may have some problems with optimizations which can lead compiled programs to unpredictable crashes. In that case you can try to compile code with `-fno-aggressive-loop-optimizations` flag (introduced in _GCC_ 4.8.0), or disable optimisations completely (`-O0` flag).
 
 **Note.** You must use _MinGW-W64_ shell to build native binaries, do not use _MSYS2_ shell directly.
 
