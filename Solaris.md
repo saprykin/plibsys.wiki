@@ -26,7 +26,7 @@ By default _GCC_ and _ODS_ compile _x86_ binaries so you should explicitly pass 
 ### GCC
 You may have to pass proper directory with _GCC_ libraries when running tests or programs. When building static tests it is better to use older versions of _Boost_.
 
-When building _x86_ tests with _GCC_ 3.4.x compiler you may encounter a floating point bug which affects the binary tree test. This bug is similar to [GCC Bug 11040](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=11040). To overcome it, pass `-march=pentium4` parameter to a C++ compiler.
+When building _x86_ tests with _GCC_ 3.4.x compiler you may encounter a floating point bug which affects the binary tree test. This bug is similar to [GCC Bug 11040](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=11040). To overcome it, pass `-march=pentium4 -msse2` parameters to a C++ compiler.
 
 ### ODS (OSS)
 If you are building static tests with _ODS (OSS)_ compiler pass `-std=c++03` to C++ compiler flags.
