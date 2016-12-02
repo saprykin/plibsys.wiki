@@ -5,7 +5,8 @@ Version | Compilers | Status | Tests
 --------|-----------|--------|------
 Debian 8 (x64)             | GCC 4.9.2 (x86, x64)         | Compiled | Passed
 Debian 8 (x64)             | Clang 3.4.2 (x86, x64)       | Compiled | Passed
-Debian 8 (x64)             | Intel XE 2016 Update 1 (x64) | Compiled | Passed
+Debian 8 (x64)             | Intel XE 2017 (x86, x64)     | Compiled | Passed
+Debian 8 (x64)             | PGI (x64)                    | Compiled | Passed
 Debian 8.4 (PPC32be)       | GCC 4.9.2                    | Compiled | Passed
 Ubuntu 14.04 LTS (PPC64le) | GCC 4.8.2                    | Compiled | Passed
 Ubuntu 14.04 LTS (PPC64le) | XL C 13.1.4                  | Compiled | Passed
@@ -32,3 +33,6 @@ _Intel_ C/C++ compiler is a part of the [Intel Parallel Studio (XE)](https://sof
 
 ### XL C
 _IBM XL C_ compiler builds the library without any problem. But its C++ sibling has troubles compiling _Boost_-based tests (at least the-now-latest 1.60.0 version is broken under _XL C_ on _Linux_), so I suggest you to use _GCC_ to compile the unit tests. Note that there are two versions of the _XL C_ compilers: general and thread-safe, the latter one has `_r` suffix in its name and is highly recommended to use.
+
+### PGI
+You should not have any problems compiling with _PGI_.
