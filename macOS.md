@@ -3,6 +3,9 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
+Sierra 10.12.1 (x64)     | GCC 6.2.0 (x64)              | Compiled | Passed
+Sierra 10.12.1 (x64)     | Apple Clang 8.0.0 (x64)      | Compiled | Passed
+Sierra 10.12.1 (x64)     | PGI 16.10 (x86)              | Compiled | Passed
 El Capitan 10.11.3 (x64) | GCC 5.2.0 (x64)              | Compiled | Passed
 El Capitan 10.11.3 (x64) | Apple Clang 7.0.2 (x64)      | Compiled | Passed
 El Capitan 10.11.3 (x64) | Intel XE 2016 Update 1 (x64) | Compiled | Passed
@@ -23,3 +26,6 @@ On older _macOS_ systems you may have _Apple GCC_ instead of _Apple Clang_, but 
 
 ### Intel
 For _Intel_ C/C++ compiler you need to prepare development environment first. Run command like `source /opt/intel/bin/iccvars.sh intel64` with appropriate target architecture (or you will risk to get license errors and broken compiler). After that you should pass compiler parameters to _CMake_: `-DCMAKE_C_COMPILER=icc -DCMAKE_CXX_COMPILER=icpc`.
+
+### PGI
+_PGI_ compiler supports only _x86_ shared libraries on _macOS_ so you should use either _x86_ version of the compiler or pass it `-m32` flag. You also need the latest _CMake_ version (at least 3.8.0) as _PGI_ support was [improved](https://gitlab.kitware.com/cmake/cmake/issues/16457).
