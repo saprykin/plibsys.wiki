@@ -4,6 +4,7 @@ Configurations
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
 Sierra 10.12.1 (x64)     | GCC 6.2.0 (x64)              | Compiled | Passed
+Sierra 10.12.1 (x64)     | GCC 5.4.0 (x64)              | Compiled | Passed
 Sierra 10.12.1 (x64)     | Apple Clang 8.0.0 (x64)      | Compiled | Passed
 Sierra 10.12.1 (x64)     | PGI 16.10 (x86)              | Compiled | Passed
 El Capitan 10.11.3 (x64) | GCC 5.2.0 (x64)              | Compiled | Passed
