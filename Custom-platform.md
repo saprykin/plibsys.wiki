@@ -7,6 +7,7 @@ Every platform configuration file must specify implementation models for the fol
 * IPC (semaphores, shared memory).
 * Time profiler.
 * Directory iterating.
+* Shared library loading.
 
 Additionally (not required by default) you can specify implementation models for the following parts of the library:
 * Read-write lock.
@@ -38,6 +39,12 @@ Use `PLIBSYS_TIME_PROFILER_MODEL` _CMake_ variable to define time profiler model
 Use `PLIBSYS_DIR_MODEL` _CMake_ variable to define directory iterating model:
 * win: _Windows_ native directory iterating model.
 * posix: _POSIX_ approach based on _dirent_ structures and calls.
+* none: Empty implementation.
+
+### Shared library loading models
+Use `PLIBSYS_LIBRARYLOADER_MODEL` _CMake_ variable to define shared library loading model:
+* win: _Windows_ library model, uses `LoadLibrary()` call.
+* posix: _POSIX_ library model, uses `dlopen()` call.
 * none: Empty implementation.
 
 ### Read-write lock models
