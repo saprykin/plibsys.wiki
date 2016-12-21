@@ -11,6 +11,7 @@ Here is a list of operating systems and environments used for extensive library 
 * [[DragonFlyBSD|DragonFlyBSD]]
 * [[AIX|AIX]]
 * [[HP-UX|HP-UX]]
+* [[Tru64|Tru64]]
 * [[Solaris|Solaris]]
 * [[IRIX|IRIX]]
 * [[Haiku|Haiku]]
