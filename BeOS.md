@@ -3,8 +3,8 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-6.2 (ZETA) | GCC 2.9 | Compiled | Passed
-6.2 (ZETA) | GCC 3.4.3 | Compiled | Passed
+6.2 (ZETA) | GCC 2.9 | Compiled | 24/27
+6.2 (ZETA) | GCC 3.4.3 | Compiled | 24/27
 
 _BeOS_ is a proprietary 32-bit operating system originally developed by [Be Inc](https://en.wikipedia.org/wiki/Be_Inc.) for _BeBox_ hardware. It was developed to take advantage of multimedia and pervasive multithreading, as well as clean _GUI_ architecture based on _C++_ classes. It has also its own 64-bit journaling file system called [Be File System (BFS)](https://en.wikipedia.org/wiki/Be_File_System).
 
@@ -22,6 +22,11 @@ _BeOS_ installation on modern hardware or as a virtual machine requires some mag
 * To get network card working under _VMware_ you may need to install a driver which could be taken [here](http://www.vi-tech.org/beos.html).
 * To set a proper _VGA_ mode take a sample _VESA_ file from `/boot/home/config/settings/kernel/drivers/sample`, edit it by adding desirable mode in the second line: `mode 1024 768 16` (no extra spaces), and put it to the `/boot/home/config/settings/kernel/drivers` directory. If it doesn't work, you can choose a mode during the boot by hitting _Space_ key.
 
+_BeOS_ lacks any support for named _IPC_ primitives (semaphore, memory). Because of that, the following modules of the library are disabled:
+* Named semaphores.
+* Shared memory.
+* Shared memory buffer.
+
 _CMake_ 2.8.x (early versions) can be easily built with bundled _GCC_ compiler.
 
 ### GCC
@@ -30,3 +35,6 @@ _BeOS_ has ancient version of _GCC_ 2.9 which is capable of compiling library it
 _GCC_ 3.4.3 port (from the link above) was configured to run from `/boot/develop/tools/gnupro`, so you should rename that already existing folder with _GCC_ 2.9 version and put unpacked 3.4.3 version folder under the name `gnupro` instead. You should also pass additional compilation flags with include directories to _CMake_: `-DCMAKE_C_FLAGS="-I/boot/develop/headers -I/boot/develop/headers/posix"`.
 
 To build tests bundled _Boost_ version 1.34.1 should be fine.
+
+### References
+* [The BeBook](https://www.haiku-os.org/legacy-docs/bebook/) is the best source for _API_ reference.
