@@ -17,7 +17,8 @@ Use `PLIBSYS_THREAD_MODEL` _CMake_ variable to define threading model:
 * win: Windows native threading model.
 * posix: _POSIX_ (pthreads) threading model, uses `pthread_create()` and friends.
 * solaris: _Unix International_ threading model found on _Solaris_ and _UnixWare_, uses `thr_create()` and friends.
-* atheos: _AtheOS_ threading model found on _AtheOS_-based operating systems, uses `spawn_thread()` and friends.
+* beos: _BeOS_ threading model, uses `spawn_thread()` and friends,
+* atheos: _AtheOS_ threading model found on _AtheOS_-based operating systems, similar to _BeOS_ and also uses `spawn_thread()` and friends, but some calls have different names or parameters, as well as return codes.
 * none: Empty implementation.
 
 ### IPC models
@@ -32,7 +33,8 @@ Use `PLIBSYS_TIME_PROFILER_MODEL` _CMake_ variable to define time profiler model
 * win: _Windows_ time profiler model, uses `QueryPerformanceCounter()` call.
 * posix: _POSIX_ time profiler model, uses momotonic `clock_gettime()` or `gettimeofday()` calls.
 * solaris: _Solaris_ way, uses `gethrtime()`, can be found also on _HP-UX_.
-* mach: _OS X_ native way, uses `mach_absolute_time()`.
+* mach: _OS X_ native way, uses `mach_absolute_time()` call.
+* beos: _BeOS_ native way, uses 'system_time()' call.
 * generic: Almost unusable approach based on seconds accuracy using `time()` call.
 
 ### Directory iterating models
@@ -45,6 +47,7 @@ Use `PLIBSYS_DIR_MODEL` _CMake_ variable to define directory iterating model:
 Use `PLIBSYS_LIBRARYLOADER_MODEL` _CMake_ variable to define shared library loading model:
 * win: _Windows_ library model, uses `LoadLibrary()` call.
 * posix: _POSIX_ library model, uses `dlopen()` call.
+* beos: _BeOS_ library model, uses `load_add_on()` call.
 * none: Empty implementation.
 
 ### Read-write lock models
