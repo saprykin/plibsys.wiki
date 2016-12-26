@@ -20,3 +20,4 @@ Here is a list of operating systems and environments used for extensive library 
 * [[SCO OpenServer 5|SCO OpenServer 5]]
 * [[OpenVMS|OpenVMS]]
 * [[Syllable|Syllable]]
+* [[BeOS|BeOS]]
