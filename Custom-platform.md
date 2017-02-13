@@ -44,6 +44,7 @@ Use `PLIBSYS_TIME_PROFILER_MODEL` _CMake_ variable to define time profiler model
 Use `PLIBSYS_DIR_MODEL` _CMake_ variable to define directory iterating model:
 * win: _Windows_ native directory iterating model.
 * posix: _POSIX_ approach based on _dirent_ structures and calls.
+* os2: _OS/2_ native directory iterating model.
 * none: Empty implementation.
 
 ### Shared library loading models
