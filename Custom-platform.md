@@ -17,7 +17,8 @@ Use `PLIBSYS_THREAD_MODEL` _CMake_ variable to define threading model:
 * win: Windows native threading model.
 * posix: _POSIX_ (pthreads) threading model, uses `pthread_create()` and friends.
 * solaris: _Unix International_ threading model found on _Solaris_ and _UnixWare_, uses `thr_create()` and friends.
-* beos: _BeOS_ threading model, uses `spawn_thread()` and friends,
+* os2: _OS/2_ threading model, uses `_beginthread()` and `Dos*` family of calls.
+* beos: _BeOS_ threading model, uses `spawn_thread()` and friends.
 * atheos: _AtheOS_ threading model found on _AtheOS_-based operating systems, similar to _BeOS_ and also uses `spawn_thread()` and friends, but some calls have different names or parameters, as well as return codes.
 * none: Empty implementation.
 
@@ -26,6 +27,7 @@ Use `PLIBSYS_IPC_MODEL` _CMake_ variable to define _IPC_ model:
 * win: _Windows_ native _IPC_ model.
 * posix: _POSIX IPC_ model, uses `sem_open()`, `shm_open()` and friends.
 * sysv: _UNIX System V IPC_ model, uses `semget()`, `shmget()` and friends.
+* os2: _OS/2_ model, uses `DosAllocSharedMem()` for shared memory, semaphores are not supported.
 * none: Empty implementation.
 
 ### Time profiler models
@@ -34,6 +36,7 @@ Use `PLIBSYS_TIME_PROFILER_MODEL` _CMake_ variable to define time profiler model
 * posix: _POSIX_ time profiler model, uses momotonic `clock_gettime()` or `gettimeofday()` calls.
 * solaris: _Solaris_ way, uses `gethrtime()`, can be found also on _HP-UX_.
 * mach: _OS X_ native way, uses `mach_absolute_time()` call.
+* os2: _OS/2_ native way, uses `DosTmrQueryTime()` call.
 * beos: _BeOS_ native way, uses 'system_time()' call.
 * generic: Almost unusable approach based on seconds accuracy using `time()` call.
 
@@ -47,6 +50,7 @@ Use `PLIBSYS_DIR_MODEL` _CMake_ variable to define directory iterating model:
 Use `PLIBSYS_LIBRARYLOADER_MODEL` _CMake_ variable to define shared library loading model:
 * win: _Windows_ library model, uses `LoadLibrary()` call.
 * posix: _POSIX_ library model, uses `dlopen()` call.
+* os2: _OS/2_ library model, uses `DosLoadModule()` call.
 * beos: _BeOS_ library model, uses `load_add_on()` call.
 * none: Empty implementation.
 
