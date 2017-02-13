@@ -37,7 +37,7 @@ Use `PLIBSYS_TIME_PROFILER_MODEL` _CMake_ variable to define time profiler model
 * solaris: _Solaris_ way, uses `gethrtime()`, can be found also on _HP-UX_.
 * mach: _OS X_ native way, uses `mach_absolute_time()` call.
 * os2: _OS/2_ native way, uses `DosTmrQueryTime()` call.
-* beos: _BeOS_ native way, uses 'system_time()' call.
+* beos: _BeOS_ native way, uses `system_time()` call.
 * generic: Almost unusable approach based on seconds accuracy using `time()` call.
 
 ### Directory iterating models
