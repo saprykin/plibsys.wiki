@@ -4,6 +4,8 @@ To build tests you need [_Boost_](http://www.boost.org) libraries. Actually you 
 ## Dynamic libraries
 This way you need to build _Boost_ libraries or install it from the package on a building host. The main advantage is that building process is very fast, but you need libraries to be built before configuring the project. This is the default approach used by the build configuration system.
 
+There is also a separate _bash_ script in `scripts` directory to run compiled tests in case if _CMake_ is not capable to run tests (i.e. on _OS/2_).
+
 ## Single header
 Sometimes you do not have possibility to build _Boost_ libraries or you have constrained resources on a building host. In that case you can pass to _CMake_ `PLIBSYS_TESTS_STATIC=ON` variable to tell it to use single header variant of the _Boost_ UTF. This way the _Boost_ UTF will be included completely in every test executable, so the compilation process will be rather slow. But as an advantage you do not need _Boost_ anymore after the compilation. Even to run tests.
 
