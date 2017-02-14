@@ -54,7 +54,7 @@ Description of other linkers are available [here](https://trac.netlabs.org/libc/
 
 To run _CMake_ correctly, you need to specify full paths to compilers, as well as paths to _kLIBC_ headers and libraries: `-DCMAKE_C_COMPILER=/usr/local473/bin/gcc.exe -DCMAKE_CXX_COMPILER=/usr/local473/bin/g++.exe -DCMAKE_C_FLAGS="-I/usr/include -L/usr/lib" -DCMAKE_CXX_FLAGS="-I/usr/include -L/usr/lib"`.
 
-Use bundled _Boost_ 1.34 to compile tests.
+Use bundled _Boost_ 1.34 to compile tests. To run tests, use a separate script from the `scripts` directory as _CMake_ is not able to run compiled tests (due to internal errors).
 
 You need at least _OS/2 Warp_ version which has _TLS_ support.
 
