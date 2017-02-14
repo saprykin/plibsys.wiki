@@ -19,6 +19,6 @@ Here is a list of operating systems and environments used for extensive library 
 * [[UnixWare|UnixWare]]
 * [[SCO OpenServer 5|SCO OpenServer 5]]
 * [[OpenVMS|OpenVMS]]
-* [[OS/2|OS/2]]
+* [[OS/2|OS2]]
 * [[Syllable|Syllable]]
 * [[BeOS|BeOS]]
