@@ -24,7 +24,7 @@ To build the library (as well as most of other available software) you need a _U
 
 Use Paul Smedley's [ports](http://os2ports.smedley.id.au) to get the latest versions of _CMake_ and _GCC_. A great source of software for _OS/2_ is [Hobbes](http://hobbes.nmsu.edu) archive, also. Please note, that _CMake_ is __not capable__ to run compiled tests, so use library's own script.
 
-_OS/2_ lacks support for process-wide names semaphores, thus they are not available across it.
+__Note:__ _OS/2_ lacks support for process-wide names semaphores, thus they are not available across it. Also memory mapping commits all the pages at the moment of allocation.
 
 `os2tk5` packages comes with good documentation of _API_ available in the system in the form of .INF files, which can be viewed with `VIEW.EXE` utility. 
 
@@ -40,7 +40,9 @@ After installing _GCC_ from any source, you need to be sure that it is configure
 * Add _GCC_ prefix path to the `PATH` variable, i.e. `c:/usr/local473/libexec/gcc/i386-pc-os2-emx/4.7.3`.
 * Set `MAKESHELL` to `c:\usr\bin\bash.exe` (or where it is).
 
-Another important step is to specify which linker you are going to use with _GCC_. There are different linkers available (_GNU_ `ld`, _Watcom_, _IBM_, etc), _Watcom_'s is not a bad choice:
+_GCC_ on _OS/2_ can generate object files in two different object formats (controlled by `-Zomf` flag when compiling): _a.out_ and _OMF_. _a.out_ can be converted to _OMF_ using `emxomf.exe` tool, but not vice versa. _OS/2_ executes _OMF_ binaries. One of the drawbacks of the _a.out_ format is that there are no debuggers to understand its debug symbols (except ancient port of `gdb` for _EMX_). After compiling binary objects one of the two main linkers is invoked (controlled by `-Zomf` flag when linking): _GNU_ `ld` (comes from `binutils`) or `emxomfld.exe`. The former only supports _a.out_ format, the latter supports only _OMF_ format (but can make automatic conversion from the `a.out` format). `emxomfld.exe` also uses one of the third-party linkers (i.e. _Watcom_, _IBM_), which you need to define.
+
+For example, to use _Watcom_ linker, define the following environment variables:
 * Set `EMXOMFLD_TYPE` to `WLINK`.
 * Set `EMXOMFLD_LINKER` to `wl.exe` (should be in your `PATH`).
 
@@ -48,7 +50,7 @@ If you are going to use _Watcom_ linker with _GCC_, also install additional pack
 * gcc-wlink
 * watcom-wlink-hll
 
-This suggests you to use _Watcom_ linker, but you can also use another one, see the link for _GCC_ options below.
+Description of other linkers are available [here](https://trac.netlabs.org/libc/wiki/kOptions). But be noted, that _CMake_ uses _GCC_ with _OMF_ object type for compiled binaries.
 
 To run _CMake_ correctly, you need to specify full paths to compilers, as well as paths to _kLIBC_ headers and libraries: `-DCMAKE_C_COMPILER=/usr/local473/bin/gcc.exe -DCMAKE_CXX_COMPILER=/usr/local473/bin/g++.exe -DCMAKE_C_FLAGS="-I/usr/include -L/usr/lib" -DCMAKE_CXX_FLAGS="-I/usr/include -L/usr/lib"`.
 
