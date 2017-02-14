@@ -18,31 +18,43 @@ To simplify software installation you can use _Arca Noae_'s [package manager](ht
 To build the library (as well as most of other available software) you need a _UNIX_-like environment, including `bash` shell, `make` utility and others. The best and easiest way to get them is to use the above mentioned package manager. Here is a list of packages you need first:
 * bash
 * gcc
-* gcc-wlink
 * kbuild-make
 * libc-devel
 * os2tk45
-* watcom-wlink-hll
 
 Use Paul Smedley's [ports](http://os2ports.smedley.id.au) to get the latest versions of _CMake_ and _GCC_. A great source of software for _OS/2_ is [Hobbes](http://hobbes.nmsu.edu) archive, also. Please note, that _CMake_ is __not capable__ to run compiled tests, so use library's own script.
 
-_OS/2_ lacks support for process-wide names semaphores, thus it doesn't available across it.
+_OS/2_ lacks support for process-wide names semaphores, thus they are not available across it.
+
+`os2tk5` packages comes with good documentation of _API_ available in the system in the form of .INF files, which can be viewed with `VIEW.EXE` utility. 
 
 ### GCC
-Modern _GCC_ uses parts of old [EMX](https://en.wikipedia.org/wiki/EMX_(programming_environment)) environment and [kLIBC](http://trac.netlabs.org/libc/wiki) library. You can also find _GCC_ 2.x from the old _EMX_ environment, but it is not recommended to use it.
+There are two ways of using _GCC_:
+* [EMX](https://en.wikipedia.org/wiki/EMX_(programming_environment)) environment with old _GCC_ 2.x.
+* [kLIBC](http://trac.netlabs.org/libc/wiki) runtime library which provides _POSIX_ compatibility layer, and _GCC_ (including the latest 6.x versions) on top of it.
+
+The first one is outdated, but some parts of it are still used for development. The best option is the _kLIBC_ runtime library which makes porting also easier.
 
 After installing _GCC_ from any source, you need to be sure that it is configured correctly. To do that, add several environment variables in `C:\CONFIG.SYS` file (restart is required after changing it):
 * Add path to your compiler binary to the `PATH` variable, i.e. `c:/usr/local473/bin`.
 * Add _GCC_ prefix path to the `PATH` variable, i.e. `c:/usr/local473/libexec/gcc/i386-pc-os2-emx/4.7.3`.
 * Set `MAKESHELL` to `c:\usr\bin\bash.exe` (or where it is).
+
+Another important step is to specify which linker you are going to use with _GCC_. There are different linkers available (_GNU_ `ld`, _Watcom_, _IBM_, etc), _Watcom_'s is not a bad choice:
 * Set `EMXOMFLD_TYPE` to `WLINK`.
 * Set `EMXOMFLD_LINKER` to `wl.exe` (should be in your `PATH`).
 
-This suggests you to use _Watcom_ linker, but you can also use another one, see a link for _GCC_ options below.
+If you are going to use _Watcom_ linker with _GCC_, also install additional packages:
+* gcc-wlink
+* watcom-wlink-hll
+
+This suggests you to use _Watcom_ linker, but you can also use another one, see the link for _GCC_ options below.
 
 To run _CMake_ correctly, you need to specify full paths to compilers, as well as paths to _kLIBC_ headers and libraries: `-DCMAKE_C_COMPILER=/usr/local473/bin/gcc.exe -DCMAKE_CXX_COMPILER=/usr/local473/bin/g++.exe -DCMAKE_C_FLAGS="-I/usr/include -L/usr/lib" -DCMAKE_CXX_FLAGS="-I/usr/include -L/usr/lib"`.
 
 Use bundled _Boost_ 1.34 to compile tests.
+
+You need at least _OS/2 Warp_ version which has _TLS_ support.
 
 ### References
 * [EDM2](http://www.edm2.com/index.php/Main_Page) is one of the best source of information for _OS/2_.
