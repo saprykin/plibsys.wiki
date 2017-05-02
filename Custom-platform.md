@@ -68,4 +68,4 @@ You can also tune compilation process using the following _CMake_ variables:
 * `PLIBSYS_PLATFORM_DEFINES` - compiler definitions.
 * `PLIBSYS_PLATFORM_CFLAGS` - compiler flags.
 * `PLIBSYS_PLATFORM_LINK_LIBRARIES` - linker libraries.
-* `PLIBSYS_PLATFORM_LDLAGS` - linker flags.
+* `PLIBSYS_PLATFORM_LDFLAGS` - linker flags.
