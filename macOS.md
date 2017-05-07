@@ -3,13 +3,10 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Sierra 10.12.1 (x64)     | GCC 6.2.0 (x64)              | Compiled | Passed
-Sierra 10.12.1 (x64)     | GCC 5.4.0 (x64)              | Compiled | Passed
-Sierra 10.12.1 (x64)     | Apple Clang 8.0.0 (x64)      | Compiled | Passed
-Sierra 10.12.1 (x64)     | PGI 16.10 (x86)              | Compiled | Passed
-El Capitan 10.11.3 (x64) | GCC 5.2.0 (x64)              | Compiled | Passed
-El Capitan 10.11.3 (x64) | Apple Clang 7.0.2 (x64)      | Compiled | Passed
-El Capitan 10.11.3 (x64) | Intel XE 2016 Update 1 (x64) | Compiled | Passed
+Sierra 10.12.4 (x64)     | GCC 6.3.0 (x64)              | Compiled | Passed
+Sierra 10.12.4 (x64)     | GCC 5.4.0 (x64)              | Compiled | Passed
+Sierra 10.12.4 (x64)     | Apple Clang 8.1.0 (x64)      | Compiled | Passed
+Sierra 10.12.4 (x64)     | PGI 16.10 (x86)              | Compiled | Passed
 Leopard 10.5.8 (PPC32be) | Apple GCC 4.2.1              | Compiled | Passed
 Leopard 10.5.8 (PPC32be) | Clang 3.4.0                  | Compiled | Passed
 
@@ -30,3 +27,13 @@ For _Intel_ C/C++ compiler you need to prepare development environment first. Ru
 
 ### PGI
 _PGI_ compiler supports only _x86_ shared libraries on _macOS_ so you should use either _x86_ version of the compiler or pass it `-m32` flag. You also need the latest _CMake_ version (at least 3.8.0) as _PGI_ support was [improved](https://gitlab.kitware.com/cmake/cmake/issues/16457).
+
+**Note**. Starting from version 17.4 _x86_ support was removed. It means that you are no longer able to compile shared libraries on _macOS_ with _PGI_ compiler.
+
+If you are upgrading your _Xcode_ version after _PGI_ installation, you need to either reinstall _PGI_ or adjust include paths to a new version in `localrc` file located in _PGI_'s `bin` directory. The best way to do that is to run `makelocalrc` script located in the _PGI_'s `bin` directory, i.e.:
+
+`sudo /opt/pgi/osx86/2016/bin/makelocalrc /opt/pgi/osx86/16.10 -l /opt/pgi/license.dat -x`
+
+You need to run this for each of the compiler versions installed.
+
+Starting from _Xcode_ 8.3.x there are potential changes which affect _PGI_ 16.10 linking, thus it is recommended to stick with _Xcode_ 8.2.x for _PGI_ compiler. 
