@@ -16,6 +16,7 @@ Here is a list of operating systems and environments used for extensive library 
 * [[IRIX|IRIX]]
 * [[Haiku|Haiku]]
 * [[QNX Neutrino|QNX Neutrino]]
+* [[BlackBerry 10|BlackBerry 10]]
 * [[UnixWare|UnixWare]]
 * [[SCO OpenServer 5|SCO OpenServer 5]]
 * [[OpenVMS|OpenVMS]]
