@@ -37,6 +37,8 @@ If you are going to build _Clang_ by yourself [this manual](http://here-be-brace
 Using _Intel_ C/C++ compiler is straightforward: setup development environment using supplied scripts with appropriate _Visual Studio_ version and target architecture (_Intel_ doesn't supply linker). Run _CMake_ from the prepared environment and point out path to _Intel_ C/C++ compiler for selected target architecture.
 
 ### Visual Studio
+Easiest way to integrate the library into the _Visual Studio_ is to use [vcpkg](https://github.com/Microsoft/vcpkg) packaging tool which provides lot of packages out of the box. It supports builds for _Visual Studio_ 2015 and 2017.
+
 Using _Visual Studio_ is really easy: run _CMake_, choose required solution generator, run it and open generated solution in _Visual Studio_.
 
 ### Open Watcom
