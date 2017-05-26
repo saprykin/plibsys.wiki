@@ -28,4 +28,8 @@ More about _C++11_ memory model in _GCC_:
 ## Other options
 By default shared and static libraries are built both. You can disable the static build by passing `PLIBSYS_BUILD_STATIC=OFF` variable to _CMake_ while configuring the project.
 
-Code coverage build can be enabled using `PLIBSYS_COVERAGE` option.
+Code coverage build can be enabled using `PLIBSYS_COVERAGE` option. Disabled by default.
+
+To disable building tests use `PLIBSYS_TESTS` option. Enabled by default.
+
+To disable building _HTML_ documentation with _Doxygen_ tool use `PLIBSYS_BUILD_DOC` option. Enabled by default.
