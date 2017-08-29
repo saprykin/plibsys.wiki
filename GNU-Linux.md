@@ -36,3 +36,10 @@ _IBM XL C_ compiler builds the library without any problem. But its C++ sibling 
 
 ### PGI
 You should not have any problems compiling with _PGI_.
+
+### Cray
+_CMake_ has improved support for _Cray_ environment starting from version 3.5, thus it is recommended to use a new version if possible. By default _Cray_ uses static linking for libraries, but if you still want to build a shared one as well, perform `export CRAYPE_LINK_TYPE=dynamic` before configuring the library.
+
+Usually you compile binaries on a special terminal, thus to produce an optimized binary for a compute node you need to cross-compile. This is done by passing `-DCMAKE_SYSTEM_NAME=CrayLinuxEnvironment` while configuring the library.
+
+Some tips for software compilation on _Cray_ are available [here](http://docs.cray.com/books/S-2801-1608/S-2801-1608.pdf).
