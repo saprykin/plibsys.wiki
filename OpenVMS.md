@@ -24,7 +24,7 @@ _VAX_ platform is not supported by the library for several reasons:
 
 One of the major problems to port software on _OpenVMS_ is a different environment which is not a _UNIX_-like. It has its own command-line interpreter called _DIGITAL Command Language (DCL)_ which is completely different from the _bash_. It is possible to install the _bash_ and some other _GNU_ utilities and libraries through the [GNV](https://sourceforge.net/projects/gnv/) which can make your life a bit easier. But it also creates a huge dependence for building software.
 
-According to numerous discussions regarding _CMake_ on _OpenVMS_ for now there was no success in bootstrapping _CMake_ on this system. That's why we have to use our own _DCL_ build script to compile the library and tests. _Boost Unit Test Framework_ seems to work fine on _OpenVMS_, though it lacks support for any build system, so you have to use it in the header-only mode.
+According to numerous discussions regarding _CMake_ on _OpenVMS_ for now there was no success in bootstrapping _CMake_ on this system. That's why we have to use our own _DCL_ build script to compile the library and tests.
 
 Though _OpenVMS_ starting from version 8.4 has support for _POSIX_ and _System V_ named semaphores, they are actually [broken](https://groups.google.com/forum/#!topic/comp.os.vms/ySlKal2n51Y), which is an essential thing for several library modules. Because of that, the following modules of the library are broken (but compiled fine):
 * Named semaphores.
