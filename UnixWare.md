@@ -5,7 +5,7 @@ Version | Compilers | Status | Tests
 --------|-----------|--------|------
 7.1.4 (x86) | GCC 2.95.3 (x86) | Compiled | Passed
 
-Currently _UnixWare_ is distributed by _Xinuos_, developed by _Novell_ and _SCO_. _UnixWare_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Lot of additional software packages are available from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/uw7/Packages/) repository. I would recommend you to install at least _bash_, _tar_, _gzip_ and _openssh_ packages to make life a bit easier. _Boost_ library and _CMake_ are not available.
+Currently _UnixWare_ is distributed by _Xinuos_, developed by _Novell_ and _SCO_. _UnixWare_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Lot of additional software packages are available from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/uw7/Packages/) repository. I would recommend you to install at least _bash_, _tar_, _gzip_ and _openssh_ packages to make life a bit easier. _CMake_ is not available there.
 
 Quick tips for the package management:
 * To install a package (a .pkg file) use the following command: `pkgadd -d /full/path/to/package all`.
@@ -33,7 +33,7 @@ Now we can prepare working _CMake_. I have picked up version 2.8.12.2 (maybe 3.x
 * Run _CMake_ bootstrap process with `./bootstrap` command.
 * Now you can compile _CMake_ with `make` command and after that build installation packages with `make package` command.
 
-From now you can use _CMake_ to build working library without _Boost_ tests. To build _Boost_ along with the tests you need at least _GCC_ 2.95.3. Building _GCC_ 2.95.3 is quite easy.
+From now you can use _CMake_ to build working library. You can also build _GCC_ 2.95.3 version, it is quite easy.
 * Install `bison` from _Skunkware_.
 * Download and unpack [GCC 2.95.3](https://ftp.gnu.org/gnu/gcc/).
 * Set `CFLAGS` and `CXXFLAGS` environment variables to `/usr/local/include/g++-3` because system itself lacks some required headers.
@@ -42,8 +42,6 @@ From now you can use _CMake_ to build working library without _Boost_ tests. To 
 * During the building process you can get errors about some functions redefinitions (like `abs`) in new _GCC_'s headers. Just comment them out (in the building tree) and re-run building.
 * Install new _GCC_ with `make install` command.
 * Fix `<prefix>/lib/gcc-lib/i686-UnixWare*-sysv5/2.95.3/include/syslimits.h` header: append `LL` suffix to `LLONG_MAX` constant value and `ULL` to `ULLONG_MAX`.
-
-You can use _Boost_ 1.34.1 (use static tests option, I haven't tried to build the whole _Boost_) for the tests. Also pass `-ftemplate-depth-30` to C++ compiler flags.
 
 ### Additional references
 * [About UDK features](http://www.sco.com/developers/products/udk.html)
