@@ -7,7 +7,7 @@ _plibsys_ is a cross-platform system C library with some helpful routines. Its m
 To build on _OpenVMS_ refer to separate [instructions](https://github.com/saprykin/plibsys/master/platforms/vms-general/README.md).
 
 ## Testing
-[CTest](https://www.cmake.org/Wiki/CMake/Testing_With_CTest) from _CMake_ is used for tests management, while the [Boost](http://www.boost.org/) libraries are used to write unit tests. Read more about [[testing|Building tests]].
+[CTest](https://www.cmake.org/Wiki/CMake/Testing_With_CTest) from _CMake_ is used for tests management. Read more about [[testing|Building tests]].
 
 To run tests on _OpenVMS_ refer to separate [instructions](https://github.com/saprykin/plibsys/tree/master/platforms/vms-general).
 
