@@ -16,4 +16,4 @@ To cross-compile the library for _BlackBerry 10_ you need to issue a command sim
 
 `cmake -DCMAKE_TOOLCHAIN_FILE=<path_to_library>/platforms/bb10-qcc/blackberry.cmake <path_to_library>`
 
-_Boost_ is not officially supported on _BlackBerry 10_, as well as testing software on that platform is a bit tricky, thus all functionality is not tested, but as _BlackBerry 10_ itself based on _QNX_, everything should work.
+Testing software on _BlackBerry 10_ is a bit tricky, thus all functionality is not tested, but as _BlackBerry 10_ itself based on _QNX_, everything should work.
