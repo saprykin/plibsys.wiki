@@ -17,7 +17,7 @@ _IRIX_ has three _ABI_ types (from the _ABI_ man page):
 
 You should compile all you code using the single _ABI_ type.
 
-_CMake_ is available in the _Nekoware_ repository as well as on the official site in the archive. Bundled version of the _Boost_ compiles without any problems.
+_CMake_ is available in the _Nekoware_ repository as well as on the official site in the archive.
 
 You can (almost) safely mix _C_ code compiled with both _GCC_ and _MIPSpro_ as well as link that code with the _C++_ compiled one. But you couldn't mix _C++_ compiled with the both compilers. [Read more](http://www.nekochan.net/wiki/MIPSpro) about _MIPSpro_ compiler and its relation with _GCC_.
 
