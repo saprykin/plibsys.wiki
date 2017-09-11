@@ -5,7 +5,7 @@ Version | Compilers | Status | Tests
 --------|-----------|--------|------
 5.0.7 (x86) | GCC 2.95.3 | Compiled | Passed
 
-Currently _OpenServer_ is distributed by _Xinuos_, developed by _SCO_. _OpenServer_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Lot of additional software packages are available from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/osr5/) repository. _Boost_ library and _CMake_ are not available.
+Currently _OpenServer_ is distributed by _Xinuos_, developed by _SCO_. _OpenServer_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Lot of additional software packages are available from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/osr5/) repository, but _CMake_ is not available.
 
 For package management you can use the same `pkgadd` and `pkgrm` commands as for _UnixWare_, but some software comes in form of media images (files named like _VOL.000.000_ after extracting from a VOLS archive). To install those files:
 * Put them into an empty directory (i.e. `/tmp/foobar`).
@@ -39,8 +39,6 @@ Before moving next compile and install _FSU Pthreads_ 3.14. You must compile it 
 * **Note.** Do not run `configure` script because _Makefile_ is tuned for _OpenServer_ 5 and you will lose all required changes.
 
 Now you are ready to build the library. Make sure that _libmalloc.a_ in `/usr/lib` will be found first by the linker.
-
-You can use _Boost_ 1.34.1 (use static tests option, I haven't tried to build the whole _Boost_) for the tests. Also pass `-ftemplate-depth-30` to C++ compiler flags.
 
 ### Additional references
 * [Latest updates](ftp://ftp.sco.com/pub/openserver5/507/)
