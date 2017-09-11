@@ -34,7 +34,5 @@ _BeOS_ has ancient version of _GCC_ 2.9 which is capable of compiling library it
 
 _GCC_ 3.4.3 port (from the link above) was configured to run from `/boot/develop/tools/gnupro`, so you should rename that already existing folder with _GCC_ 2.9 version and put unpacked 3.4.3 version folder under the name `gnupro` instead. You should also pass additional compilation flags with include directories to _CMake_: `-DCMAKE_C_FLAGS="-I/boot/develop/headers -I/boot/develop/headers/posix"`.
 
-To build tests bundled _Boost_ version 1.34.1 should be fine.
-
 ### References
 * [The BeBook](https://www.haiku-os.org/legacy-docs/bebook/) is the best source for _API_ reference.
