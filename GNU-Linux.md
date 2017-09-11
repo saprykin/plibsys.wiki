@@ -32,7 +32,7 @@ You should not have any problems compiling with _Clang_.
 _Intel_ C/C++ compiler is a part of the [Intel Parallel Studio (XE)](https://software.intel.com/en-us/intel-parallel-studio-xe) which is a commercial software. But you may have a possibility to [get it for free](https://software.intel.com/en-us/qualify-for-free-software), at least for _GNU/Linux_. On some old distributions you may encounter problems with _Parallel Studio (XE)_ installation due to _wget_ security certificates check for _Intel_'s site. To fix it you can edit an installation script and pass `--no-check-certificate` option to _wget_ everywhere in the script. You should also setup `LD_LIBRARY_PATH` variable to make _Intel_ libraries available for dynamic linker to run compiled binaries.
 
 ### XL C
-_IBM XL C_ compiler builds the library without any problem. But its C++ sibling has troubles compiling _Boost_-based tests (at least the-now-latest 1.60.0 version is broken under _XL C_ on _Linux_), so I suggest you to use _GCC_ to compile the unit tests. Note that there are two versions of the _XL C_ compilers: general and thread-safe, the latter one has `_r` suffix in its name and is highly recommended to use.
+_IBM XL C_ compiler builds the library without any problem. Note that there are two versions of the _XL C_ compilers: general and thread-safe, the latter one has `_r` suffix in its name and is highly recommended to use.
 
 ### PGI
 You should not have any problems compiling with _PGI_.
