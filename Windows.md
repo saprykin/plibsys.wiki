@@ -10,7 +10,7 @@ Windows 7 SP1 (x64)  | Visual Studio 2012 (x86, x64) | Compiled | Passed
 Windows 7 SP1 (x64)  | Visual Studio 2015 (x86, x64) | Compiled | Passed
 Windows XP SP3 (x86) | Visual Studio 2015 (x86)      | Compiled | Passed
 Windows XP SP3 (x86) | Borland 5.82 (x86)            | Compiled | Passed
-Windows XP SP3 (x86) | Open Watcom 1.9 (x86)         | Compiled | Not run
+Windows XP SP3 (x86) | Open Watcom 1.9 (x86)         | Compiled | Passed
 
 Regular test builds are run on [AppVeyor](https://ci.appveyor.com/project/saprykin/plibsys).
 
@@ -42,7 +42,7 @@ Easiest way to integrate the library into the _Visual Studio_ is to use [vcpkg](
 Using _Visual Studio_ is really easy: run _CMake_, choose required solution generator, run it and open generated solution in _Visual Studio_.
 
 ### Open Watcom
-[Open Watcom](http://www.openwatcom.org) is an open source compiler with cross-compiling support.
+[Open Watcom](http://www.openwatcom.org) is an open source compiler with cross-compiling support. Works without issues.
 
 ### Borland
 [Borland C++](https://en.wikipedia.org/wiki/Borland_C%2B%2B) is a compiler developed by [Borland](https://en.wikipedia.org/wiki/Borland) and [CodeGear](https://en.wikipedia.org/wiki/CodeGear). Now it is developed by [Embarcadero](https://en.wikipedia.org/wiki/Embarcadero_Technologies). I do not recommend you to use versions prior 5.7 (_Borland C++ Builder 2006_) because they have brain-damaged socket subsystem implementation which is not fully compatible with _WinSock2_ behavior.
