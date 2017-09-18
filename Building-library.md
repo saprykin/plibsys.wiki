@@ -1,6 +1,19 @@
 # Building library
 [CMake](https://www.cmake.org) build system is used to configure the library for building. You can get more information about _CMake_ in the [documentation](https://cmake.org/cmake/help/latest/).
 
+_CMake_ encourages to use out-of-source builds to not to pollute the directory with source code with compiled binaries. Typical building scenario on UNIX-like system looks as following:
+
+    mkdir ./plibsys-build
+    cd ./plibsys-build
+    cmake -DCMAKE_BUILD_TYPE=Release ../plibsys
+    make
+
+The above example assumes that source code and build directories are on the same hierarchy level. It is recommended to run tests after building the library. To do that, perform the following command in the build directory:
+
+    ctest
+
+Use `-G` option to select build system other than based on `Makefile`. To pass any variable to _CMake_ use `-D` option.
+
 Use `CMAKE_C_COMPILER` variable to override default C compiler, and `CMAKE_CXX_COMPILER` variable to override default C++ compiler.
 
 Use `CMAKE_C_FLAGS` variable to add specific compilation flags to C compiler, and `CMAKE_CXX_FLAGS` variable for C++ compiler.
