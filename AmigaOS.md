@@ -3,10 +3,48 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-4.1 (FE Update 1) | GCC 4.9.3 | Compiled | Passed
+4.1 (FE Update 2) | GCC 4.9.3 | Compiled | Passed
+
+### About
 
 _AmigaOS_ is a proprietary operating system initially developed by [Commodore International](https://en.wikipedia.org/wiki/Commodore_International), and first released in 1985, along with the launch of [Amiga 1000](https://en.wikipedia.org/wiki/Amiga_1000) computer. Later the development has beed continued by [Haage & Partner](https://en.wikipedia.org/wiki/Haage_%26_Partner) and [Hyperion Entertainment](http://www.hyperion-entertainment.biz). First versions required _Motorola_ 68000 CPU, but the recent release supports only _PowerPC_ architecture . The system itself is a single-user. It has a windowing system _Intuition_ and a graphical desktop file manager called _Workbench_. Currently _AmigaOS_ is still under development.
 
+### Installation
+
 In general, you need to buy special hardware in order to run _AmigaOS_. Some of the compatible hardware is listed [here](http://www.amigaos.net/content/72/supported-hardware). But there are also some software emulators available:
 * [WinUAE](http://www.winuae.net): Windows-based _Amiga_ hardware emulator.
+* [WinFellow](http://petschau.github.io/WinFellow/): Windows-based _Amiga_ hardware emulator.
 * [FS-UAE](https://fs-uae.net): Cross-platform _Amiga_ hardware emulator, supports major host operating systems (_Windows_, _GNU/Linux_, _macOS_).
+
+_FS-UAE_ is a good choice: it's cross-platform, it's free and open-source, it has a nice community.
+
+In order to boot and run _AmigaOS_ even on emulated hardware, you also need to provide a firmware called _ROM_ (or _Kickstart ROM_). These _ROMs_ could be either found somewhere on the Internet or you can purchase them (all) officially with [Amiga Forever](http://www.amigaforever.com) bundle which comes with emulator and a huge collection of original games as well. You also need to select right version of _ROM_ depending on emulated hardware and _AmigaOS_ version. _FS-UAE_ provides some [information](https://fs-uae.net/docs/kickstarts) about _ROMs_ and which versions could be used for better utilization.
+
+Emulator parameters are need to be carefully selected. Here is a working example of configuration file used for _FS-UAE_:
+```[fs-uae]
+accelerator = cyberstorm-ppc
+accelerator_memory = 131072
+amiga_model = A4000/OS4
+blizzard_scsi_kit = 1
+chip_memory = 2048
+cpu = 68060
+fast_memory = 8192
+floppy_drive_speed = 0
+graphics_card = picasso-iv-z3
+graphics_memory = 131072
+hard_drive_0 = AmigaOS4.1-dev.hdf
+kickstart_file = Kickstart v3.1 rev 40.70 (1993)(Commodore)(A4000)[h ShapeShifter].rom
+network_card = a2065
+zorro_iii_memory = 131072
+```
+
+Also note that for _FS-UAE_ you need to install _QEMU_ plugin (which is available for download on the web-site) for _PowerPC_ emulation.
+
+First, you need to create a hard drive for the emulator. _FS-UAE_ has a menu option with _HDF_ creator. Use it to create an HDF disk (RDB type). To start the installation from the distribution _CD_, you need to specify both bootable floppy (usually comes with distribution) and _CD_ in the emulator. You may try to use only a _CD_ while apply some configuration tricks (see installation guides). The installation guides are available which cover the installation procedure in details. The one of the best is [this](http://amigax1000.blogspot.ch/2015/03/amigaos-41-fe-classic-on-fs-uae-2529.html). Just follow the steps carefully. [This](http://thomas-rapp.homepage.t-online.de/os41uae/index.html) may be good for _WinUAE_.
+
+After the main installation you can install _AmigaOS_ updates and additional software. A huge collection of pre-compiled software for _AmigaOS_ is available on [OS4Depot](http://os4depot.net/index.php) and [Aminet](http://aminet.net).
+
+### Native development
+
+For native development you need to install [SDK](http://www.hyperion-entertainment.biz/index.php?option=com_registration&view=files&parent=30&Itemid=63) first. After that install _CMake_ from _OS4Depot_. Probably you also need to install some dependent packages manually, i.e. _librtmp_, _libcurl_, _libopenssl_. For some reason these packages doesn't provide proper symbolic links (with versions suffix) to the libraries, thus you need manually create missing links in `/SObjs` directory. _CMake_ will tell which links exactly are missing.
+
