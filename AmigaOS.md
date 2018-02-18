@@ -54,7 +54,7 @@ After that use _CMake_ as regularly to compile the library.
 
 A probably more convenient way to develop software for _AmigaOS_ is cross-compilation. There is a nice [adtools](https://github.com/sba1/adtools) project which provides a convenient way to prepare a _GCC_ cross-compiler for _AmigaOS_. Version 4.9.3 works fine, but there are also newer versions available (some of them are experimental). Just follow the steps in the compilation guide provided.
 
-**Note**: after compilation of the toolchain, you may need to add link for the `libunix` in the `clib2` library directory, the library itself is located in the `newlib` library directory.
+**Note**: after compilation of the toolchain, you may need to add link for the `libunix` in the `newlib` library directory, the library itself is located in the `clib2` library directory.
 
 Next, in order to use a supplied toolchain file for _AmigaOS_ cross-compiler, export `AMIGA_ROOT` variable with the path to `root-cross` directory of your cross-compiler (this target directory is assigned by default), i.e.,
 
