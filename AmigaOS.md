@@ -48,3 +48,25 @@ After the main installation you can install _AmigaOS_ updates and additional sof
 
 For native development you need to install [SDK](http://www.hyperion-entertainment.biz/index.php?option=com_registration&view=files&parent=30&Itemid=63) first. After that install _CMake_ from _OS4Depot_. Probably you also need to install some dependent packages manually, i.e. _librtmp_, _libcurl_, _libopenssl_. For some reason these packages doesn't provide proper symbolic links (with versions suffix) to the libraries, thus you need manually create missing links in `/SObjs` directory. _CMake_ will tell which links exactly are missing.
 
+After that use _CMake_ as regularly to compile the library.
+
+### Cross-compilation
+
+A probably more convenient way to develop software for _AmigaOS_ is cross-compilation. There is a nice [adtools](https://github.com/sba1/adtools) project which provides a convenient way to prepare a _GCC_ cross-compiler for _AmigaOS_. Version 4.9.3 works fine, but there are also newer versions available (some of them are experimental). Just follow the steps in the compilation guide provided.
+
+**Note**: you may need to add link for the `libunix` in the `clib2` library directory, the library itself is located in the `newlib` library directory.
+
+Next, in order to use a supplied toolchain file for _AmigaOS_ cross-compiler, export `AMIGA_ROOT` variable with the path to `root-cross` directory of your cross-compiler (this target directory is assigned by default), i.e.,
+
+`export AMIGA_ROOT=~/Projects/adtools/native-build/root-cross`
+
+After that you can use _CMake_ with a toolchain file to configure and build the library:
+
+`cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=../plibsys/platforms/amigaos-gcc/amigaos.cmake ../plibsys `
+
+This command assumes that the build folder is on the same level as directory with source codes.
+
+### References
+
+[AmigaOS web-site](http://www.amigaos.net) provides all the information about the _OS_ and related activities.
+[AmigaOS Wiki](http://wiki.amigaos.net/wiki/Main_Page) is a good source of information and documentation.
