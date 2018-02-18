@@ -5,7 +5,11 @@ Version | Compilers | Status | Tests
 --------|-----------|--------|------
 7.1.4 (x86) | GCC 2.95.3 (x86) | Compiled | Passed
 
+### About
+
 Currently _UnixWare_ is distributed by _Xinuos_, developed by _Novell_ and _SCO_. _UnixWare_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Lot of additional software packages are available from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/uw7/Packages/) repository. I would recommend you to install at least _bash_, _tar_, _gzip_ and _openssh_ packages to make life a bit easier. _CMake_ is not available there.
+
+### Installation
 
 Quick tips for the package management:
 * To install a package (a .pkg file) use the following command: `pkgadd -d /full/path/to/package all`.
@@ -24,6 +28,8 @@ First of all, we need _GNU_ assembler and linker because native friends have som
 * Download and unpack _GNU_ [binutils](http://ftp.gnu.org/gnu/binutils/), I have used version 2.14. Build and install it using installed `make` version, the process is fast and straight forward.
 * You need to replace native `as` and `ld` utilities: rename them in `/usr/bin` and `/usr/ccs/bin`, then prepend _binutils_ installation binary directory to the `PATH` environment variable.
 
+### Building CMake
+
 Now we can prepare working _CMake_. I have picked up version 2.8.12.2 (maybe 3.x branch can be also compiled, I haven't checked). The building process is a bit tricky, so you should carefully follow the steps.
 * In system header `/usr/include/unistd.h` comment out `exit()` declaration which has C++ linkage): it would be messed up with C-styled one.
 * You need to place proper `/usr/include/elf.h` header file instead of the system one which lacks several structures and definitions. You can take proper file from the [glibc](http://sourceware.org/git/?p=glibc.git;a=blob_plain;f=elf/elf.h).
@@ -32,6 +38,8 @@ Now we can prepare working _CMake_. I have picked up version 2.8.12.2 (maybe 3.x
 * Go to _CMake_ root directory and edit `Modules/Platforms/UnixWare.cmake` file: you need to replace `-K PIC` arguments to `-fPIC` because we will be using _CMake_ with _GCC_, not with bundled C compiler. Also remove `-Wl,-Bexport` linker flag since now we are using _GNU_ linker.
 * Run _CMake_ bootstrap process with `./bootstrap` command.
 * Now you can compile _CMake_ with `make` command and after that build installation packages with `make package` command.
+
+### Building
 
 From now you can use _CMake_ to build working library. You can also build _GCC_ 2.95.3 version, it is quite easy.
 * Install `bison` from _Skunkware_.
