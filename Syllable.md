@@ -3,7 +3,7 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-0.6.7 (x86) | GCC 4.1.2 | Compiled | 24/27
+0.6.7 (x86) | GCC 4.1.2 | Compiled | 25/28
 
 [Syllable](http://web.syllable.org/pages/index.html) is an open source operating system based on the code base of the [AtheOS](https://en.wikipedia.org/wiki/AtheOS). Both are discontinued now. It was designed as an easy to use system with multi processor support and object-oriented _GUI_ environment. One of the recognised features is the native 64-bit journaled file system [AtheOS File System](https://en.wikipedia.org/wiki/AtheOS_File_System). Also it has some influences from [BeOS](https://en.wikipedia.org/wiki/BeOS).
 
