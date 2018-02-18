@@ -5,7 +5,11 @@ Version | Compilers | Status | Tests
 --------|-----------|--------|------
 5.0.7 (x86) | GCC 2.95.3 | Compiled | Passed
 
+### About
+
 Currently _OpenServer_ is distributed by _Xinuos_, developed by _SCO_. _OpenServer_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Lot of additional software packages are available from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/osr5/) repository, but _CMake_ is not available.
+
+### Installation
 
 For package management you can use the same `pkgadd` and `pkgrm` commands as for _UnixWare_, but some software comes in form of media images (files named like _VOL.000.000_ after extracting from a VOLS archive). To install those files:
 * Put them into an empty directory (i.e. `/tmp/foobar`).
@@ -25,12 +29,16 @@ To get working _GCC_ 2.95.3:
 
 From now it is better to use _GNU_ `make` utility instead of the native one (if you have it at all).
 
+### Building CMake
+
 I have picked up _CMake_ 2.8.12.2 (maybe 3.x branch can be also compiled, I haven't checked). The building process is easy.
 * You need to place proper `/usr/include/elf.h` header file instead of the system one which lacks several structures and definitions. You can take proper file from the [glibc](http://sourceware.org/git/?p=glibc.git;a=blob_plain;f=elf/elf.h).
 * Setup _GCC_ environment variables explicitly: set `CC` to `/usr/local/bin/gcc`, `CXX` to `/usr/local/bin/g++`, `CPP` to `/usr/local/bin/cpp`.
 * We also need to tell that _GCC_ is _C99_ compliant. Set `CFLAGS` and `CXXFLAGS` environment variables to `-D__STDC__ -D__STDC_VERSION__=199901L` (you may only need this for _CMake_ versions lower than 2.8.12.2).
 * Run _CMake_ bootstrap process with `./bootstrap` command.
 * Now you can compile _CMake_ with `make` command and after that build installation packages with `make package` command.
+
+### Building FSU Pthreads
 
 Before moving next compile and install _FSU Pthreads_ 3.14. You must compile it with _GCC_ as you cannot mix object files from different compilers.
 * Make sure that `-DMALLOC` is appended to `CFLAGS` variable in _Makefile_ of `src` sub-directory. If not add it manually.
