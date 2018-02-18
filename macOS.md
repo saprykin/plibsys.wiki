@@ -3,10 +3,11 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Sierra 10.12.4 (x64)     | GCC 6.3.0 (x64)              | Compiled | Passed
-Sierra 10.12.4 (x64)     | GCC 5.4.0 (x64)              | Compiled | Passed
-Sierra 10.12.4 (x64)     | Apple Clang 8.1.0 (x64)      | Compiled | Passed
-Sierra 10.12.4 (x64)     | PGI 16.10 (x86)              | Compiled | Passed
+High Sierra 10.13.3 (x64)     | GCC 7.3.0 (x64)              | Compiled | Passed
+High Sierra 10.13.3 (x64)     | GCC 6.4.0 (x64)              | Compiled | Passed
+High Sierra 10.13.3 (x64)     | GCC 5.5.0 (x64)              | Compiled | Passed
+High Sierra 10.13.3 (x64)     | Apple Clang 9.0.0 (x64)      | Compiled | Passed
+High Sierra 10.13.3 (x64)     | PGI 16.10 (x86)              | Compiled | Passed
 Leopard 10.5.8 (PPC32be) | Apple GCC 4.2.1              | Compiled | Passed
 Leopard 10.5.8 (PPC32be) | Clang 3.4.0                  | Compiled | Passed
 
