@@ -3,7 +3,7 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-4.52 (Warp) | GCC 4.7.3 | Compiled | 26/27
+4.52 (Warp) | GCC 4.7.3 | Compiled | 27/28
 
 ### About
 
