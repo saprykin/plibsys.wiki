@@ -3,8 +3,6 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-10.1 (x86) | GCC 4.8.5 (x86)        | Compiled | Passed
-10.1 (x86) | Clang 3.4.1 (x86)      | Compiled | Passed
 10.2 (x64) | GCC 4.8.5 (x64)        | Compiled | Passed
 10.2 (x64) | Clang 3.4.1 (x86, x64) | Compiled | Passed
 
