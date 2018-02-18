@@ -3,8 +3,8 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-8.4 (FreeAXP) | HP C 7.3-009 (x86) | Compiled | 24/27
-8.4-1H1 (IA-64) | VSI C V7.4-001 (x64) | Compiled | 24/27
+8.4 (FreeAXP) | HP C 7.3-009 (x86) | Compiled | 25/28
+8.4-1H1 (IA-64) | VSI C V7.4-001 (x64) | Compiled | 25/28
 
 _OpenVMS_ is a proprietary operating system originally developed by the _DEC_, continued by _Compaq_ and _HP_. For now it is developed and distributed by [VMS Software](http://www.vmssoftware.com/index.html), which consists of veteran developers from the _DEC_. _OpenVMS_ has several unique features like clustering, integrated database support (see [RMS](https://en.wikipedia.org/wiki/Record_Management_Services)), high security level, multiple programming languages support and more, which makes it still popular among enterprise customers.
 
