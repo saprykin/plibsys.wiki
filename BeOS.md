@@ -3,14 +3,18 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-6.2 (ZETA) | GCC 2.9 | Compiled | 24/27
-6.2 (ZETA) | GCC 3.4.3 | Compiled | 24/27
+6.2 (ZETA) | GCC 2.9 | Compiled | 25/28
+6.2 (ZETA) | GCC 3.4.3 | Compiled | 25/28
+
+### About
 
 _BeOS_ is a proprietary 32-bit operating system originally developed by [Be Inc](https://en.wikipedia.org/wiki/Be_Inc.) for _BeBox_ hardware. It was developed to take advantage of multimedia and pervasive multithreading, as well as clean _GUI_ architecture based on _C++_ classes. It has also its own 64-bit journaling file system called [Be File System (BFS)](https://en.wikipedia.org/wiki/Be_File_System).
 
 Last official _BeOS_ version was R5.0.3, but after _Palm_'s acquisition of _Be Inc_ the latest development version of _BeOS_ R5.1 ("Dano") was leaked. One of the main improvements was _BeOS Networking Environment (BONE)_, which brought more complete network stack. After that _BeOS_ was developed by [yellowTAB](https://en.wikipedia.org/wiki/YellowTAB) using R5.1 codebase (not confirmed officially) under the name of _yellowTAB ZETA_ and by [magnussoft](https://en.wikipedia.org/wiki/Magnussoft) under the name of [magnussoft ZETA](https://en.wikipedia.org/wiki/Magnussoft_ZETA). But soon it was discontinued under the uncertainty of legal status and absence of agreement from [ACCESS CO](https://en.wikipedia.org/wiki/Access_(company)) who bought _PalmSource_ with all rights to _BeOS_ itself.
 
 _BeOS_ versions before R5.1 ("Dano") are unsupported due to the poor network stack which even doesn't have calls like `getsockopt()`, so the best option is to use latest _ZETA_ as the most feature complete version.
+
+### Installation
 
 _BeOS_ installation on modern hardware or as a virtual machine requires some magic, especially for versions before _ZETA_. Below are some tips for installation on a virtual machine:
 * Usually _BeOS_ installation _CD_ has 2 separate tracks: first is a copy of a bootable floppy image (_ISO9660_), the second contains installation data (_BFS_). If you are going to burn a _CD_ image onto a real _CD_, make sure you have enabled multitrack burning, and you also need to tell a burner how to split the image in tracks (in most cases it is a _CUE_ file). You can also find _BeOS_ distribution in a form of two separate images (floppy and _CD_), but you can use `bchunk` utility to split a single image. The problem with virtual machines is that they are not able to handle multitrack images, so you need to split it and use a floppy image and a _CD_ image separately.
