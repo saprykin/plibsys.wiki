@@ -5,7 +5,11 @@ Version | Compilers | Status | Tests
 --------|-----------|--------|------
 4.52 (Warp) | GCC 4.7.3 | Compiled | 26/27
 
+### About
+
 _OS/2_ is a proprietary operating system developed by _Microsoft_ and _IBM_, first released in 1987. Originally it was intended as a protected mode successor of [PC DOS](https://en.wikipedia.org/wiki/IBM_PC_DOS). First versions were 16-bit, but later _IBM_ released 32-bit versions starting from 1992. It also has compatibility with _DOS_ and _Windows_ 3.x applications. _OS/2_ has its own graphical system called _Presentation Manager_. It has being sold under the name of [eComStation](https://en.wikipedia.org/wiki/EComStation) since _IBM_ discontinued its support. Also [Arca Noae](https://www.arcanoae.com) is going to present its own version of _OS/2_ with lot of improvements under the name of _Blue Lion_.
+
+### Installation
 
 Latest official release is 4.52, though _eComStation_ should be also fully compatible. _OS/2_ can be easily installed on a virtual machine, but you should keep in mind several things:
 * Use _IDE_ hard drives and _CD-ROM_ for better compatibility.
