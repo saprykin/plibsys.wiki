@@ -23,3 +23,4 @@ Here is a list of operating systems and environments used for extensive library 
 * [[OS/2|OS2]]
 * [[Syllable|Syllable]]
 * [[BeOS|BeOS]]
+* [[AmigaOS|AmigaOS]]
