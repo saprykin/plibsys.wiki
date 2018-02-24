@@ -5,6 +5,8 @@ Version | Compilers | Status | Tests
 --------|-----------|--------|------
 8.1 Oreo (x86) | GCC 4.9.0 | Compiled | 25/28
 8.1 Oreo (x86) | Clang 5.0.300080 | Compiled | 25/28
+8.0 Oreo (x64) | GCC 4.9.0 | Compiled | 25/28
+8.0 Oreo (x64) | Clang 5.0.300080 | Compiled | 25/28
 
 ### About
 
