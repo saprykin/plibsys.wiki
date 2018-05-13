@@ -22,9 +22,14 @@ In order to properly target device family, you need to specify several _CMake_ v
 * `SIMULATOR` for _iPhone Simulator_ (_x86_)
 * `SIMULATOR64` for _iPhone Simulator_ (_x64_)
 * `TVOS` for _tvOS_ (_ARM64_)
-* `SIMULATOR_TVOS` for _Apple TV Simulator_ (x64)
+* `SIMULATOR_TVOS` for _Apple TV Simulator_ (_x64_)
+* `WATCHOS` for _watchOS_ (_ARMv7k_)
+* `SIMULATOR_WATCHOS` for _watchOS Simulator_ (_x86_)
+* `SIMULATOR64_WATCHOS` for _watchOS Simulator_ (_x64_)
 
-You may want to override set of default target architectures. Use _CMake_ variable `IOS_ARCH` with space-separated list of architectures. Supported architectures: `armv7`, `armv7s`, `arm64`, `i386`, `x86_64`. For example, to target only 32-bit _ARM_, use `-DIOS_ARCH="armv7 armv7s"`. But you need to understand which architectures are compatible with which platform.
+You may want to override set of default target architectures. Use _CMake_ variable `IOS_ARCH` with space-separated list of architectures. Supported architectures: `armv7`, `armv7s`, `armv7k`, `arm64`, `i386`, `x86_64`. For example, to target only 32-bit _ARM_, use `-DIOS_ARCH="armv7 armv7s"`. But you need to understand which architectures are compatible with which platform.
+
+To setup minimum version for deployment target, use `IOS_DEPLOYMENT_TARGET` variable.
 
 You can also enable or disable certain technologies while compiling through corresponding _CMake_ flags:
 * `ENABLE_BITCODE` for _Bitcode_ support
