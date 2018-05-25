@@ -12,6 +12,8 @@ _BlackBerry 10_ supports several ways to develop applications, like native-based
 
 Cross-compiling is used for _BlackBerry 10_ devices. That means that you need to provide a so called toolchain file for _CMake_. A reference toolchain file for _BlackBerry 10_ is available within the library distribution, see `platforms/bb10-qcc` directory.
 
+**Note**. Before attempting to compile anything, you must activate development environment (variables). This is done by invoking a corresponding script from _SDK_.
+
 To cross-compile the library for _BlackBerry 10_ you need to issue a command similar to below:
 
 `cmake -DCMAKE_TOOLCHAIN_FILE=<path_to_library>/platforms/bb10-qcc/blackberry.cmake <path_to_library>`
