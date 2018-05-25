@@ -3,17 +3,19 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Debian Sid (x64)             | GCC 6.4.0 (x64)         | Compiled | Passed
-Debian Sid (x64)             | GCC 7.3.0 (x64)       | Compiled | Passed
-Debian Sid (x64)             | GCC 7.3.0 (x64)       | Compiled | Passed
-Debian Sid (x64)             | GCC 7.3.0 (x64)       | Compiled | Passed
-Debian Sid (x64)             | GCC 7.3.0 (x64)       | Compiled | Passed
-Debian 8 (x64)             | Intel XE 2017 (x86, x64)     | Compiled | Passed
-Debian 8 (x64)             | PGI (x64)                    | Compiled | Passed
-Debian 8.4 (PPC32be)       | GCC 4.9.2                    | Compiled | Passed
-Ubuntu 14.04 LTS (PPC64le) | GCC 4.8.2                    | Compiled | Passed
-Ubuntu 14.04 LTS (PPC64le) | XL C 13.1.4                  | Compiled | Passed
-Raspbian 7 (armv6l)        | GCC 4.6.3                    | Compiled | Passed
+Debian Sid (x64)           | GCC 6.4.0 (x64)          | Compiled | Passed
+Debian Sid (x64)           | GCC 7.3.0 (x64)          | Compiled | Passed
+Debian Sid (x64)           | GCC 8.1.0 (x64)          | Compiled | Passed
+Debian Sid (x64)           | Clang 3.9.1 (x64)        | Compiled | Passed
+Debian Sid (x64)           | Clang 4.0.1 (x64)        | Compiled | Passed
+Debian Sid (x64)           | Clang 5.0.2 (x64)        | Compiled | Passed
+Debian Sid (x64)           | Clang 6.0.0 (x64)        | Compiled | Passed
+Debian 8 (x64)             | Intel XE 2017 (x86, x64) | Compiled | Passed
+Debian 8 (x64)             | PGI (x64)                | Compiled | Passed
+Debian 8.4 (PPC32be)       | GCC 4.9.2                | Compiled | Passed
+Ubuntu 14.04 LTS (PPC64le) | GCC 4.8.2                | Compiled | Passed
+Ubuntu 14.04 LTS (PPC64le) | XL C 13.1.4              | Compiled | Passed
+Raspbian 7 (armv6l)        | GCC 4.6.3                | Compiled | Passed
 
 Regular test builds are run on [Travis CI](https://travis-ci.org/saprykin/plibsys).
 
