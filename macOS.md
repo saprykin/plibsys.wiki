@@ -7,7 +7,7 @@ High Sierra 10.13.3 (x64)     | GCC 7.3.0 (x64)              | Compiled | Passed
 High Sierra 10.13.3 (x64)     | GCC 6.4.0 (x64)              | Compiled | Passed
 High Sierra 10.13.3 (x64)     | GCC 5.5.0 (x64)              | Compiled | Passed
 High Sierra 10.13.3 (x64)     | Apple Clang 9.0.0 (x64)      | Compiled | Passed
-High Sierra 10.13.3 (x64)     | PGI 16.10 (x86)              | Compiled | Passed
+High Sierra 10.13.3 (x64)     | PGI 18.4 (x64)              | Compiled | Passed
 Leopard 10.5.8 (PPC32be) | Apple GCC 4.2.1              | Compiled | Passed
 Leopard 10.5.8 (PPC32be) | Clang 3.4.0                  | Compiled | Passed
 
@@ -30,6 +30,8 @@ For _Intel_ C/C++ compiler you need to prepare development environment first. Ru
 _PGI_ compiler supports only _x86_ shared libraries on _macOS_ so you should use either _x86_ version of the compiler or pass it `-m32` flag. You also need the latest _CMake_ version (at least 3.8.0) as _PGI_ support was [improved](https://gitlab.kitware.com/cmake/cmake/issues/16457).
 
 **Note**. Starting from version 17.4 _x86_ support was removed. It means that you are no longer able to compile shared libraries on _macOS_ with _PGI_ compiler.
+
+**Note**. In version 18.4 support for _x64_ shared libraries on _macOS_ is there.
 
 If you are upgrading your _Xcode_ version after _PGI_ installation, you need to either reinstall _PGI_ or adjust include paths to a new version in `localrc` file located in _PGI_'s `bin` directory. The best way to do that is to run `makelocalrc` script located in the _PGI_'s `bin` directory, i.e.:
 
