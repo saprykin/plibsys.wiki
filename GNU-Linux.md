@@ -3,8 +3,11 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Debian 8 (x64)             | GCC 4.9.2 (x86, x64)         | Compiled | Passed
-Debian 8 (x64)             | Clang 3.4.2 (x86, x64)       | Compiled | Passed
+Debian Sid (x64)             | GCC 6.4.0 (x64)         | Compiled | Passed
+Debian Sid (x64)             | GCC 7.3.0 (x64)       | Compiled | Passed
+Debian Sid (x64)             | GCC 7.3.0 (x64)       | Compiled | Passed
+Debian Sid (x64)             | GCC 7.3.0 (x64)       | Compiled | Passed
+Debian Sid (x64)             | GCC 7.3.0 (x64)       | Compiled | Passed
 Debian 8 (x64)             | Intel XE 2017 (x86, x64)     | Compiled | Passed
 Debian 8 (x64)             | PGI (x64)                    | Compiled | Passed
 Debian 8.4 (PPC32be)       | GCC 4.9.2                    | Compiled | Passed
