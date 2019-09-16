@@ -26,6 +26,10 @@ _BeOS_ installation on modern hardware or as a virtual machine requires some mag
 * To get network card working under _VMware_ you may need to install a driver which could be taken [here](http://www.vi-tech.org/beos.html).
 * To set a proper _VGA_ mode take a sample _VESA_ file from `/boot/home/config/settings/kernel/drivers/sample`, edit it by adding desirable mode in the second line: `mode 1024 768 16` (no extra spaces), and put it to the `/boot/home/config/settings/kernel/drivers` directory. If it doesn't work, you can choose a mode during the boot by hitting _Space_ key.
 
+**Update**. The easiest way to run _ZETA_ in VM is to use _VMware_ with _Windows 2000_ profile, 512 MB of _RAM_ and 8 GB _HDD_, then one can skip magic with hard drives. In that case, just attach two _CD-ROMs_ with boot disk and the installation disk (former must be in the first drive). Everything must be attached to _IDE_ bus. The rest of instructions are valid.
+
+To run _SSH_ server you must allow root login in the config, and then use _baron_ user to login.
+
 _BeOS_ lacks any support for named _IPC_ primitives (semaphore, memory). Because of that, the following modules of the library are disabled:
 * Named semaphores.
 * Shared memory.
