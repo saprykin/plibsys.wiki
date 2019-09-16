@@ -38,7 +38,7 @@ _BeOS_ lacks any support for named _IPC_ primitives (semaphore, memory). Because
 _CMake_ 2.8.x (early versions like 2.8.1 without _libarchive_) can be easily built with bundled _GCC_ compiler. Only _curl_ library shipped with _CMake_ may require the adjustment of the path to `socket.h` in `select.c` file.
 
 ### GCC
-_BeOS_ has ancient version of _GCC_ 2.9 which is capable of compiling library itself, but it is not new enough to build test suites. For _BeOS_ you need a patched _GCC_ compiler, usually it also called as _gnupro_. You can find version 2.95.3 [here](http://www.toyoshima-house.net/ruputer/dev.html) along with the patches, but you can also get version 3.4.3 [here](http://beosports.neoni.net) with patches published on the [mailing list](https://gcc.gnu.org/ml/gcc-patches/2004-12/msg00442.html).
+_BeOS_ has ancient version of _GCC_ 2.9 which is capable of compiling library itself and the tests, however special patched versions of _GCC_ compiler are available, usually it is also called as _gnupro_. You can find version 2.95.3 [here](http://www.toyoshima-house.net/ruputer/dev.html) along with the patches, but you can also get version 3.4.3 [here](http://beosports.neoni.net) with patches published on the [mailing list](https://gcc.gnu.org/ml/gcc-patches/2004-12/msg00442.html).
 
 _GCC_ 3.4.3 port (from the link above) was configured to run from `/boot/develop/tools/gnupro`, so you should rename that already existing folder with _GCC_ 2.9 version and put unpacked 3.4.3 version folder under the name `gnupro` instead. You should also pass additional compilation flags with include directories to _CMake_: `-DCMAKE_C_FLAGS="-I/boot/develop/headers -I/boot/develop/headers/posix"`.
 
