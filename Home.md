@@ -13,3 +13,6 @@ To run tests on _OpenVMS_ refer to separate [instructions](https://github.com/sa
 
 ## Platforms
 You can easily create [[custom platforms|Custom platform]] and modify existing for additional tuning and porting. Read more about [[supported platforms|Platform support]].
+
+## Features
+[[Thread names|Thread names]]
