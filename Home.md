@@ -2,7 +2,7 @@
 _plibsys_ is a cross-platform system C library with some helpful routines. Its main purpose is to provide operating system abstraction layer for the higher level software. It is designed to be lightweight and memory efficient as well as easy to use. It was tested on a wide range of operating systems, architectures and compilers to deliver as much errorless and robust code as possible.
 
 ## Building
-[CMake](https://www.cmake.org) is used throughout the whole configuration and building process. Read more about [[building|Building library]].
+[CMake](https://linkify.me/5XUs2Ms) is used throughout the whole configuration and building process. Read more about [[building|Building library]].
 
 To build on _OpenVMS_ refer to separate [instructions](https://github.com/saprykin/plibsys/master/platforms/vms-general/README.md).
 
