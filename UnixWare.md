@@ -28,6 +28,23 @@ First of all, we need _GNU_ assembler and linker because native friends have som
 * Download and unpack _GNU_ [binutils](http://ftp.gnu.org/gnu/binutils/), I have used version 2.14. Build and install it using installed `make` version, the process is fast and straight forward.
 * You need to replace native `as` and `ld` utilities: rename them in `/usr/bin` and `/usr/ccs/bin`, then prepend _binutils_ installation binary directory to the `PATH` environment variable.
 
+### QEMU
+
+_UnixWare_ can be run in _QEMU_, however it requires some special treatment. First, _HDD_ and _CD-ROM_ devices shall be attached to _SCSI_ bus, otherwise system hangs. Second, _USB_ support shall be disabled, otherwise keyboard may not work properly. Third, a fairly old chipset emulation is required, for example i440FX with PIIX to make it working. Finally, `e1000` network driver shall be selected as others are not quite supported.
+
+To setup the networking stack, you need to make sure that packages like `nd`, `nics` and `netmgt` are installed in _SCO Admin_ tool from distribution _CD_#2. After that, a network adapter can be added and configured. There maybe some issues when _DHCP_ is enabled, for example the system may hang on graphical login; in that case, using manual _IP_ address configuration helps.
+
+_SSH_ server can be installed through _openssh_ package from the same _CD_. However, as it runs outdated stack, one may need to specify explicitly some _SSH_ parameters to connect from outside. For example, the following lines can be put into `~/.ssh/config` on the host machine to allow using insecure cryptographic algorithms:
+```
+Host xxx.xxx.xxx.xxx
+    KexAlgorithms +diffie-hellman-group1-sha1
+    Ciphers aes128-cbc,3des-cbc,aes192-cbc,aes256-cbc
+    User <username>
+    PubkeyAcceptedAlgorithms +ssh-rsa
+    HostkeyAlgorithms +ssh-rsa
+```
+When connecting from the host, additional parameter like `-oKexAlgorithms=+diffie-hellman-group1-sha1` shall be added to _SSH_ command.
+
 ### Building CMake
 
 Now we can prepare working _CMake_. I have picked up version 2.8.12.2 (maybe 3.x branch can be also compiled, I haven't checked). The building process is a bit tricky, so you should carefully follow the steps.
