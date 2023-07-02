@@ -73,4 +73,4 @@ From now you can use _CMake_ to build working library. You can also build _GCC_ 
 * [Skunkware development tools](http://www.sco.com/skunkware/devtools/)
 * [Skunkware FAQ](http://www.sco.com/skunkware/faq.html)
 * [Skunkware release notes](http://www.sco.com/skunkware/relnotes.html)
-* [UnixWare 7 announcement](http://www.informatica.co.cr/unix/research/1998/0310.htm)
+* [UnixWare 7 announcement (use Wayback Machine)](http://www.informatica.co.cr/unix/research/1998/0310.htm)
