@@ -20,4 +20,4 @@ There is [bug](https://dev.haiku-os.org/ticket/12755) in readdir_r() implementat
 You should not have any problems compiling with _GCC_.
 
 ### Clang
-You may need to pass _Clang_ include directory explicitly, i.e. with `-DCMAKE_C_FLAGS="-I/boot/system/lib/x86/clang/5.0.0/include"`.
+You may need to pass _Clang_ include directory explicitly, i.e. with `-DCMAKE_C_FLAGS="-I/boot/system/lib/x86/clang/5.0.0/include"`. On newer versions of _Haiku_, `-fPIC` option maybe needed for `CMAKE_C_FLAGS` and `CMAKE_CXX_FLAGS`.
