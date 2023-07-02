@@ -7,7 +7,7 @@ Version | Compilers | Status | Tests
 
 ### About
 
-Currently _UnixWare_ is distributed by _Xinuos_, developed by _Novell_ and _SCO_. _UnixWare_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Lot of additional software packages are available from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/uw7/Packages/) repository. I would recommend you to install at least _bash_, _tar_, _gzip_ and _openssh_ packages to make life a bit easier. _CMake_ is not available there.
+Currently _UnixWare_ is distributed by _Xinuos_, developed by _Novell_ and _SCO_. _UnixWare_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Lot of additional software packages are available from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/uw7/Packages/) repository. I would recommend you to install at least _bash_, _tar_, _gzip_ and _openssh_ packages to make life a bit easier. _CMake_ is not available there. Many open-source packages are also available on _CD_#6 from the distribution set.
 
 ### Installation
 
@@ -19,7 +19,7 @@ Generally speaking there are two ways to develop software under the _UnixWare_:
 * UnixWare and OpenServer Development Kit (UDK, or UODK): universal C/C++ development system for both _UnixWare_ and _OpenServer_. On older 2.x versions of _UnixWare_ it was also named as _C/C++ Compilation System_ (CCS).
 * GNU development tools: well-known _GCC_ compiler and related tools.
 
-_UnixWare_ is shipped with its own optimizing CCS, but it lacks C++ compiler we are also need. The _UDK_ requires license from _SCO_ which can be quite expensive. You should contact _SCO_ (or _Xinuos_ now) or one its reseller to obtain a copy of _UDK_. Thus we have only one free option which is to use the _GCC_. Version 2.95.2 is available in the _Skunkware_ and should be installed.
+_UnixWare_ is shipped with its own optimizing CCS, but it lacks C++ compiler we are also need. The _UDK_ requires license from _SCO_ which can be quite expensive. You should contact _SCO_ (or _Xinuos_ now) or one its reseller to obtain a copy of _UDK_, unless you have _CD_#5 from the original distribution set. Thus, we have only one free option which is to use the _GCC_. Version 2.95.2 is available in the _Skunkware_ and should be installed.
 
 Please note that it is recommended to use `bash` for building, especially for _GCC_.
 
