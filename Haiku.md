@@ -3,8 +3,8 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-R1.hrev51798 (x86) | GCC 5.4.0 | Compiled | Passed
-R1.hrev51798 (x86) | Clang 5.0.0  | Compiled | Passed
+R1.hrev56578 (x64) | GCC 11.2.0 | Compiled | Passed
+R1.hrev56578 (x64) | Clang 12.0.1  | Compiled | Passed
 
 [Haiku](https://www.haiku-os.org) is an open source operating system inspired by discontinued [BeOS](https://en.wikipedia.org/wiki/BeOS) which targets personal computing. It is being developed as a binary compatible replacement for _BeOS_.
 
