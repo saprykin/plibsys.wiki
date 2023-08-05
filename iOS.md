@@ -3,7 +3,7 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Xcode 9.3 | AppleClang 9.1.0 | Compiled | Not run
+Xcode 14.3.1 | AppleClang 14.0.3 | Compiled | Not run
 
 ### About
 
@@ -15,31 +15,7 @@ The development for _iOS_ is done using cross-compilation tools through official
 
 ### Building
 
-Newer versions of _CMake_ for _iOS_ cross-compilation are recommended. Consider using _CMake_ versions 3.10.x and above. _CMake_ doesn't have built-in support for _iOS_ cross-compilation, thus you need to use supplied toolchain file.
-
-In order to properly target device family, you need to specify several _CMake_ variables during the configuration stage. Variable `IOS_PLATFORM` defines target _iOS_ platform:
-* `OS` for _iOS_ (_ARMv7_, _ARMv7s_, _ARM64_)
-* `SIMULATOR` for _iPhone Simulator_ (_x86_)
-* `SIMULATOR64` for _iPhone Simulator_ (_x64_)
-* `TVOS` for _tvOS_ (_ARM64_)
-* `SIMULATOR_TVOS` for _Apple TV Simulator_ (_x64_)
-* `WATCHOS` for _watchOS_ (_ARMv7k_)
-* `SIMULATOR_WATCHOS` for _watchOS Simulator_ (_x86_)
-* `SIMULATOR64_WATCHOS` for _watchOS Simulator_ (_x64_)
-
-You may want to override set of default target architectures. Use _CMake_ variable `IOS_ARCH` with space-separated list of architectures. Supported architectures: `armv7`, `armv7s`, `armv7k`, `arm64`, `i386`, `x86_64`. For example, to target only 32-bit _ARM_, use `-DIOS_ARCH="armv7 armv7s"`. But you need to understand which architectures are compatible with which platform.
-
-To setup minimum version for deployment target, use `IOS_DEPLOYMENT_TARGET` variable.
-
-You can also enable or disable certain technologies while compiling through corresponding _CMake_ flags:
-* `ENABLE_BITCODE` for _Bitcode_ support
-* `ENABLE_ARC` for _ARC_ support
-
-Again, you need to understand that not all of these options can be enabled for each platform. For example, it doesn't make sense to enable _Bitcode_ for simulators.
-
-Here is an example of how to configure the library for _iOS_ with full _ARM_ support, enabled _Bitcode_ and _ARC_:
-
-`cmake -DCMAKE_TOOLCHAIN_FILE=<path_to_library_sources>/platforms/ios-clang/ios.cmake -DIOS_PLATFORM="OS" -DIOS_ARCH="armv7 armv7s arm64" -DENABLE_BITCODE=ON -DENABLE_ARC=ON <path_to_library_sources>`
+Newer versions of _CMake_ for _iOS_ cross-compilation are recommended. Initial (built-in) support for _iOS_ was added in _CMake_ 3.14, please refer to [documentation](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html#cross-compiling-for-ios-tvos-or-watchos).
 
 ### Testing
 
