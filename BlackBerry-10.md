@@ -8,7 +8,7 @@ Version | Compilers | Status | Tests
 
 [BlackBerry 10](https://en.wikipedia.org/wiki/BlackBerry_10) is a _BlackBerry_'s proprietary operating system for mobile devices. It is based on _QNX_ operating system. It provides true multitasking and some other notable features like gesture-based control and _BlackBerry Hub_.
 
-**Note**. _BackBerry 10_ was discontinued in 2018, making _IDE_ and native _SDKs_ unavailable for downloading.
+**Note**. _BackBerry 10_ was discontinued in 2018, making _IDE_ and native _SDKs_ unavailable for downloading. No testing is performed for _BlackBerry 10_.
 
 _BlackBerry 10_ supports several ways to develop applications, like native-based and _Android_ runtime. For native development _SDK_ is required. Native _SDK_ along with _Eclipse_-based _Momentics_ _IDE_ could be downloaded from _BlackBerry_'s [website](https://developer.blackberry.com/native/downloads/). For native development a simulator is also available, which runs as _VMware_ _x86_-based virtual machine. Thus, you can compile a _BlackBerry_ native project for both _ARM_ and _x86_ architectures.
 
