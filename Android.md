@@ -32,11 +32,12 @@ To communicate with device or emulator (upload binaries, execute binaries, etc.)
 
 To create an emulator (or _Android Virtual Device_, _AVD_), there is a handy tool `avdmanager`. For example, to create a _Pixel 5_ emulator with previously downloaded _x86_ system image:
 
-`avdmanager create avd --abi google_apis/x86 --package "system-images;android-30;google_apis;x86" --device 28 --name "pixel_5"`
-
+`avdmanager create avd --abi google_apis/x86 --package "system-images;android-30;google_apis;x86" --device 28 --name "pixel_5"` 
 To start emulator:
 
 `emulator @pixel_5`
+
+**Note**: All available devices can be retrieved with `avdmanager list device`.
 
 Note that you need to use `emulator` binary from the _emulator_ directory, not from the _sdkmanager_ binary directory. It may also require to install _SDK_ which could be done with `sdkmanager "platforms;android-30"`, and then setting the `ANDROID_SDK_ROOT` environment variable to downloaded _SDK_ location.
 
