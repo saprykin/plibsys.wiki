@@ -3,10 +3,7 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-8.1 Oreo (x86) | GCC 4.9.0 | Compiled | 25/28
-8.1 Oreo (x86) | Clang 5.0.300080 | Compiled | 25/28
-8.0 Oreo (x64) | GCC 4.9.0 | Compiled | 25/28
-8.0 Oreo (x64) | Clang 5.0.300080 | Compiled | 25/28
+13.0 Tiramisu (AArch64) | Clang 14.0.7 | Compiled | 25/28
 
 ### About
 
@@ -24,7 +21,7 @@ The recommended way to manage _Android_ development is using _Android Studio_. T
 
 `sdkmanager ndk-bundle`
 
-To communicate with device or emulator (upload binaries, execute binaries, etc.) a special tool called [Android Debug Bridge](https://developer.android.com/studio/command-line/adb.html), or simply _ADB_, is used. It comes with `platform-tools` package. For emulator you need to install the package `emulator`, as well as system images you want to used with the emulator. For example, to be able to launch _x86_ emulator with _Android_ and _Google API_ version 30, install system image package `system-images;android-30;google_apis;x86`.
+To communicate with device or emulator (upload binaries, execute binaries, etc.) a special tool called [Android Debug Bridge](https://developer.android.com/studio/command-line/adb.html), or simply _ADB_, is used. It comes with `platform-tools` package. For emulator you need to install the package `emulator`, as well as system images you want to used with the emulator. For example, to be able to launch _x86_ emulator with _Android_ and _Google API_ version 33, install system image package `system-images;android-33;google_apis;x86`.
 
 **Note**: To have root access to the emulator, you must use `google_apis`, not the `google_apis_playstore`. You may also want to try `google_atd` version of an image as it could provide better performance when running the emulator.
 
@@ -32,26 +29,29 @@ To communicate with device or emulator (upload binaries, execute binaries, etc.)
 
 To create an emulator (or _Android Virtual Device_, _AVD_), there is a handy tool `avdmanager`. For example, to create a _Pixel 5_ emulator with previously downloaded _x86_ system image:
 
-`avdmanager create avd --abi google_apis/x86 --package "system-images;android-30;google_apis;x86" --device 28 --name "pixel_5"` 
+`avdmanager create avd --abi google_apis/x86 --package "system-images;android-33;google_apis;x86" --device 28 --name "pixel_5"` 
+
 To start emulator:
 
 `emulator @pixel_5`
 
 **Note**: All available devices can be retrieved with `avdmanager list device`.
 
-Note that you need to use `emulator` binary from the _emulator_ directory, not from the _sdkmanager_ binary directory. It may also require to install _SDK_ which could be done with `sdkmanager "platforms;android-30"`, and then setting the `ANDROID_SDK_ROOT` environment variable to downloaded _SDK_ location.
+Note that you need to use `emulator` binary from the _emulator_ directory, not from the _sdkmanager_ binary directory. It may also require to install _SDK_ which could be done with `sdkmanager "platforms;android-33"`, and then setting the `ANDROID_SDK_ROOT` environment variable to downloaded _SDK_ location.
 
 ### Building
 
-Newer versions of _CMake_ have better _Android_ cross-compilation support, thus try to use the latest one. _CMake_ has built-in support for _Android_ cross-compilation starting from the version 3.7. You need to select a proper version of cross-compilation toolchain: either a pre-built one (comes with _NDK_) or a custom standalone one. See [here](https://developer.android.com/ndk/guides/standalone_toolchain.html) how to select the proper toolchain based on the target device.
+_CMake_ has built-in _Android_ cross-compilation support since version 3.7, however, until version 3.21 it was not synchronized with _CMake_ toolchains provided by _NDK_s. You need to select a proper version of cross-compilation toolchain: either a pre-built one (comes with _NDK_) or a custom standalone one. See [here](https://developer.android.com/ndk/guides/standalone_toolchain.html) how to select the proper toolchain based on the target device.
 
-In order to properly configure project with _CMake_ for _Android_, you must pass appropriate parameters to specify target _ABI_, platform, device, etc. Refer to a detailed [description](https://cmake.org/cmake/help/v3.10/manual/cmake-toolchains.7.html#cross-compiling-for-android) of _CMake_ cross-compiling options for _Android_. [Here](https://developer.android.com/ndk/guides/cmake.html) is a description of supported architectures, platforms and other parameters you may pass. Please note, that some parameters (in the latter case) are specific only for _CMake_ builds inside _Android Studio_. 
+**Note**: Starting from _NDK_ r19 version, standalone toolchains are considered obsolete. Use either [ndk-build](https://developer.android.com/ndk/guides/ndk-build) or _CMake_ toolchains to compile native code for _Android_.
 
-Here is an example of how to configure the library for _x86_ emulator with _API_ level 27 (_Oreo_ 8.1):
+In order to properly configure project with _CMake_ for _Android_, you must pass appropriate parameters to specify target _ABI_, platform, device, etc. Refer to a detailed [description](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html#cross-compiling-for-android) of _CMake_ cross-compiling options for _Android_. [Here](https://developer.android.com/ndk/guides/cmake.html) is a description of supported architectures, platforms and other parameters you may pass. Please note, that some parameters (in the latter case) are specific only for _CMake_ builds inside _Android Studio_. 
 
-`cmake -DCMAKE_SYSTEM_NAME=Android -DCMAKE_SYSTEM_VERSION=27 -DCMAKE_ANDROID_ARCH_ABI=x86 -DCMAKE_ANDROID_NDK=<path_to_andorid_ndk_dir> <path_to_library_sources>`
+Here is an example of how to configure the library for _x86_ emulator with _API_ level 33 (_Tiramisu_ 13.0):
 
-You can switch between _GCC_ (by default) and _Clang_ compiler. Use `-DCMAKE_ANDROID_NDK_TOOLCHAIN_VERSION=clang` to switch to _Clang_ (you may also specify version using values like `clang<major>.<minor>`). For _GCC_ you just specify a version in format `<major>.<minor>`.
+`cmake -DCMAKE_SYSTEM_NAME=Android -DCMAKE_SYSTEM_VERSION=33 -DCMAKE_ANDROID_ARCH_ABI=x86 -DCMAKE_ANDROID_NDK=<path_to_andorid_ndk_dir> <path_to_library_sources>`
+
+You can switch between _GCC_ and _Clang_ compiler, however, availability depends on the host system. Use `-DCMAKE_ANDROID_NDK_TOOLCHAIN_VERSION=clang` to switch to _Clang_ (you may also specify version using values like `clang<major>.<minor>`). For _GCC_ you just specify a version in format `<major>.<minor>`.
 
 ### Testing
 
