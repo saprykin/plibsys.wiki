@@ -24,19 +24,21 @@ The recommended way to manage _Android_ development is using _Android Studio_. T
 
 `sdkmanager ndk-bundle`
 
-To communicate with device or emulator (upload binaries, execute binaries, etc.) a special tool called [Android Debug Bridge](https://developer.android.com/studio/command-line/adb.html), or simply _ADB_, is used. It comes with `platform-tools` package. For emulator you need to install the package `emulator`, as well as system images you want to used with the emulator. For example, to be able to launch _x86_ emulator with _Android_ and _Google API_ version 27, install system image package `system-images;android-27;google_apis;x86`.
+To communicate with device or emulator (upload binaries, execute binaries, etc.) a special tool called [Android Debug Bridge](https://developer.android.com/studio/command-line/adb.html), or simply _ADB_, is used. It comes with `platform-tools` package. For emulator you need to install the package `emulator`, as well as system images you want to used with the emulator. For example, to be able to launch _x86_ emulator with _Android_ and _Google API_ version 30, install system image package `system-images;android-30;google_apis;x86`.
 
-**Note**: To have root access to the emulator, you must use `google_apis`, not the `google_apis_playstore`.
+**Note**: To have root access to the emulator, you must use `google_apis`, not the `google_apis_playstore`. You may also want to try `google_atd` version of an image as it could provide better performance when running the emulator.
 
-To create an emulator (or _Android Virtual Device_, _AVD_), there is a handy tool `avdmanager`. For example, to create a _Nexus 5X_ emulator with previously downloaded _x86_ system image:
+**Note**: All available system images can be retrieved with `sdkmanager --list`.
 
-`avdmanager create avd --abi google_apis/x86 --package 'system-images;android-27;google_apis;x86' --device 9 --name Nexus_5X_API27_X86`
+To create an emulator (or _Android Virtual Device_, _AVD_), there is a handy tool `avdmanager`. For example, to create a _Pixel 5_ emulator with previously downloaded _x86_ system image:
+
+`avdmanager create avd --abi google_apis/x86 --package "system-images;android-30;google_apis;x86" --device 28 --name "pixel_5"`
 
 To start emulator:
 
-`emulator @Nexus_5X_API27_X86`
+`emulator @pixel_5`
 
-Note that you need to use `emulator` binary from the _emulator_ directory, not from the _sdkmanager_ binary directory.
+Note that you need to use `emulator` binary from the _emulator_ directory, not from the _sdkmanager_ binary directory. It may also require to install _SDK_ which could be done with `sdkmanager "platforms;android-30"`, and then setting the `ANDROID_SDK_ROOT` environment variable to downloaded _SDK_ location.
 
 ### Building
 
