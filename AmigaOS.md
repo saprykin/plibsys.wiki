@@ -64,11 +64,11 @@ Next, in order to use a supplied toolchain file for _AmigaOS_ cross-compiler, ex
 
 `export AMIGA_ROOT=~/Projects/adtools/native-build/root-cross`
 
-After that you can use _CMake_ with a toolchain file to configure and build the library:
+After that you can use _CMake_ with one of the toolchains file to configure and build the library:
 
-`cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=../plibsys/platforms/amigaos-gcc/amigaos.cmake ../plibsys `
+`cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=../plibsys/platforms/amigaos-gcc/amigaos-gcc-8.cmake ../plibsys `
 
-This command assumes that the build folder is on the same level as directory with source codes.
+This command assumes that the build folder is on the same level as directory with source codes. When using old _GCC_ versions like 4.9.x, try to use `amigaos-gcc-4.cmake` toolchain file instead.
 
 ### References
 
