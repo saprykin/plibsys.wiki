@@ -10,7 +10,7 @@ _Tru64_ is a 64-bit proprietary operating system for _Alpha_ hardware platform i
 
 _CMake_ 2.8.x (it is better to take early versions like 2.8.0) should be compiled easily. But on machines with low memory you can get "out of memory" while compiling _CMake_. It can happen on a file with the list of commands, so to bypass this problem you can split this list into several files and add them into the compilation process. You also need to register all parts of the list in the _CMake_ code (search for the list name in the code).
 
-There is a [FreeAXP](http://www.migrationspecialties.com/FreeAXP.html) _Alpha_ hardware emulator which supports _Tru64_.
+There is a [FreeAXP](https://www.migrationspecialties.com/index.php/virtual-systems/alpha/freeaxp) _Alpha_ hardware emulator which supports _Tru64_.
 
 ### GCC
 There are some official versions of _GCC_ provided by _HP_ under the name of _gnupro_, but they are quite old like 2.97 or so. You can build your own version of _GCC_ up to 4.8.x, but you can also download the prebuilt version of _GCC_ 4.2.3 from [this announcement](https://mail-index.netbsd.org/pkgsrc-users/2008/02/19/msg000417.html).
@@ -20,4 +20,5 @@ To make it working after unpacking, set the `GCC_EXEC_PREFIX` environment variab
 ### Compaq
 You should not have any problems compiling with _Compaq_. Use _GCC_ to compile tests.
 
-
+### Support
+Currently, there is no access to _Tru64_-powered machine; in case somebody can provide remote access for testing - please, contact.
