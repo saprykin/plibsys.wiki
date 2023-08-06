@@ -13,7 +13,7 @@ _AmigaOS_ is a proprietary operating system initially developed by [Commodore In
 
 In general, you need to buy special hardware in order to run _AmigaOS_. Some of the compatible hardware is listed [here](http://www.amigaos.net/content/72/supported-hardware). But there are also some software emulators available:
 * [WinUAE](http://www.winuae.net): Windows-based _Amiga_ hardware emulator.
-* [WinFellow](http://petschau.github.io/WinFellow/): Windows-based _Amiga_ hardware emulator.
+* [WinFellow](https://github.com/petschau/WinFellow): Windows-based _Amiga_ hardware emulator.
 * [FS-UAE](https://fs-uae.net): Cross-platform _Amiga_ hardware emulator, supports major host operating systems (_Windows_, _GNU/Linux_, _macOS_).
 
 _FS-UAE_ is a good choice: it's cross-platform, it's free and open-source, it has a nice community.
