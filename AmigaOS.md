@@ -52,7 +52,11 @@ After that use _CMake_ as regularly to compile the library.
 
 ### Cross-compilation
 
-A probably more convenient way to develop software for _AmigaOS_ is cross-compilation. There is a nice [adtools](https://github.com/sba1/adtools) project which provides a convenient way to prepare a _GCC_ cross-compiler for _AmigaOS_. Version 4.9.3 works fine, but there are also newer versions available (some of them are experimental). Just follow the steps in the compilation guide provided.
+A probably more convenient way to develop software for _AmigaOS_ is cross-compilation. There is a nice [adtools](https://github.com/sba1/adtools) project which provides a convenient way to prepare a _GCC_ cross-compiler for _AmigaOS_. Versions from 4.9.3 to 11.x are available (some of them are experimental). Just follow the steps in the compilation guide provided keeping some caveats in mind:
+* Install development packages for `gmp`, `mpfr` and `mpc`, specify their install prefix explicitly in the build `makefile` if required.
+* Install a proper version of `lha` from [this repository](https://github.com/jca02266/lha), and either add it to `PATH` or update the `makefile` to use it explicitly.
+* Install other missing packages: `texinfo`, `bison`, `flex`.
+* On _Apple M1/M2_ the build may fail due to `gcc` not supporting _ARM_ architecture on _macOS_ properly, refer to [this bugreport](https://dev.haiku-os.org/ticket/17191) to fix it.
 
 **Note**: after compilation of the toolchain, you may need to add link for the `libunix` in the `newlib` library directory, the library itself is located in the `clib2` library directory.
 
