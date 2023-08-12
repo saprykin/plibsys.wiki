@@ -13,7 +13,7 @@ _Solaris 10_ is available for free download from [Oracle](http://www.oracle.com/
 
 _Solaris 11_ is available for free download from [Oracle](http://www.oracle.com/technetwork/server-storage/solaris11/downloads/index.html).
 
-Distribution (usually) comes with _GCC_ in base installation, more packages are available from official [repository](http://pkg.oracle.com/solaris/release/en/index.shtml). Use `pkg add <package_name>` to install any package automatically (repository is autoconfigured during the system installation). Follow [download instructions](http://www.oracle.com/technetwork/server-storage/solarisstudio/downloads/index.html) to get the latest version of _Oracle Developer Studio (ODS)_ (previously named as _Oracle Solaris Studio (OSS)_).
+Distribution (usually) comes with _GCC_ in base installation, more packages are available from official [repository](http://pkg.oracle.com/solaris/release/en/index.shtml). Use `pkg install <package_name>` to install any package automatically (repository is autoconfigured during the system installation). Follow [download instructions](http://www.oracle.com/technetwork/server-storage/solarisstudio/downloads/index.html) to get the latest version of _Oracle Developer Studio (ODS)_ (previously named as _Oracle Solaris Studio (OSS)_).
 
 _CMake_ can be built from sources using _GCC_, but check repositories first. 
 
