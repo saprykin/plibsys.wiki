@@ -45,6 +45,8 @@ Host xxx.xxx.xxx.xxx
 ```
 When connecting from the host, additional parameter like `-oKexAlgorithms=+diffie-hellman-group1-sha1` shall be added to _SSH_ command.
 
+Alternatively, one can pass all arguments to `ssh` or `scp` command: `-oKexAlgorithms=+diffie-hellman-group1-sha1 -oHostKeyAlgorithms=+ssh-dss -c aes128-cbc`.
+
 ### Building CMake
 
 Now we can prepare working _CMake_. I have picked up version 2.8.12.2 (maybe 3.x branch can be also compiled, I haven't checked). The building process is a bit tricky, so you should carefully follow the steps.
