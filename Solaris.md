@@ -3,18 +3,20 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-11.4.42 (x64)        | GCC 11.2.0 (x86, x64)   | Compiled | Passed
-11.4.42 (x64)        | GCC 7.5.0 (x86, x64)    | Compiled | Passed
-11.4.42 (x64)        | Clang 11.0.0 (x86, x64) | Compiled | Passed
-11.4.42 (x64)        | ODS 12.6 (x86, x64)     | Compiled | Passed
-10 1/13 (SPARCv9) | GCC 4.9.2 (m32, m64) | Compiled | Passed
-10 1/13 (SPARCv9) | OSS 12.3 (m32, m64)  | Compiled | Passed
+11.4.42 (x64)     | GCC 11.2.0 (x86, x64)   | Compiled | Passed
+11.4.42 (x64)     | GCC 7.5.0 (x86, x64)    | Compiled | Passed
+11.4.42 (x64)     | Clang 11.0.0 (x86, x64) | Compiled | Passed
+11.4.42 (x64)     | ODS 12.6 (x86, x64)     | Compiled | Passed
+10 1/13 (SPARCv9) | GCC 4.9.2 (m32, m64)    | Compiled | Passed
+10 1/13 (SPARCv9) | OSS 12.3 (m32, m64)     | Compiled | Passed
+9 (SPARCv8)       | GCC 4.5.4 (m32)         | Compiled | Passed
+9 (SPARCv8)       | SunPro 5.5 (m32)        | Compiled | Passed
 
 _Solaris 10_ is available for free download from [Oracle](http://www.oracle.com/technetwork/server-storage/solaris10/downloads/index.html).
 
 _Solaris 11_ is available for free download from [Oracle](http://www.oracle.com/technetwork/server-storage/solaris11/downloads/index.html).
 
-Distribution (usually) comes with _GCC_ in base installation, more packages are available from official [repository](http://pkg.oracle.com/solaris/release/en/index.shtml). Use `pkg install <package_name>` to install any package automatically (repository is autoconfigured during the system installation). Follow [download instructions](http://www.oracle.com/technetwork/server-storage/solarisstudio/downloads/index.html) to get the latest version of _Oracle Developer Studio (ODS)_ (previously named as _Oracle Solaris Studio (OSS)_).
+Distribution (usually) comes with _GCC_ in base installation, more packages are available from official [repository](http://pkg.oracle.com/solaris/release/en/index.shtml). Use `pkg install <package_name>` to install any package automatically (repository is autoconfigured during the system installation). Follow [download instructions](http://www.oracle.com/technetwork/server-storage/solarisstudio/downloads/index.html) to get the latest version of _Oracle Developer Studio (ODS)_ (previously named as _Oracle Solaris Studio (OSS)_, or _Sun Studio_, or _Sun WorkShop_, or _Forte Developer_, or _SunPro Compilers_).
 
 _CMake_ can be built from sources using _GCC_, but check repositories first. 
 
@@ -28,15 +30,16 @@ _Solaris_ 10/11 for _x64_ hardware should work fine with _QEMU_ considering some
 * Network card should be set to `e1000`.
 * Make sure it has enough _RAM_ (like 4GB) and multiple _CPU_ cores (like 2+), otherwise it will be slow.
 * Depending on how you plug a virtual machine into host network, you may need to manually request _DHCP_ for a network interface and configure _DNS_. Configuring _DNS_ is not as straightforward as on other systems, refer to `svccfg` manual or other [sources](https://syedarifulbari.wordpress.com/2020/01/30/configuring-dns-in-solaris-11-4-manually/).
-_Solaris_ 10/11 for _SPARCv9_ hardware, in general, are not supported well, and only limited functionality is present. _Solaris_ 9 and older versions, however, should work well with _QEMU_.
+
+_Solaris_ 10/11 for _SPARCv9_ hardware, in general, are not supported well, and only limited functionality is present. _Solaris_ 9 and older versions, however, should work well with _QEMU_, images are available through [UTM](https://mac.getutm.app/gallery/). Most of required software is available through [tgcware](https://jupiterrise.com/tgcware/) repository, where builds for _Solaris_ 7 shall be used. When using _tgcware_, you need to make sure that proper `PATH` variable is set (e.g., ```export PATH=/usr/tgcware/sparc-sun-solaris2.7/bin:/usr/tgcware/bin:$PATH```), as well as `LD_LIBRARY_PATH` (e.g., ```export LD_LIBRARY_PATH=/usr/tgcware/lib```). These variables must be set before building _CMake_ (versions 2.8.x should work). As _GCC_ from _tgcware_ is built on an older system, its internal headers like `<sys/types.h>` clash with the system headers, hence, manual intervention is required to compile _CMake_. As alternative, _Sun Studio_ 8 compiler can be used.
 
 ### GCC
 You may have to pass proper directory with _GCC_ libraries when running tests or programs.
 
 When building _x86_ tests with _GCC_ 3.4.x compiler you may encounter a floating point bug which affects the binary tree test. This bug is similar to [GCC Bug 11040](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=11040). To overcome it, pass `-march=pentium4 -msse2` parameters to a C++ compiler.
 
-### ODS (OSS)
-If you are building static tests with _ODS (OSS)_ compiler pass `-std=c++03` to C++ compiler flags.
+### ODS (OSS) / Sun Studio
+If you are building static tests with _ODS (OSS)_ compiler < 12.6, then pass `-std=c++03` to C++ compiler flags.
 
 ### Clang
 Last versions of _Solaris_ 11.4 have official _Clang_ added to repositories.
