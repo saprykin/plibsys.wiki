@@ -3,9 +3,10 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-11.3 (x64)        | GCC 3.4.3 (x86, x64) | Compiled | Passed
-11.3 (x64)        | GCC 4.9.3 (x86, x64) | Compiled | Passed
-11.3 (x64)        | ODS 12.5 (x86, x64)  | Compiled | Passed
+11.4.42 (x64)        | GCC 11.2.0 (x86, x64)   | Compiled | Passed
+11.4.42 (x64)        | GCC 7.5.0 (x86, x64)    | Compiled | Passed
+11.4.42 (x64)        | Clang 11.0.0 (x86, x64) | Compiled | Passed
+11.4.42 (x64)        | ODS 12.6 (x86, x64)     | Compiled | Passed
 10 1/13 (SPARCv9) | GCC 4.9.2 (m32, m64) | Compiled | Passed
 10 1/13 (SPARCv9) | OSS 12.3 (m32, m64)  | Compiled | Passed
 
@@ -19,7 +20,15 @@ _CMake_ can be built from sources using _GCC_, but check repositories first.
 
 **Updated.** _Oracle Solaris Studio_ has been renamed to _Oracle Developer Studio_ since the release version of 12.5.
 
-By default _GCC_ and _ODS_ compile _x86_ binaries so you should explicitly pass `-m64` flag to compilers to produce _x64_ binaries. On the _SPARC_-based workstation there is the same principle.
+By default, older versions of _GCC_ and _ODS_ compile _x86_ binaries so you should explicitly pass `-m64` flag to compilers to produce _x64_ binaries. On the _SPARC_-based workstation there is the same principle.
+
+### QEMU
+_Solaris_ 10/11 for _x64_ hardware should work fine with _QEMU_ considering some caveats:
+* Use older chipset profile like `pc` with i440FX and PIIX, otherwise the system may not boot.
+* Network card should be set to `e1000`.
+* Make sure it has enough _RAM_ (like 4GB) and multiple _CPU_ cores (like 2+), otherwise it will be slow.
+* Depending on how you plug a virtual machine into host network, you may need to manually request _DHCP_ for a network interface and configure _DNS_. Configuring _DNS_ is not as straightforward as on other systems, refer to `svccfg` manual or other [sources](https://syedarifulbari.wordpress.com/2020/01/30/configuring-dns-in-solaris-11-4-manually/).
+_Solaris_ 10/11 for _SPARCv9_ hardware, in general, are not supported well, and only limited functionality is present. _Solaris_ 9 and older versions, however, should work well with _QEMU_.
 
 ### GCC
 You may have to pass proper directory with _GCC_ libraries when running tests or programs.
@@ -28,3 +37,6 @@ When building _x86_ tests with _GCC_ 3.4.x compiler you may encounter a floating
 
 ### ODS (OSS)
 If you are building static tests with _ODS (OSS)_ compiler pass `-std=c++03` to C++ compiler flags.
+
+### Clang
+Last versions of _Solaris_ 11.4 have official _Clang_ added to repositories.
