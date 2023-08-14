@@ -11,6 +11,8 @@ _QNX Neutrino_ has _GCC_ and a frontend called _qcc_. They can be installed from
 
 You can install binary packages from the _NetBSD_ repository, [read more](http://community.qnx.com/sf/wiki/do/viewPage/projects.pkgsrc/wiki/BinaryPackages) about how to do it. Note that you should use bootstrap _pkgsrc_ archive from the repository root directory directly, because posted on the wiki above differs in version from the repository itself, so it will refuse to install packages.
 
+**Note**: Packages from _NetBSD_ were moved to [archive](https://archive.netbsd.org/).
+
 If you experience problems with certificates while using SSL-encrypted web protocols (i.e. https), you should install `mozilla-rootcerts` package and follow instructions on the screen after installation.
 
 You may experience a problem running the binary tree test due to a _GCC_ bug. Please refer to the [[Solaris|Solaris]] page to get a point on how to overcome it.
