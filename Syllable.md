@@ -1,4 +1,4 @@
-##Syllable
+## Syllable
 Configurations
 
 Version | Compilers | Status | Tests
