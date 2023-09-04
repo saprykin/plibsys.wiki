@@ -46,7 +46,7 @@ After the main installation you can install _AmigaOS_ updates and additional sof
 
 ### Native development
 
-For native development you need to install [SDK](http://www.hyperion-entertainment.biz/index.php?option=com_registration&view=files&parent=30&Itemid=63) first. After that install _CMake_ from _OS4Depot_. Probably you also need to install some dependent packages manually, i.e. _librtmp_, _libcurl_, _libopenssl_. For some reason these packages doesn't provide proper symbolic links (with versions suffix) to the libraries, thus you need to create manually missing links in `/SObjs` directory. _CMake_ will tell which links exactly are missing.
+For native development you need to install [SDK](http://www.hyperion-entertainment.biz/index.php?option=com_registration&view=files&parent=30&Itemid=63) first. After that install _CMake_ from _OS4Depot_. Probably you also need to install some dependent packages manually, i.e. _librtmp_, _libcurl_, _libopenssl_. For some reason these packages do not provide proper symbolic links (with versions suffix) to the libraries, thus you need to create manually missing links in `/SObjs` directory. _CMake_ will tell which links exactly are missing.
 
 After that use _CMake_ as regularly to compile the library.
 
