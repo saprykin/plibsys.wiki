@@ -12,7 +12,7 @@ _BeOS_ is a proprietary 32-bit operating system originally developed by [Be Inc]
 
 Last official _BeOS_ version was R5.0.3, but after _Palm_'s acquisition of _Be Inc_ the latest development version of _BeOS_ R5.1 ("Dano") was leaked. One of the main improvements was _BeOS Networking Environment (BONE)_, which brought more complete network stack. After that _BeOS_ was developed by [yellowTAB](https://en.wikipedia.org/wiki/YellowTAB) using R5.1 codebase (not confirmed officially) under the name of _yellowTAB ZETA_ and by [magnussoft](https://en.wikipedia.org/wiki/Magnussoft) under the name of [magnussoft ZETA](https://en.wikipedia.org/wiki/Magnussoft_ZETA). But soon it was discontinued under the uncertainty of legal status and absence of agreement from [ACCESS CO](https://en.wikipedia.org/wiki/Access_(company)) who bought _PalmSource_ with all rights to _BeOS_ itself.
 
-_BeOS_ versions before R5.1 ("Dano") are unsupported due to the poor network stack which even doesn't have calls like `getsockopt()`, so the best option is to use latest _ZETA_ as the most feature complete version.
+_BeOS_ versions before R5.1 ("Dano") are unsupported due to the poor network stack which even does not have calls like `getsockopt()`, so the best option is to use latest _ZETA_ as the most feature complete version.
 
 ### Installation
 
@@ -24,7 +24,7 @@ _BeOS_ installation on modern hardware or as a virtual machine requires some mag
 * Do not give a virtual machine too much _RAM_, because with more than 768 MB _BeOS_ can get in trouble.
 * Do not install boot loader after the system installation - you can always boot from the floppy image.
 * To get network card working under _VMware_ you may need to install a driver which could be taken [here](http://www.vi-tech.org/beos.html).
-* To set a proper _VGA_ mode take a sample _VESA_ file from `/boot/home/config/settings/kernel/drivers/sample`, edit it by adding desirable mode in the second line: `mode 1024 768 16` (no extra spaces), and put it to the `/boot/home/config/settings/kernel/drivers` directory. If it doesn't work, you can choose a mode during the boot by hitting _Space_ key.
+* To set a proper _VGA_ mode take a sample _VESA_ file from `/boot/home/config/settings/kernel/drivers/sample`, edit it by adding desirable mode in the second line: `mode 1024 768 16` (no extra spaces), and put it to the `/boot/home/config/settings/kernel/drivers` directory. If it does not work, you can choose a mode during the boot by hitting _Space_ key.
 
 **Update**. The easiest way to run _ZETA_ in VM is to use _VMware_ with _Windows 2000_ profile, 512 MB of _RAM_ and 8 GB _HDD_, then one can skip magic with hard drives. In that case, just attach two _CD-ROMs_ with boot disk and the installation disk (former must be in the first drive). Everything must be attached to _IDE_ bus. The rest of instructions are valid.
 
@@ -36,6 +36,18 @@ _BeOS_ lacks any support for named _IPC_ primitives (semaphore, memory). Because
 * Shared memory buffer.
 
 _CMake_ 2.8.x (early versions like 2.8.1 without _libarchive_) can be easily built with bundled _GCC_ compiler. Only _curl_ library shipped with _CMake_ may require the adjustment of the path to `socket.h` in `select.c` file.
+
+### QEMU
+Older version of _BeOS_ can be run in _QEMU_, and there are [tutorials](https://john-millikin.com/running-beos-5-in-qemu-i386) available. However, using the same approach for newer versions based on the _ZETA_ kernel makes the system hangs during the boot. But, one can first use _VMware_ to install it and then convert the disk image to _QEMU_'s format, to make it possible to run:
+```
+qemu-system-i386 -m 512 \
+  -drive media=cdrom,file=zetaboot.img \
+  -drive media=cdrom,file=zetacd.img \
+  -drive file=beos_zeta.qcow2 \
+  -L pc-bios \
+  -device ne2k_pci,netdev=net0 \
+  -netdev vmnet-bridged,id=net0,ifname=en0
+```
 
 ### GCC
 _BeOS_ has ancient version of _GCC_ 2.9 which is capable of compiling library itself and the tests, however special patched versions of _GCC_ compiler are available, usually it is also called as _gnupro_. You can find version 2.95.3 [here](http://www.toyoshima-house.net/ruputer/dev.html) along with the patches, but you can also get version 3.4.3 [here](http://beosports.neoni.net) with patches published on the [mailing list](https://gcc.gnu.org/ml/gcc-patches/2004-12/msg00442.html).
