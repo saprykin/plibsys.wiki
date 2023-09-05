@@ -48,6 +48,7 @@ qemu-system-i386 -m 512 \
   -device ne2k_pci,netdev=net0 \
   -netdev vmnet-bridged,id=net0,ifname=en0
 ```
+You may also need to disable _IDE DMA_ in the boot options to make it working in _QEMU_.
 
 ### GCC
 _BeOS_ has ancient version of _GCC_ 2.9 which is capable of compiling library itself and the tests, however special patched versions of _GCC_ compiler are available, usually it is also called as _gnupro_. You can find version 2.95.3 [here](http://www.toyoshima-house.net/ruputer/dev.html) along with the patches, but you can also get version 3.4.3 [here](http://beosports.neoni.net) with patches published on the [mailing list](https://gcc.gnu.org/ml/gcc-patches/2004-12/msg00442.html).
