@@ -58,7 +58,7 @@ qemu-system-ppc -M sam460ex -m 2048 \
   -device rtl8139,netdev=mynet0 \
   -netdev user,id=mynet0 -device es1370
 ```
-The installation process is covered in detail some tutorials ([first](http://zero.eik.bme.hu/~balaton/qemu/amiga/), [second](https://www.youtube.com/watch?v=ilc88nJQ3OM)). Below is a short list of actions to perform during the installation.
+The installation process is covered in detail in some tutorials ([first](http://zero.eik.bme.hu/~balaton/qemu/amiga/), [second](https://www.youtube.com/watch?v=ilc88nJQ3OM)). Below is a short list of actions to perform during the installation.
 <details>
     <summary>Installation instructions for QEMU</summary>
 
