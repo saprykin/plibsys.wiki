@@ -31,7 +31,7 @@ From now it is better to use _GNU_ `make` utility instead of the native one (if 
 
 ### Building CMake
 
-I have picked up _CMake_ 2.8.12.2 (maybe 3.x branch can be also compiled, I haven't checked). The building process is easy.
+_CMake_ 2.8.12.2 compiles fine, although it might be possible to compile 3.x branch as well. The building process is easy.
 * You need to place proper `/usr/include/elf.h` header file instead of the system one which lacks several structures and definitions. You can take proper file from the [glibc](http://sourceware.org/git/?p=glibc.git;a=blob_plain;f=elf/elf.h).
 * Setup _GCC_ environment variables explicitly: set `CC` to `/usr/local/bin/gcc`, `CXX` to `/usr/local/bin/g++`, `CPP` to `/usr/local/bin/cpp`.
 * We also need to tell that _GCC_ is _C99_ compliant. Set `CFLAGS` and `CXXFLAGS` environment variables to `-D__STDC__ -D__STDC_VERSION__=199901L` (you may only need this for _CMake_ versions lower than 2.8.12.2).
@@ -41,7 +41,7 @@ I have picked up _CMake_ 2.8.12.2 (maybe 3.x branch can be also compiled, I have
 ### Building FSU Pthreads
 
 Before moving next compile and install _FSU Pthreads_ 3.14. You must compile it with _GCC_ as you cannot mix object files from different compilers.
-* Make sure that `-DMALLOC` is appended to `CFLAGS` variable in _Makefile_ of `src` sub-directory. If not add it manually.
+* Make sure that `-DMALLOC` is appended to `CFLAGS` variable in _Makefile_ of `src` sub-directory. If not, then add it manually.
 * Run building with `make` command. Comment out any redefined structures in library's headers.
 * Install library with `make install` command.
 * **Note.** Do not run `configure` script because _Makefile_ is tuned for _OpenServer_ 5 and you will lose all required changes.
