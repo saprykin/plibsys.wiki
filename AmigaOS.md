@@ -3,7 +3,7 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-4.1 (FE Update 2) | GCC 4.9.3 | Compiled | Passed
+4.1 (FE Update 2) | GCC 8.4.0 | Compiled | Passed
 
 ### About
 
@@ -44,11 +44,56 @@ First, you need to create a hard drive for the emulator. _FS-UAE_ has a menu opt
 
 After the main installation you can install _AmigaOS_ updates and additional software. A huge collection of pre-compiled software for _AmigaOS_ is available on [OS4Depot](http://os4depot.net/index.php) and [Aminet](http://aminet.net).
 
+### QEMU
+
+_AmigaOS_ can be also run with _QEMU_ using installation media for _Sam460ex_ board:
+```
+qemu-system-ppc -M sam460ex -m 2048 \
+  -rtc base=localtime \
+  -drive if=none,id=cd,file="../sam440ex/Sam460InstallCD-53.58.iso",format=raw \
+  -device ide-cd,drive=cd,bus=ide.1 \
+  -drive if=none,id=hd,file="amiga.img",format=raw \
+  -device ide-hd,drive=hd,bus=ide.0 \
+  -boot order=c,menu=on \
+  -device rtl8139,netdev=mynet0 \
+  -netdev user,id=mynet0 -device es1370
+```
+The installation process is covered in detail some tutorials ([first](http://zero.eik.bme.hu/~balaton/qemu/amiga/), [second](https://www.youtube.com/watch?v=ilc88nJQ3OM)). Below is a short list of actions to perform during the installation.
+<details>
+    <summary>Installation instructions for QEMU</summary>
+
+```
+Click on “start the hard disk preparation utility and configure your drives and partitions”
+Start
+Select qemu har qm00001
+install
+Next to "No A1 booter installed" click install
+Select slb_v2
+Ok – accept changes
+Click on “edit partition and filesystems”
+Click on “add partition”
+Make the partition the size you want and tick the box “boot priority”
+Click “select filesystem / edit details”
+Change block size to 512
+Change buffers to 30
+Maxtransfer = 128kbytes – ide standard
+Mask = any memory – 32 bit aligned
+Click on “ok accept changes”
+Click on “ok accept changes”
+Click on “save to disk” (yes, save)
+Close media toolbox
+Click on “yes reboot now”
+When you install format at least DH0 when it asks if you want to format a drive and that should be it.
+```
+</details>
+
 ### Native development
 
-For native development you need to install [SDK](http://www.hyperion-entertainment.biz/index.php?option=com_registration&view=files&parent=30&Itemid=63) first. After that install _CMake_ from _OS4Depot_. Probably you also need to install some dependent packages manually, i.e. _librtmp_, _libcurl_, _libopenssl_. For some reason these packages do not provide proper symbolic links (with versions suffix) to the libraries, thus you need to create manually missing links in `/SObjs` directory. _CMake_ will tell which links exactly are missing.
+For native development you need to install [SDK](http://www.hyperion-entertainment.biz/index.php?option=com_registration&view=files&parent=30&Itemid=63) first. There could be some [caveats](https://amiga-news.de/en/news/AN-2022-10-00129-EN.html) with the latest _SDK_ versions, read carefully. After that install _CMake_ from _OS4Depot_. Probably you also need to install some dependent packages manually, i.e. _librtmp_, _libcurl_, _libopenssl_. For some reason these packages do not provide proper symbolic links (with versions suffix) to the libraries, thus you need to create manually missing links in `/SObjs` directory. _CMake_ will tell which links exactly are missing.
 
 After that use _CMake_ as regularly to compile the library.
+
+**Update**. It seems that _CMake_ package is outdated as it depends on old libraries and may not work correctly, cross-compilation is a more robust way to develop.
 
 ### Cross-compilation
 
@@ -59,7 +104,7 @@ A probably more convenient way to develop software for _AmigaOS_ is cross-compil
 * On modern systems, you may need to pass `-Wno-error` compilation flag to `binutils`.
 * On _Apple M1/M2_ the build may fail due to `gcc` not supporting _ARM_ architecture on _macOS_ properly, refer to [this bugreport](https://dev.haiku-os.org/ticket/17191) to fix it.
 
-**Note**: after compilation of the toolchain, you may need to add link for the `libunix` in the `newlib` library directory, the library itself is located in the `clib2` library directory.
+**Note**. After compilation of the toolchain, you may need to add link for the `libunix` in the `newlib` library directory, the library itself is located in the `clib2` library directory.
 
 Next, in order to use a supplied toolchain file for _AmigaOS_ cross-compiler, export `AMIGA_ROOT` variable with the path to `root-cross` directory of your cross-compiler (this target directory is assigned by default), i.e.,
 
