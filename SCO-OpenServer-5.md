@@ -29,6 +29,23 @@ To get working _GCC_ 2.95.3:
 
 From now it is better to use _GNU_ `make` utility instead of the native one (if you have it at all).
 
+On some systems, default limits on the maximum size of shared memory segments can be set too low, like 512 KB. To pass the tests, at least 1 MB is required. To change the limits:
+```
+cd /etc/conf/cf.d
+./configure SHMMAX=<value_in_bytes>
+./link_unix
+```
+You can also check current limits using `./configure -y SHMMAX` command. Reboot the system to make changes into effect.
+
+### QEMU
+
+_OpenServer_ can be run in _QEMU_ taking into account some possible caveats:
+* Use standard `pc` machine profile with a single _CPU_ core.
+* Disable _USB_ and use `pcnet` card for networking.
+* Drives shall be attached to _IDE_, and _HDD_ should come before _CD-ROM_.
+* During the installation, select Microsoft _PS/2_ mouse. X-server, however, will not be able to handle it proper due to the problems with a wheel. To fix it, add `kbm.wheel=no` to the end of `DEFBOOTSTR` definition in `/etc/default/boot`.
+* _DHCP_ does not really work when configured from _GUI_, use `dhcpc -i <interface>` to configure it manually.
+
 ### Building CMake
 
 _CMake_ 2.8.12.2 compiles fine, although it might be possible to compile 3.x branch as well. The building process is easy.
