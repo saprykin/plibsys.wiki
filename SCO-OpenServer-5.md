@@ -46,6 +46,8 @@ _OpenServer_ can be run in _QEMU_ taking into account some possible caveats:
 * During the installation, select Microsoft _PS/2_ mouse. X-server, however, will not be able to handle it proper due to the problems with a wheel. To fix it, add `kbm.wheel=no` to the end of `DEFBOOTSTR` definition in `/etc/default/boot`.
 * _DHCP_ does not really work when configured from _GUI_, use `dhcpc -i <interface>` to configure it manually.
 
+**Note**. Do not install MP5 as it makes the system non-bootable due to some problems with disk drivers. To get `bash` or some other packages, use _Skunkware_ directly or find them elsewhere.
+
 ### Building CMake
 
 _CMake_ 2.8.12.2 compiles fine, although it might be possible to compile 3.x branch as well. The building process is easy.
