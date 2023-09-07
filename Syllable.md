@@ -11,7 +11,7 @@ _Syllable_ can be downloaded from the official [page](http://web.syllable.org/pa
 
 To start an _SSH_ server open the file `/boot/resources/OpenSSH/init/sshd` and uncomment the last line. After that launch that file or reboot the system.
 
-You need to build _CMake_ by your own, but it is pretty straight-forward. Version 2.8.10 should be fine. Before building _CMake_ you need to setup environmental variable: `export DLL_PATH=\@bindir\@/.:\@bindir\@/../lib:$DLL_PATH`. You should also to do the same thing before running tests.
+You need to build _CMake_ by your own, but it is pretty straight-forward. Version 2.8.10 should be fine. Before building _CMake_ you need to setup environmental variable: `export DLL_PATH=\@bindir\@/.:\@bindir\@/../lib:\@bindir\@/../src:\@bindir\@/./src:$DLL_PATH`. You should also to do the same thing before running tests.
 
 There are some bugs in the network stack implementation so read socket documentation carefully. Also _Syllable_ lacks of any inter-process semaphore implementation, that's why the following parts of the library are not implemented:
 * Named semaphores.
