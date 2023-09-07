@@ -17,3 +17,13 @@ There are some bugs in the network stack implementation so read socket documenta
 * Named semaphores.
 * Shared memory.
 * Shared memory buffer.
+
+### QEMU
+
+_Syllable_ runs fine in _QEMU_ using a typical _x86_ configuration:
+```
+qemu-system-i386 -m 1024 \
+  -drive media=cdrom,file=SyllableDesktop-0.6.7.i586.iso \
+  -drive file=syllable.img \
+  -nic user,model=pcnet
+```
