@@ -32,7 +32,7 @@ First of all, we need _GNU_ assembler and linker because native friends have som
 
 _UnixWare_ can be run in _QEMU_, however it requires some special treatment. First, _HDD_ and _CD-ROM_ devices shall be attached to _SCSI_ bus, otherwise system hangs. Second, a fairly old chipset emulation is required, for example i440FX with PIIX to make it working. Finally, `e1000` network driver shall be selected as others are not quite supported. Below is an example command to run _QEMU_:
 ```
-qemu-system-i386 -m 1024 -L pc \
+qemu-system-i386 -m 1024 -M pc \
   -device lsi53c895a,id=scsi0 \
   -drive file=unixware.qcow2,id=main_hdd,if=none,format=qcow2,cache=none \
   -device scsi-hd,bus=scsi0.0,channel=0,scsi-id=0,drive=main_hdd,bootindex=0 \
