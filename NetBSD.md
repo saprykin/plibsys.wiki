@@ -14,7 +14,7 @@ _NetBSD_ can be downloaded from the official [page](https://www.netbsd.org/relea
 
 _NetBSD_ can be run in _QEMU_, see an example command below:
 ```
-qemu-system-x86_64 -m 1024 -L q35 -smp cpus=1,sockets=1,cores=1,threads=1 \
+qemu-system-x86_64 -m 1024 -M q35 -smp cpus=1,sockets=1,cores=1,threads=1 \
   -drive if=none,media=disk,id=hdd_main,file=netbsd.qcow2 \
   -device ide-hd,bus=ide.1,drive=hdd_main,bootindex=1 \
   -drive if=none,media=cdrom,id=cd_main,readonly=on \
