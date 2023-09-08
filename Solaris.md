@@ -52,6 +52,29 @@ qemu-system-x86_64 -m 4096 -M pc,vmport=off,i8042=off,hpet=off \
 
 _Solaris_ 10/11 for _SPARCv9_ hardware, in general, are not supported well, and only limited functionality is present. _Solaris_ 9 and older versions, however, should work well with _QEMU_, images are available through [UTM](https://mac.getutm.app/gallery/). Most of required software is available through [tgcware](https://jupiterrise.com/tgcware/) repository, where builds for _Solaris_ 7 shall be used. When using _tgcware_, you need to make sure that proper `PATH` variable is set (e.g., ```export PATH=/usr/tgcware/sparc-sun-solaris2.7/bin:/usr/tgcware/bin:$PATH```), as well as `LD_LIBRARY_PATH` (e.g., ```export LD_LIBRARY_PATH=/usr/tgcware/lib```). These variables must be set before building _CMake_ (versions 2.8.x should work). As _GCC_ from _tgcware_ is built on an older system, its internal headers like `<sys/types.h>` clash with the system headers, hence, re-run header generation: `/usr/tgcware/libexec/gcc/sparc-sun-solaris2.7/4.5.4/install-tools/mkheaders`. As alternative, _Sun Studio_ 8 compiler can be used.
 
+_Solaris 9_ image from _UTM_ can be run in _QEMU_ using the command below:
+```
+sudo qemu-system-sparc -m 256 -M SS-5 -bios ss5.bin \
+  -vga tcx \
+  -smp cpus=1,sockets=1,cores=1,threads=1 \
+  -accel tcg,tb-size=64 \
+  -drive if=none,media=disk,id=main_hdd_0,file=disk-0.qcow2,discard=unmap,detect-zeroes=unmap \
+  -device scsi-hd,bus=scsi.0,channel=0,scsi-id=0,drive=main_hdd_0,bootindex=0 \
+  -drive if=none,media=disk,id=main_hdd_1,file=disk-1.qcow2,discard=unmap,detect-zeroes=unmap \
+  -device scsi-hd,bus=scsi.0,channel=0,scsi-id=1,drive=main_hdd_1,bootindex=1 \
+  -drive if=none,media=disk,id=main_hdd_2,file=disk-2.qcow2,discard=unmap,detect-zeroes=unmap \
+  -device scsi-hd,bus=scsi.0,channel=0,scsi-id=2,drive=main_hdd_2,bootindex=2 \
+  -drive if=none,media=disk,id=main_hdd_3,file=disk-3.qcow2,discard=unmap,detect-zeroes=unmap \
+  -device scsi-hd,bus=scsi.0,channel=0,scsi-id=3,drive=main_hdd_3,bootindex=3 \
+  -drive if=none,media=disk,id=main_hdd_4,file=disk-4.qcow2,discard=unmap,detect-zeroes=unmap \
+  -device scsi-hd,bus=scsi.0,channel=0,scsi-id=4,drive=main_hdd_4,bootindex=4 \
+  -drive if=none,media=disk,id=main_hdd_5,file=disk-5.qcow2,discard=unmap,detect-zeroes=unmap \
+  -device scsi-hd,bus=scsi.0,channel=0,scsi-id=5,drive=main_hdd_5,bootindex=5 \
+  -drive if=none,media=cdrom,id=main_cd,readonly=on \
+  -device scsi-cd,bus=scsi.0,channel=0,scsi-id=6,drive=main_cd,bootindex=6 \
+  -nic vmnet-shared,model=lance
+```
+
 ### GCC
 You may have to pass proper directory with _GCC_ libraries when running tests or programs.
 
