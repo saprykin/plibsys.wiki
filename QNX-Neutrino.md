@@ -15,8 +15,6 @@ You can install binary packages from the _NetBSD_ repository, [read more](http:/
 
 If you experience problems with certificates while using SSL-encrypted web protocols (i.e. https), you should install `mozilla-rootcerts` package and follow instructions on the screen after installation.
 
-_QNX_ for _x86_ can be easily run in _QEMU_: make sure to use older chipset profile like `pc` with `i440FX` and a single _CPU_ core; for networking, `e1000` card should work.
-
 To enable _SSH_ on _QNX_ 6.5 you need to generate keys:
 ```
 ssh-keygen -t rsa -f /etc/ssh/ssh_host_key -b 1024
@@ -26,3 +24,13 @@ ssh-keygen -t dsa -f /etc/ssh/ssh_host_dsa_key
 Then add a user and start _SSH_ with `/usr/sbin/ssh`.
 
 You may experience a problem running the binary tree test due to a _GCC_ bug. Please refer to the [[Solaris|Solaris]] page to get a point on how to overcome it.
+
+### QEMU
+
+_QNX_ for _x86_ can be easily run in _QEMU_: make sure to use older chipset profile like `pc` with `i440FX` and a single _CPU_ core; for networking, `e1000` card should work. See an example command below:
+```
+qemu-system-i386 -m 1024 -M pc \
+  -drive media=cdrom,if=none \
+  -drive file=qnx.qcow2 \
+  -nic vmnet-shared,model=e1000
+```
