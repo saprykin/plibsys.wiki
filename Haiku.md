@@ -20,7 +20,7 @@ There is [bug](https://dev.haiku-os.org/ticket/12755) in readdir_r() implementat
 
 _Haiku_ can be run in _QEMU_, see an example command below:
 ```
-qemu-system-x86_64 -m 1024 -L pc-bios \
+qemu-system-x86_64 -m 1024 -M pc \
   -drive media=cdrom,if=none \
   -drive file=haiku.qcow2 \
   -nic vmnet-shared,model=rtl8139
