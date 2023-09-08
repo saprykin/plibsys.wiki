@@ -1,4 +1,3 @@
-# Thread names
 Some operating systems provide an opportunity to set thread names. This feature is mostly used for debugging purposes and not as a normal thread attribute. Hence, some systems put various limitations (i.e. maximum name length, only method to set the name, etc.). The library supports thread names whenever it is possible, but due to limitations there is no guarantee that it will work under all systems and versions. Below is a list of supported systems with current limitations:
 
 * **Linux**: Since glib 2.12 supports pthread_setname_np() with up to 16 chars, otherwise provides `prctl()` with `PR_SET_NAME` since kernel version 2.6.9.
