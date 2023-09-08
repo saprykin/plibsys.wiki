@@ -16,3 +16,6 @@ You can easily create [[custom platforms|Custom platform]] and modify existing f
 
 ## Features
 [[Thread names|Thread names]]
+
+## Other
+[[SSH with old systems|SSH with old systems]]
