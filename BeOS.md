@@ -40,11 +40,10 @@ _CMake_ 2.8.x (early versions like 2.8.1 without _libarchive_) can be easily bui
 ### QEMU
 Older version of _BeOS_ can be run in _QEMU_, and there are [tutorials](https://john-millikin.com/running-beos-5-in-qemu-i386) available. However, using the same approach for newer versions based on the _ZETA_ kernel makes the system hangs during the boot. But, one can first use _VMware_ to install it and then convert the disk image to _QEMU_'s format, to make it possible to run:
 ```
-qemu-system-i386 -m 512 \
+qemu-system-i386 -m 512 -M pc \
   -drive media=cdrom,file=zetaboot.img \
   -drive media=cdrom,file=zetacd.img \
   -drive file=beos_zeta.qcow2 \
-  -L pc-bios \
   -device ne2k_pci,netdev=net0 \
   -netdev vmnet-bridged,id=net0,ifname=en0
 ```
