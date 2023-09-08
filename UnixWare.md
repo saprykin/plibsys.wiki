@@ -30,22 +30,20 @@ First of all, we need _GNU_ assembler and linker because native friends have som
 
 ### QEMU
 
-_UnixWare_ can be run in _QEMU_, however it requires some special treatment. First, _HDD_ and _CD-ROM_ devices shall be attached to _SCSI_ bus, otherwise system hangs. Second, _USB_ support shall be disabled, otherwise keyboard may not work properly. Third, a fairly old chipset emulation is required, for example i440FX with PIIX to make it working. Finally, `e1000` network driver shall be selected as others are not quite supported.
+_UnixWare_ can be run in _QEMU_, however it requires some special treatment. First, _HDD_ and _CD-ROM_ devices shall be attached to _SCSI_ bus, otherwise system hangs. Second, a fairly old chipset emulation is required, for example i440FX with PIIX to make it working. Finally, `e1000` network driver shall be selected as others are not quite supported. Below is an example command to run _QEMU_:
+```
+qemu-system-i386 -m 1024 -L pc \
+  -device lsi53c895a,id=scsi0 \
+  -drive file=unixware.qcow2,id=main_hdd,if=none,format=qcow2,cache=none \
+  -device scsi-hd,bus=scsi0.0,channel=0,scsi-id=0,drive=main_hdd,bootindex=0 \
+  -drive if=none,media=cdrom,id=main_cd,readonly=on \
+  -device scsi-cd,bus=scsi0.0,channel=0,scsi-id=1,drive=main_cd,bootindex=1 \
+  -nic vmnet-bridged,model=e1000,ifname=en0
+```
 
 To setup the networking stack, you need to make sure that packages like `nd`, `nics` and `netmgt` are installed in _SCO Admin_ tool from distribution _CD_#2. After that, a network adapter can be added and configured. There maybe some issues when _DHCP_ is enabled, for example the system may hang on graphical login; in that case, using manual _IP_ address configuration helps.
 
-_SSH_ server can be installed through _openssh_ package from the same _CD_. However, as it runs outdated stack, one may need to specify explicitly some _SSH_ parameters to connect from outside. For example, the following lines can be put into `~/.ssh/config` on the host machine to allow using insecure cryptographic algorithms:
-```
-Host xxx.xxx.xxx.xxx
-    KexAlgorithms +diffie-hellman-group1-sha1
-    Ciphers aes128-cbc,3des-cbc,aes192-cbc,aes256-cbc
-    User <username>
-    PubkeyAcceptedAlgorithms +ssh-rsa
-    HostkeyAlgorithms +ssh-rsa
-```
-When connecting from the host, additional parameter like `-oKexAlgorithms=+diffie-hellman-group1-sha1` shall be added to _SSH_ command.
-
-Alternatively, one can pass all arguments to `ssh` or `scp` command: `-oKexAlgorithms=+diffie-hellman-group1-sha1 -oHostKeyAlgorithms=+ssh-dss -c aes128-cbc`.
+_SSH_ server can be installed through _openssh_ package from the same _CD_.
 
 ### Building CMake
 
