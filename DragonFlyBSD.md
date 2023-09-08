@@ -9,6 +9,18 @@ Version | Compilers | Status | Tests
 
 _DragonFlyBSD_ can be downloaded from the official [page](https://www.dragonflybsd.org/download/). After installation it should be configured for package repository. More information about package management is available [here](https://www.dragonflybsd.org/docs/howtos/HowToDPorts/). Repository contains all required packages (_GCC_, _Clang_, _CMake_).
 
+### QEMU
+
+_DragonFlyBSD_ can be run in QEMU, see an example command below:
+```
+sudo qemu-system-x86_64 -m 2048 -L pc-bios -smp cpus=2,sockets=1,cores=2,threads=1 \
+  -drive if=none,media=cdrom,id=cd_main,readonly=on \
+  -device ide-cd,bus=ide.0,drive=cd_main,bootindex=0 \
+  -drive if=none,media=disk,id=main_hdd,file=dragonflybsd.qcow2 \
+  -device ide-hd,bus=ide.1,drive=main_hdd,bootindex=1 \
+  -nic vmnet-shared,model=rtl8139
+```
+
 ### GCC
 You should not have any problems compiling with _GCC_.
 
