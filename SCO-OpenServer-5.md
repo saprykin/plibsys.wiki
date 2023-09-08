@@ -48,7 +48,7 @@ _OpenServer_ can be run in _QEMU_ taking into account some possible caveats:
 
 An example of _QEMU_ command to run is below:
 ```
-qemu-system-i386 -m 1024 -L pc \
+qemu-system-i386 -m 1024 -M pc \
   -drive file=sco.qcow2,id=main_hdd,if=none,format=qcow2,media=disk \
   -device ide-hd,bus=ide.0,drive=main_hdd,bootindex=0 \
   -drive if=none,media=cdrom,id=main_cd,readonly=on \
