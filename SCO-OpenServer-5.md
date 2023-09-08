@@ -46,6 +46,16 @@ _OpenServer_ can be run in _QEMU_ taking into account some possible caveats:
 * During the installation, select Microsoft _PS/2_ mouse. X-server, however, will not be able to handle it proper due to the problems with a wheel. To fix it, add `kbm.wheel=no` to the end of `DEFBOOTSTR` definition in `/etc/default/boot`.
 * _DHCP_ does not really work when configured from _GUI_, use `dhcpc -i <interface>` to configure it manually.
 
+An example of _QEMU_ command to run is below:
+```
+qemu-system-i386 -m 1024 -L pc \
+  -drive file=sco.qcow2,id=main_hdd,if=none,format=qcow2,media=disk \
+  -device ide-hd,bus=ide.0,drive=main_hdd,bootindex=0 \
+  -drive if=none,media=cdrom,id=main_cd,readonly=on \
+  -device ide-cd,bus=ide.1,drive=main_cd,bootindex=1 \
+  -nic vmnet-bridged,model=pcnet,ifname=en0
+```
+
 **Note**. Do not install MP5 as it makes the system non-bootable due to some problems with disk drivers. To get `bash` or some other packages, use _Skunkware_ directly or find them elsewhere.
 
 ### Building CMake
