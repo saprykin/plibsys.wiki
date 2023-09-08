@@ -31,6 +31,25 @@ _Solaris_ 10/11 for _x64_ hardware should work fine with _QEMU_ considering some
 * Make sure it has enough _RAM_ (like 4GB) and multiple _CPU_ cores (like 2+), otherwise it will be slow.
 * Depending on how you plug a virtual machine into host network, you may need to manually request _DHCP_ for a network interface and configure _DNS_. Configuring _DNS_ is not as straightforward as on other systems, refer to `svccfg` manual or other [sources](https://syedarifulbari.wordpress.com/2020/01/30/configuring-dns-in-solaris-11-4-manually/).
 
+Below is an example command to run _Solaris 11_ in _QEMU_:
+```
+qemu-system-x86_64 -m 4096 -M pc,vmport=off,i8042=off,hpet=off \
+  -smp cpus=2,sockets=1,cores=2,threads=1 \
+  -accel tcg,tb-size=1024 \
+  -global PIIX4_PM.disable_s3=1 \
+  -global ICH9-LPC.disable_s3=1 \
+  -drive if=none,media=disk,id=hdd_main,file=solaris.qcow2 \
+  -device ide-hd,bus=ide.1,drive=hdd_main,bootindex=1 \
+  -drive if=none,media=cdrom,id=cd_main,readonly=on \
+  -device ide-cd,bus=ide.0,drive=cd_main,bootindex=0 \
+  -device virtio-rng-pci \
+  -usb \
+  -device usb-mouse,bus=usb-bus.0 \
+  -device usb-kbd,bus=usb-bus.0 \
+  -device nec-usb-xhci,id=usb-controller-0 \
+  -nic vmnet-shared,model=e1000
+```
+
 _Solaris_ 10/11 for _SPARCv9_ hardware, in general, are not supported well, and only limited functionality is present. _Solaris_ 9 and older versions, however, should work well with _QEMU_, images are available through [UTM](https://mac.getutm.app/gallery/). Most of required software is available through [tgcware](https://jupiterrise.com/tgcware/) repository, where builds for _Solaris_ 7 shall be used. When using _tgcware_, you need to make sure that proper `PATH` variable is set (e.g., ```export PATH=/usr/tgcware/sparc-sun-solaris2.7/bin:/usr/tgcware/bin:$PATH```), as well as `LD_LIBRARY_PATH` (e.g., ```export LD_LIBRARY_PATH=/usr/tgcware/lib```). These variables must be set before building _CMake_ (versions 2.8.x should work). As _GCC_ from _tgcware_ is built on an older system, its internal headers like `<sys/types.h>` clash with the system headers, hence, re-run header generation: `/usr/tgcware/libexec/gcc/sparc-sun-solaris2.7/4.5.4/install-tools/mkheaders`. As alternative, _Sun Studio_ 8 compiler can be used.
 
 ### GCC
