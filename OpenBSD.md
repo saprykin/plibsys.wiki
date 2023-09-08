@@ -10,6 +10,16 @@ _OpenBSD_ can be downloaded from the official [page](http://www.openbsd.org/ftp.
 
 _OpenBSD_ does not support multilib configuration so you cannot build and run _x86_ binaries on _x64_ machine.
 
+### QEMU
+
+_OpenBSD_ can be run in _QEMU_, see an example command below:
+```
+qemu-system-x86_64 -m 2048 -L pc-bios -smp cpus=2,sockets=1,cores=2,threads=1 \
+  -drive media=cdrom,if=none \
+  -drive file=openbsd.qcow2 \
+  -nic vmnet-shared,model=rtl8139
+```
+
 ### GCC
 You should not have any problems compiling with _GCC_.
 
