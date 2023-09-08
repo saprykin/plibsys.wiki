@@ -16,6 +16,16 @@ _Haiku_ has a package system for [application management](https://www.haiku-os.o
 
 There is [bug](https://dev.haiku-os.org/ticket/12755) in readdir_r() implementation, so it is another one reason to use the latest nightly build.
 
+### QEMU
+
+_Haiku_ can be run in _QEMU_, see an example command below:
+```
+qemu-system-x86_64 -m 1024 -L pc-bios \
+  -drive media=cdrom,if=none \
+  -drive file=haiku.qcow2 \
+  -nic vmnet-shared,model=rtl8139
+```
+
 ### GCC
 You should not have any problems compiling with _GCC_.
 
