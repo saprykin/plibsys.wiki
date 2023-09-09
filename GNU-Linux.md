@@ -3,29 +3,49 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Debian Sid (x64)           | GCC 6.4.0 (x64)          | Compiled | Passed
-Debian Sid (x64)           | GCC 7.3.0 (x64)          | Compiled | Passed
-Debian Sid (x64)           | GCC 8.1.0 (x64)          | Compiled | Passed
-Debian Sid (x64)           | Clang 3.9.1 (x64)        | Compiled | Passed
-Debian Sid (x64)           | Clang 4.0.1 (x64)        | Compiled | Passed
-Debian Sid (x64)           | Clang 5.0.2 (x64)        | Compiled | Passed
-Debian Sid (x64)           | Clang 6.0.0 (x64)        | Compiled | Passed
+
 Debian 8 (x64)             | Intel XE 2017 (x86, x64) | Compiled | Passed
 Debian 8 (x64)             | PGI (x64)                | Compiled | Passed
-Debian 8.4 (PPC32be)       | GCC 4.9.2                | Compiled | Passed
 Ubuntu 14.04 LTS (PPC64le) | GCC 4.8.2                | Compiled | Passed
 Ubuntu 14.04 LTS (PPC64le) | XL C 13.1.4              | Compiled | Passed
 Raspbian 7 (armv6l)        | GCC 4.6.3                | Compiled | Passed
 Fedora 38 (s390x)          | GCC 13.2.1               | Compiled | Passed
 Fedora 38 (s390x)          | Clang 16.0.6             | Compiled | Passed
+Fedora 38 (AArch64)        | GCC 13.2.1               | Compiled | Passed
+Fedora 38 (AArch64)        | Clang 16.0.6             | Compiled | Passed
 
-Regular test builds are run on [Travis CI](https://travis-ci.org/saprykin/plibsys).
+Regular test builds are run on [GitHub Actions](https://github.com/saprykin/plibsys/actions/workflows/actions.yml).
 
-There a lot of _GNU/Linux_ distributions all around the world, you can choose whatever you want. _Debian_ is used for test builds thanks to its huge packages database and easy-to-use concept. Please refer to documentation of your distribution to obtain information on how to install or build required software.
+There a lot of _GNU/Linux_ distributions all around the world, and _Fedora_ is used for development and testing builds right now. Please refer to documentation of your distribution to obtain information on how to install or build required software.
 
 [Raspbian](https://www.raspbian.org) is a _Debian_-based _GNU/Linux_ distribution optimized for the _Raspberry Pi_ hardware.
 
-To build _x86_ binaries on a _x64_ host (_GCC_ and _Clang_ only, for _Intel_ compiler you need _x86_ _Parallel Studio (XE)_ version separately) you may need to install additional multilib packages. For example on _Debian_ it is called `g++-multilib`. After that you should pass `-m32` option to the compilers.
+To build _x86_ binaries on a _x64_ host (_GCC_ and _Clang_ only, for _Intel_ compiler you need _x86_ _Parallel Studio (XE)_ version separately) you may need to install additional multilib packages. For example, on _Debian_ it is called `g++-multilib`. After that you should pass `-m32` option to the compilers.
+
+### QEMU and AArch64
+
+_Fedora_ can be installed on emulated/virtualized _AArch64_ hardware of _QEMU_ using the command below:
+```
+qemu-system-aarch64 \
+  -machine virt,accel=hvf,highmem=off \
+  -cpu host -smp 2 -m 2048 \
+  -display default,show-cursor=on \
+  -device intel-hda -device hda-output \
+  -device qemu-xhci \
+  -device nec-usb-xhci,id=usb-bus \
+  -device usb-tablet,bus=usb-bus.0 \
+  -device usb-kbd,bus=usb-bus.0 \
+  -device virtio-net-pci,netdev=net0 \
+  -device virtio-gpu-pci \
+  -netdev user,id=net0,ipv6=off,hostfwd=tcp::10022-:22 \
+  -drive if=pflash,format=raw,unit=0,file=edk2-aarch64-code.fd,readonly=on \
+  -drive if=pflash,format=raw,unit=1,file=edk2-arm-vars.fd,discard=on \
+  -drive if=none,media=cdrom,id=cd_main,file=install-fedora-38.iso,readonly=on \
+  -device usb-storage,drive=cd_main,removable=true,bootindex=0,bus=usb-bus.0 \
+  -drive if=none,media=disk,id=hdd_main,file=linux.qcow2,discard=unmap,detect-zeroes=unmap \
+  -device virtio-blk-pci,drive=hdd_main,bootindex=1
+```
+This is a scenario of virtualized machine running on _AArch64_ hardware (_Apple M1/M2_). Note that _UEFI_ firmware is required in this case.
 
 ### QEMU and s390x
 
