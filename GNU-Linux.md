@@ -3,7 +3,6 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-
 Debian 8 (x64)             | Intel XE 2017 (x86, x64) | Compiled | Passed
 Debian 8 (x64)             | PGI (x64)                | Compiled | Passed
 Ubuntu 14.04 LTS (PPC64le) | GCC 4.8.2                | Compiled | Passed
