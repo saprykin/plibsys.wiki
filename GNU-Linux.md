@@ -16,6 +16,8 @@ Debian 8.4 (PPC32be)       | GCC 4.9.2                | Compiled | Passed
 Ubuntu 14.04 LTS (PPC64le) | GCC 4.8.2                | Compiled | Passed
 Ubuntu 14.04 LTS (PPC64le) | XL C 13.1.4              | Compiled | Passed
 Raspbian 7 (armv6l)        | GCC 4.6.3                | Compiled | Passed
+Fedora 38 (s390x)          | GCC 13.2.1               | Compiled | Passed
+Fedora 38 (s390x)          | Clang 16.0.6             | Compiled | Passed
 
 Regular test builds are run on [Travis CI](https://travis-ci.org/saprykin/plibsys).
 
@@ -24,6 +26,27 @@ There a lot of _GNU/Linux_ distributions all around the world, you can choose wh
 [Raspbian](https://www.raspbian.org) is a _Debian_-based _GNU/Linux_ distribution optimized for the _Raspberry Pi_ hardware.
 
 To build _x86_ binaries on a _x64_ host (_GCC_ and _Clang_ only, for _Intel_ compiler you need _x86_ _Parallel Studio (XE)_ version separately) you may need to install additional multilib packages. For example on _Debian_ it is called `g++-multilib`. After that you should pass `-m32` option to the compilers.
+
+### QEMU and s390x
+
+_Fedora_ can be installed on emulated _s390x_ hardware of _QEMU_ using the command below:
+```
+qemu-system-s390x -machine s390-ccw-virtio -cpu max,zpci=on,msa5-base=off \
+  -serial telnet::4441,server -display none -m 2048 \
+  --cdrom install-fedora.iso \
+  -drive file=s390x.img,format=raw
+```
+To run installed distribution, another command can be used:
+```
+qemu-system-s390x -M s390-ccw-virtio -m 2048 \
+  -cpu max,zpci=on,msa5-base=off -smp 2 \
+  -serial telnet::4441,server \
+  -display none \
+  -drive file=s390x.img,if=none,id=drive-virtio-disk0,format=raw,cache=none \
+  -device virtio-blk-ccw,devno=fe.0.0001,drive=drive-virtio-disk0,id=virtio-disk0,bootindex=1 \
+  -nic user,hostfwd=tcp::10022-:22
+```
+
 
 ### GCC
 You should not have any problems compiling with _GCC_.
