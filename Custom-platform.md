@@ -1,4 +1,4 @@
-# Custom platform
+## General
 In some cases you may need to create a custom platform (_OS_ + compiler) or tune an existing one. All platform configuration files are located in the `platforms` subdirectory. _CMake_ configuration script forms platform name using `<os>-<compiler>` pattern and tries to load configuration file named `platform.cmake` from the `platforms/<os>-<compiler>` subdirectory. If you want to add a new platform simply create new subdirectory and place configuration file there, and then re-run _CMake_.
 
 ## Tuning platform
