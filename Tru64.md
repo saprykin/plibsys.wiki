@@ -1,12 +1,15 @@
-## Tru64
-Configurations
+### Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
 5.1 (Alpha) | GCC 4.2.3 | Compiled | Passed
 5.1 (Alpha) | Compaq 6.5 | Compiled | Passed
 
+### About
+
 _Tru64_ is a 64-bit proprietary operating system for _Alpha_ hardware platform initially developed by _DEC_, _HP_ and _IBM_ under the _Open Software Foundation (OSF)_ initiative. Later _Compaq_ continued its development after _DEC_ acquisition. It is based on the _OSF/1_ operating system, and previously was named as _Digital UNIX_.
+
+### Installation
 
 _CMake_ 2.8.x (it is better to take early versions like 2.8.0) should be compiled easily. But on machines with low memory you can get "out of memory" while compiling _CMake_. It can happen on a file with the list of commands, so to bypass this problem you can split this list into several files and add them into the compilation process. You also need to register all parts of the list in the _CMake_ code (search for the list name in the code).
 
