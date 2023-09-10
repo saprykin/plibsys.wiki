@@ -1,4 +1,3 @@
-## AIX
 Configurations
 
 Version | Compilers | Status | Tests
