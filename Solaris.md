@@ -1,5 +1,4 @@
-## Solaris
-Configurations
+### Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
@@ -11,6 +10,8 @@ Version | Compilers | Status | Tests
 10 1/13 (SPARCv9) | OSS 12.3 (m32, m64)     | Compiled | Passed
 9 (SPARCv8)       | GCC 4.5.4 (m32)         | Compiled | Passed
 9 (SPARCv8)       | SunPro 5.5 (m32)        | Compiled | Passed
+
+### Installation
 
 _Solaris 10_ is available for free download from [Oracle](http://www.oracle.com/technetwork/server-storage/solaris10/downloads/index.html).
 
@@ -25,6 +26,7 @@ _CMake_ can be built from sources using _GCC_, but check repositories first.
 By default, older versions of _GCC_ and _ODS_ compile _x86_ binaries so you should explicitly pass `-m64` flag to compilers to produce _x64_ binaries. On the _SPARC_-based workstation there is the same principle.
 
 ### QEMU
+
 _Solaris_ 10/11 for _x64_ hardware should work fine with _QEMU_ considering some caveats:
 * Use older chipset profile like `pc` with i440FX and PIIX, otherwise the system may not boot.
 * Network card should be set to `e1000`.
