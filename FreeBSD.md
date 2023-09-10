@@ -1,11 +1,12 @@
-## FreeBSD
-Configurations
+### Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
 13.2 (x64) | GCC 4.8.5 (x64)         | Compiled | Passed
 13.2 (x64) | GCC 12.2.0 (x64)        | Compiled | Passed
 13.2 (x64) | Clang 14.0.5 (x86, x64) | Compiled | Passed
+
+### Installation
 
 _FreeBSD_ can be downloaded from the official [page](https://www.freebsd.org/where.html). After installation you can use available binary packages or build ports from source to get required software. Read [more](https://www.freebsd.org/doc/handbook/ports.html) about package management on _FreeBSD_. _GCC_ and _Clang_ are all distributed through the packages.
 
