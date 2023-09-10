@@ -17,6 +17,26 @@ There a lot of _GNU/Linux_ distributions all around the world, and _Fedora_ is u
 
 To build _x86_ binaries on a _x64_ host (_GCC_ and _Clang_ only, for _Intel_ compiler you need _x86_ version separately) you may need to install additional multilib packages. For example, on _Debian_ it is called `g++-multilib`, and on _Fedora_ packages `glibc-devel.i686` and `libstdc++-devel.i686` are required. After that you should pass `-m32` option to the compilers.
 
+### QEMU and x64
+
+_Fedora_ can be installed on emulated _x64_ hardware of _QEMU_ using the command below:
+```
+qemu-system-x86_64 -m 2048 -M q35 -smp cpus=2,sockets=1,cores=2,threads=1 \
+  -display default,show-cursor=on \
+  -device intel-hda -device hda-output \
+  -device qemu-xhci \
+  -device nec-usb-xhci,id=usb-bus \
+  -device usb-tablet,bus=usb-bus.0 \
+  -device usb-kbd,bus=usb-bus.0 \
+  -device virtio-net-pci,netdev=net0 \
+  -device virtio-gpu-pci \
+  -netdev user,id=net0,ipv6=off,hostfwd=tcp::10022-:22 \
+  -drive if=none,media=cdrom,id=cd_main,file=install-fedora-38.iso,readonly=on \
+  -device usb-storage,drive=cd_main,removable=true,bootindex=0,bus=usb-bus.0 \
+  -drive if=none,media=disk,id=hdd_main,file=linux.qcow2,discard=unmap,detect-zeroes=unmap \
+  -device virtio-blk-pci,drive=hdd_main,bootindex=1
+```
+
 ### QEMU and AArch64
 
 _Fedora_ can be installed on emulated/virtualized _AArch64_ hardware of _QEMU_ using the command below:
