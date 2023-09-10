@@ -1,12 +1,15 @@
-## Haiku
-Configurations
+### Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
 R1.hrev56578 (x64) | GCC 11.2.0 | Compiled | Passed
 R1.hrev56578 (x64) | Clang 12.0.1  | Compiled | Passed
 
+### About
+
 [Haiku](https://www.haiku-os.org) is an open source operating system inspired by discontinued [BeOS](https://en.wikipedia.org/wiki/BeOS) which targets personal computing. It is being developed as a binary compatible replacement for _BeOS_.
+
+### Installation
 
 _Haiku_ is available for [download](https://download.haiku-os.org) in several variants. You should choose between stable version (R1.B4) and nightly builds (possibly unstable and broken). I highly recommend to use the latest version as it has significant improvements over the stable release.
 
