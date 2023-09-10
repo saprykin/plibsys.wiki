@@ -24,7 +24,7 @@ To build _x86_ binaries on a _x64_ host (_GCC_ and _Clang_ only, for _Intel_ com
 
 ### QEMU and x64
 
-_Fedora_ can be installed on emulated _x64_ hardware of _QEMU_ using the command below:
+_GNU/Linux_ can be installed on emulated _x64_ hardware of _QEMU_ using the command below:
 ```
 qemu-system-x86_64 -m 2048 -M q35 -cpu SandyBridge -smp cpus=2,sockets=1,cores=2,threads=1 \
   -display default,show-cursor=on \
@@ -36,7 +36,7 @@ qemu-system-x86_64 -m 2048 -M q35 -cpu SandyBridge -smp cpus=2,sockets=1,cores=2
   -device virtio-net-pci,netdev=net0 \
   -device virtio-gpu-pci \
   -netdev user,id=net0,ipv6=off,hostfwd=tcp::10022-:22 \
-  -drive if=none,media=cdrom,id=cd_main,file=install-fedora-38.iso,readonly=on \
+  -drive if=none,media=cdrom,id=cd_main,file=install.iso,readonly=on \
   -device usb-storage,drive=cd_main,removable=true,bootindex=0,bus=usb-bus.0 \
   -drive if=none,media=disk,id=hdd_main,file=linux.qcow2,discard=unmap,detect-zeroes=unmap \
   -device virtio-blk-pci,drive=hdd_main,bootindex=1
@@ -45,7 +45,7 @@ qemu-system-x86_64 -m 2048 -M q35 -cpu SandyBridge -smp cpus=2,sockets=1,cores=2
 
 ### QEMU and AArch64
 
-_Fedora_ can be installed on emulated/virtualized _AArch64_ hardware of _QEMU_ using the command below:
+_GNU/Linux_ can be installed on emulated/virtualized _AArch64_ hardware of _QEMU_ using the command below:
 ```
 qemu-system-aarch64 \
   -machine virt,accel=hvf,highmem=off \
@@ -61,7 +61,7 @@ qemu-system-aarch64 \
   -netdev user,id=net0,ipv6=off,hostfwd=tcp::10022-:22 \
   -drive if=pflash,format=raw,unit=0,file=edk2-aarch64-code.fd,readonly=on \
   -drive if=pflash,format=raw,unit=1,file=edk2-arm-vars.fd,discard=on \
-  -drive if=none,media=cdrom,id=cd_main,file=install-fedora-38.iso,readonly=on \
+  -drive if=none,media=cdrom,id=cd_main,file=install.iso,readonly=on \
   -device usb-storage,drive=cd_main,removable=true,bootindex=0,bus=usb-bus.0 \
   -drive if=none,media=disk,id=hdd_main,file=linux.qcow2,discard=unmap,detect-zeroes=unmap \
   -device virtio-blk-pci,drive=hdd_main,bootindex=1
@@ -70,11 +70,11 @@ This is a scenario of virtualized machine running on _AArch64_ hardware (_Apple 
 
 ### QEMU and s390x
 
-_Fedora_ can be installed on emulated _s390x_ hardware of _QEMU_ using the command below:
+_GNU/Linux_ can be installed on emulated _s390x_ hardware of _QEMU_ using the command below:
 ```
 qemu-system-s390x -machine s390-ccw-virtio -cpu max,zpci=on,msa5-base=off \
   -serial telnet::4441,server -display none -m 2048 \
-  --cdrom install-fedora.iso \
+  --cdrom install.iso \
   -drive file=s390x.img,format=raw
 ```
 To run installed distribution, another command can be used:
@@ -87,6 +87,20 @@ qemu-system-s390x -M s390-ccw-virtio -m 2048 \
   -device virtio-blk-ccw,devno=fe.0.0001,drive=drive-virtio-disk0,id=virtio-disk0,bootindex=1 \
   -nic user,hostfwd=tcp::10022-:22
 ```
+
+### QEMU and PPC64
+
+_GNU/Linux_ can be installed on emulated _PowerPC_ hardware of _QEMU_ using the command below:
+```
+qemu-system-ppc64 \
+  -M pseries -smp 2 -m 2048 \
+  -cdrom install.iso \
+  -drive if=none,media=disk,id=hdd_main,file=linux-le.qcow2,discard=unmap,detect-zeroes=unmap \
+  -device virtio-blk-pci,drive=hdd_main,bootindex=1 \
+  -netdev user,id=net0,ipv6=off,hostfwd=tcp::10022-:22 \
+  -device rtl8139,netdev=net0
+```
+Distributions compiled for little/big endianness should run with the same configuration.
 
 ### GCC
 You should not have any problems compiling with _GCC_.
