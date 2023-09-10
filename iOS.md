@@ -1,5 +1,4 @@
-## iOS
-Configurations
+### Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
