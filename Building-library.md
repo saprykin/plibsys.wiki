@@ -1,3 +1,5 @@
+### General
+
 [CMake](https://www.cmake.org) build system is used to configure the library for building. You can get more information about _CMake_ in the [documentation](https://cmake.org/cmake/help/latest/).
 
 _CMake_ encourages to use out-of-source builds to not to pollute the directory with source code with compiled binaries. Typical building scenario on UNIX-like system looks as following:
@@ -17,7 +19,8 @@ Use `CMAKE_C_COMPILER` variable to override default C compiler, and `CMAKE_CXX_C
 
 Use `CMAKE_C_FLAGS` variable to add specific compilation flags to C compiler, and `CMAKE_CXX_FLAGS` variable for C++ compiler.
 
-## Atomic operations
+### Atomic operations
+
 Atomic operations can be performed in a lock-free way or not. Lock-free way requires hardware and software support from the target platform. Non lock-free way utilizes simulation of the memory barrier through the thread synchronization primitives, i.e. mutexes. The latter approach is slower.
 
 Currently not all compilers provide support for lock-free atomic operations on all target platforms. Generally speaking there are two widely used models of lock-free atomic operations among the compilers:
@@ -37,7 +40,8 @@ More about _C++11_ memory model in _GCC_:
 * [External Library Interface in GCC](https://gcc.gnu.org/wiki/Atomic/GCCMM/LIbrary).
 * [GCC __atomic builtins](https://gcc.gnu.org/onlinedocs/gcc/_005f_005fatomic-Builtins.html).
 
-## Other options
+### Other options
+
 By default shared and static libraries are built both. You can disable the static build by passing `PLIBSYS_BUILD_STATIC=OFF` variable to _CMake_ while configuring the project.
 
 Code coverage build can be enabled using `PLIBSYS_COVERAGE` option. Disabled by default.
