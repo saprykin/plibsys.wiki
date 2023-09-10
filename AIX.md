@@ -1,4 +1,4 @@
-Configurations
+### Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
