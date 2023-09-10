@@ -22,7 +22,7 @@ To build _x86_ binaries on a _x64_ host (_GCC_ and _Clang_ only, for _Intel_ com
 
 _Fedora_ can be installed on emulated _x64_ hardware of _QEMU_ using the command below:
 ```
-qemu-system-x86_64 -m 2048 -M q35 -smp cpus=2,sockets=1,cores=2,threads=1 \
+qemu-system-x86_64 -m 2048 -M q35 -cpu SandyBridge -smp cpus=2,sockets=1,cores=2,threads=1 \
   -display default,show-cursor=on \
   -device intel-hda -device hda-output \
   -device qemu-xhci \
@@ -37,6 +37,7 @@ qemu-system-x86_64 -m 2048 -M q35 -smp cpus=2,sockets=1,cores=2,threads=1 \
   -drive if=none,media=disk,id=hdd_main,file=linux.qcow2,discard=unmap,detect-zeroes=unmap \
   -device virtio-blk-pci,drive=hdd_main,bootindex=1
 ```
+***Note***. _Sandy Bridge_ with _AVX_ is required to execute binaries compiled with recent _PGI_ versions.
 
 ### QEMU and AArch64
 
