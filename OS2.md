@@ -1,5 +1,4 @@
-## OS/2
-Configurations
+### Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
