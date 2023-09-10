@@ -1,4 +1,3 @@
-## AmigaOS
 Configurations
 
 Version | Compilers | Status | Tests
