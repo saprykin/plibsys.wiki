@@ -1,11 +1,12 @@
-## DragonFlyBSD
-Configurations
+### Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
 6.4.0 (x64) | GCC 8.3.0 (x64)    | Compiled | Passed
 6.4.0 (x64) | GCC 12.2.0 (x64)   | Compiled | Passed
 6.4.0 (x64) | Clang 16.0.6 (x64) | Compiled | Passed
+
+### Installation
 
 _DragonFlyBSD_ can be downloaded from the official [page](https://www.dragonflybsd.org/download/). After installation it should be configured for package repository. More information about package management is available [here](https://www.dragonflybsd.org/docs/howtos/HowToDPorts/). Repository contains all required packages (_GCC_, _Clang_, _CMake_).
 
