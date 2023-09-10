@@ -1,5 +1,4 @@
-## BlackBerry 10
-Configurations
+### Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
