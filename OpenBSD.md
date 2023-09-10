@@ -1,10 +1,11 @@
-## OpenBSD
-Configurations
+### Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
 7.3 (x64) | GCC 11.2.0 (x64)   | Compiled | Passed
 7.3 (x64) | Clang 13.0.0 (x64) | Compiled | Passed
+
+### Installation
 
 _OpenBSD_ can be downloaded from the official [page](http://www.openbsd.org/ftp.html). After installation you should manually configure package repository. Read [more](http://www.openbsd.org/faq/faq15.html) about package management on _OpenBSD_. _GCC_ and _Clang_ are both distributed through the packages.
 
