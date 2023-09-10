@@ -3,23 +3,19 @@ Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Debian 8 (x64)             | Intel XE 2017 (x86, x64) | Compiled | Passed
-Debian 8 (x64)             | PGI (x64)                | Compiled | Passed
-Ubuntu 14.04 LTS (PPC64le) | GCC 4.8.2                | Compiled | Passed
-Ubuntu 14.04 LTS (PPC64le) | XL C 13.1.4              | Compiled | Passed
-Raspbian 7 (armv6l)        | GCC 4.6.3                | Compiled | Passed
-Fedora 38 (s390x)          | GCC 13.2.1               | Compiled | Passed
-Fedora 38 (s390x)          | Clang 16.0.6             | Compiled | Passed
-Fedora 38 (AArch64)        | GCC 13.2.1               | Compiled | Passed
-Fedora 38 (AArch64)        | Clang 16.0.6             | Compiled | Passed
+Fedora 38 (x64)            | DPC++/C++ 2023.2.0 (x86, x64) | Compiled | Passed
+Fedora 38 (x64)            | GCC 13.2.1 (x86, x64)         | Compiled | Passed
+Fedora 38 (x64)            | Clang 16.0.6 (x86, x64)       | Compiled | Passed
+Fedora 38 (s390x)          | GCC 13.2.1                    | Compiled | Passed
+Fedora 38 (s390x)          | Clang 16.0.6                  | Compiled | Passed
+Fedora 38 (AArch64)        | GCC 13.2.1                    | Compiled | Passed
+Fedora 38 (AArch64)        | Clang 16.0.6                  | Compiled | Passed
 
 Regular test builds are run on [GitHub Actions](https://github.com/saprykin/plibsys/actions/workflows/actions.yml).
 
 There a lot of _GNU/Linux_ distributions all around the world, and _Fedora_ is used for development and testing builds right now. Please refer to documentation of your distribution to obtain information on how to install or build required software.
 
-[Raspbian](https://www.raspbian.org) is a _Debian_-based _GNU/Linux_ distribution optimized for the _Raspberry Pi_ hardware.
-
-To build _x86_ binaries on a _x64_ host (_GCC_ and _Clang_ only, for _Intel_ compiler you need _x86_ _Parallel Studio (XE)_ version separately) you may need to install additional multilib packages. For example, on _Debian_ it is called `g++-multilib`. After that you should pass `-m32` option to the compilers.
+To build _x86_ binaries on a _x64_ host (_GCC_ and _Clang_ only, for _Intel_ compiler you need _x86_ version separately) you may need to install additional multilib packages. For example, on _Debian_ it is called `g++-multilib`, and on _Fedora_ packages `glibc-devel.i686` and `libstdc++-devel.i686` are required. After that you should pass `-m32` option to the compilers.
 
 ### QEMU and AArch64
 
@@ -66,17 +62,16 @@ qemu-system-s390x -M s390-ccw-virtio -m 2048 \
   -nic user,hostfwd=tcp::10022-:22
 ```
 
-
 ### GCC
 You should not have any problems compiling with _GCC_.
 
 ### Clang
 You should not have any problems compiling with _Clang_.
 
-**Note.** It seems that default _Clang_ 3.5.0 package in _Debian_ repository has a bug with int-char type cast. Use _Clang_ 3.4.2 instead.
-
 ### Intel
-_Intel_ C/C++ compiler is a part of the [Intel Parallel Studio (XE)](https://software.intel.com/en-us/intel-parallel-studio-xe) which is a commercial software. But you may have a possibility to [get it for free](https://software.intel.com/en-us/qualify-for-free-software), at least for _GNU/Linux_. On some old distributions you may encounter problems with _Parallel Studio (XE)_ installation due to _wget_ security certificates check for _Intel_'s site. To fix it you can edit an installation script and pass `--no-check-certificate` option to _wget_ everywhere in the script. You should also setup `LD_LIBRARY_PATH` variable to make _Intel_ libraries available for dynamic linker to run compiled binaries.
+_Intel_ C/C++ compiler was a part of the [Intel Parallel Studio (XE)](https://software.intel.com/en-us/intel-parallel-studio-xe) which is a commercial software. However, in 2021, _Intel_ announced a move to _LLVM_-based _DPC++/C++_ compiler as part of [oneAPI](https://www.intel.com/content/www/us/en/developer/tools/oneapi/overview.html) toolkit, while renaming the existing by then compilers to _classic_ versions. On some old distributions you may encounter problems with _Parallel Studio (XE)_ installation due to _wget_ security certificates check for _Intel_'s site. To fix it you can edit an installation script and pass `--no-check-certificate` option to _wget_ everywhere in the script. You should also setup `LD_LIBRARY_PATH` variable to make _Intel_ libraries available for dynamic linker to run compiled binaries, or use provided `setvars.sh` script with either `intel64` or `ia32` argument passed. Note that for _x86_ builds with _oneAPI_ you need to install the 32-bit version of the toolkit from the same repository. You would also need a recent _CMake_ 3.20+ version which supports _oneAPI_ compilers.
+
+**Note**. _Intel_ has deprecated support for classic versions of the compilers, and marked them for removal since 2024. Theclassic compilers also do not work properly on modern _Linux_ distributions due to the [lack of compatibility maintenance](https://community.intel.com/t5/Intel-C-Compiler/ICC-17-0-4-GCC-7-glibc-2-26-error-identifier-quot-Float128-quot/td-p/1170601) with _glibc_ and _GCC_.
 
 ### XL C
 _IBM XL C_ compiler builds the library without any problem. Note that there are two versions of the _XL C_ compilers: general and thread-safe, the latter one has `_r` suffix in its name and is highly recommended to use.
