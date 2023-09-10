@@ -11,6 +11,8 @@ Fedora 38 (s390x)   | GCC 13.2.1                         | Compiled | Passed
 Fedora 38 (s390x)   | Clang 16.0.6                       | Compiled | Passed
 Fedora 38 (AArch64) | GCC 13.2.1                         | Compiled | Passed
 Fedora 38 (AArch64) | Clang 16.0.6                       | Compiled | Passed 
+CentOS 7 (PPC64le)  | GCC 4.8.5                          | Compiled | Passed
+CentOS 7 (PPC64le)  | XL C 16.1.1                        | Compiled | Passed
 
 Regular test builds are run on [GitHub Actions](https://github.com/saprykin/plibsys/actions/workflows/actions.yml).
 
