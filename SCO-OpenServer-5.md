@@ -1,5 +1,4 @@
-## SCO OpenServer 5
-Configurations
+### Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
