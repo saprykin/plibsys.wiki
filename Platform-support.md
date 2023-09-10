@@ -1,4 +1,3 @@
-## Platform support
 Here is a list of operating systems and environments used for extensive library testing. Select any of them to get more details.
 * [[Windows|Windows]]
 * [[Cygwin|Cygwin]]
