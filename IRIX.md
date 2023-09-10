@@ -1,12 +1,15 @@
-## IRIX
-Configurations
+### Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
 6.5.30 (MIPS R14000) | GCC 3.3.0 (MIPS n32) | Compiled | Passed
 6.5.30 (MIPS R14000) | MIPSpro 7.4.0 (n32)  | Compiled | Passed
 
+### About
+
 [IRIX](https://en.wikipedia.org/wiki/IRIX) is an operating system developed by [Silicon Graphics](https://en.wikipedia.org/wiki/Silicon_Graphics) for their _MIPS_ powered workstations and servers. Its development is discontinued for the now.
+
+### Installation
 
 _IRIX_ comes with own commercially available C/C++ compilers named _MIPSpro_. Also lot of the open source software including _GCC_ toolchains was available through the [Nekoware](https://wiki.irixnet.org/Nekoware) repository, but the project has been shutdown in 2018. Some history of the _Nekochan_ project is available in [Neconomicon](https://gainos.org/~elf/sgi/nekonomicon/). Now, [IRIX Network](https://irixnet.org/) acts as the main development and community hub, where new software builds are becoming available, as well as older archives from _Nekochan_.
 
