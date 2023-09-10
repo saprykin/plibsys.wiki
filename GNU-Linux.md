@@ -1,5 +1,4 @@
-## GNU/Linux
-Configurations
+### Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
@@ -12,6 +11,8 @@ Fedora 38 (AArch64)        | GCC 13.2.1                    | Compiled | Passed
 Fedora 38 (AArch64)        | Clang 16.0.6                  | Compiled | Passed
 
 Regular test builds are run on [GitHub Actions](https://github.com/saprykin/plibsys/actions/workflows/actions.yml).
+
+### Installation
 
 There a lot of _GNU/Linux_ distributions all around the world, and _Fedora_ is used for development and testing builds right now. Please refer to documentation of your distribution to obtain information on how to install or build required software.
 
