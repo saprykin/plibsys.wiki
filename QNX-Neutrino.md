@@ -1,11 +1,14 @@
-## QNX Neutrino
-Configurations
+### Configurations
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
 6.5.0 (x86) | GCC 4.4.2 (x86) | Compiled | Passed
 
+### About
+
 _QNX Neutrino_ is a _BlackBerry_'s real-time proprietary operating system. Version 6 (Neutrino) is claimed to be POSIX-compatible. You can download bootable ISO from the official [download center](http://www.qnx.com/download/). It has evaluation period or you can get free non-commercial license (requires registration at the _QNX_ portal).
+
+### Installation
 
 _QNX Neutrino_ has _GCC_ and a frontend called _qcc_. They can be installed from bootable ISO (not all bootable ISOs may contain compilers, check before downloading).
 
