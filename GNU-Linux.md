@@ -2,13 +2,13 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Fedora 38 (x64)            | DPC++/C++ 2023.2.0 (x86, x64) | Compiled | Passed
-Fedora 38 (x64)            | GCC 13.2.1 (x86, x64)         | Compiled | Passed
-Fedora 38 (x64)            | Clang 16.0.6 (x86, x64)       | Compiled | Passed
-Fedora 38 (s390x)          | GCC 13.2.1                    | Compiled | Passed
-Fedora 38 (s390x)          | Clang 16.0.6                  | Compiled | Passed
-Fedora 38 (AArch64)        | GCC 13.2.1                    | Compiled | Passed
-Fedora 38 (AArch64)        | Clang 16.0.6                  | Compiled | Passed
+Fedora 38 (x64)            | Intel oneAPI 2023.2.0 (x86, x64) | Compiled | Passed
+Fedora 38 (x64)            | GCC 13.2.1 (x86, x64)            | Compiled | Passed
+Fedora 38 (x64)            | Clang 16.0.6 (x86, x64)          | Compiled | Passed
+Fedora 38 (s390x)          | GCC 13.2.1                       | Compiled | Passed
+Fedora 38 (s390x)          | Clang 16.0.6                     | Compiled | Passed
+Fedora 38 (AArch64)        | GCC 13.2.1                       | Compiled | Passed
+Fedora 38 (AArch64)        | Clang 16.0.6                     | Compiled | Passed
 
 Regular test builds are run on [GitHub Actions](https://github.com/saprykin/plibsys/actions/workflows/actions.yml).
 
