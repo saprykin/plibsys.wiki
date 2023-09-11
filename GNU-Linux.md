@@ -110,7 +110,7 @@ qemu-system-ppc64 -M pseries,cap-cfpc=workaround,cap-sbbc=workaround,cap-ibs=wor
   -device virtio-scsi-pci,id=scsi0,bus=pci.0,addr=0x1 \
   -drive file=linux-le.qcow2,if=none,id=drive-scsi0-0-0-0,format=qcow2,cache=none \
   -device scsi-hd,bus=scsi0.0,channel=0,scsi-id=0,lun=0,drive=drive-scsi0-0-0-0,id=scsi0-0-0-0,bootindex=1 \
-  -device qemu-xhci,id=usb,bus=pci.0,addr=0x4 
+  -device qemu-xhci,id=usb,bus=pci.0,addr=0x4 \
   -device virtio-net-pci,netdev=net0,mac=C0:FF:EE:00:00:02,bus=pci.0,addr=0x2 \
   -netdev user,id=net0,hostfwd=tcp::10022-:22 \
   -nographic -nodefaults -serial mon:stdio \
