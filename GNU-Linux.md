@@ -134,7 +134,7 @@ _Intel_ C/C++ compiler was a part of the [Intel Parallel Studio (XE)](https://so
 _IBM XL C_ compiler builds the library without any problem. Note that there are two versions of the _XL C_ compilers: general and thread-safe, the latter one has `_r` suffix in its name and is highly recommended to use.
 
 ### PGI
-You should not have any problems compiling with _PGI_.
+You should not have any problems compiling with _PGI_. Note that _Nvidia_ bought _PGI_ in 2020 and rebranded it under _NVIDIA HPC SDK_ (_Linux_ only).
 
 ### Cray
 _CMake_ has improved support for _Cray_ environment starting from version 3.5, thus it is recommended to use a new version if possible. By default _Cray_ uses static linking for libraries, but if you still want to build a shared one as well, perform `export CRAYPE_LINK_TYPE=dynamic` before configuring the library.
