@@ -2,17 +2,20 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Rocky 8 (x64)       | PGI 23.7-0 (x64)                   | Compiled | Passed
-Rocky 8 (x64)       | Intel Classic 2021.10.0 (x86, x64) | Compiled | Passed
-Fedora 38 (x64)     | Intel oneAPI 2023.2.0 (x86, x64)   | Compiled | Passed
-Fedora 38 (x64)     | GCC 13.2.1 (x86, x64)              | Compiled | Passed
-Fedora 38 (x64)     | Clang 16.0.6 (x86, x64)            | Compiled | Passed
-Fedora 38 (s390x)   | GCC 13.2.1                         | Compiled | Passed
-Fedora 38 (s390x)   | Clang 16.0.6                       | Compiled | Passed
-Fedora 38 (AArch64) | GCC 13.2.1                         | Compiled | Passed
-Fedora 38 (AArch64) | Clang 16.0.6                       | Compiled | Passed 
-CentOS 7 (PPC64le)  | GCC 4.8.5                          | Compiled | Passed
-CentOS 7 (PPC64le)  | XL C 16.1.1                        | Compiled | Passed
+Rocky 8 (x64)          | PGI 23.7-0 (x64)                   | Compiled | Passed
+Rocky 8 (x64)          | Intel Classic 2021.10.0 (x86, x64) | Compiled | Passed
+Fedora 38 (x64)        | Intel oneAPI 2023.2.0 (x86, x64)   | Compiled | Passed
+Fedora 38 (x64)        | GCC 13.2.1 (x86, x64)              | Compiled | Passed
+Fedora 38 (x64)        | Clang 16.0.6 (x86, x64)            | Compiled | Passed
+Fedora 38 (s390x)      | GCC 13.2.1                         | Compiled | Passed
+Fedora 38 (s390x)      | Clang 16.0.6                       | Compiled | Passed
+Fedora 38 (AArch64)    | GCC 13.2.1                         | Compiled | Passed
+Fedora 38 (AArch64)    | Clang 16.0.6                       | Compiled | Passed 
+CentOS 7 (PPC64le)     | GCC 4.8.5                          | Compiled | Passed
+CentOS 7 (PPC64le)     | XL C 16.1.1                        | Compiled | Passed
+Ubuntu 22.04 (PPC64le) | GCC 11.4.0                         | Compiled | Passed
+Ubuntu 22.04 (PPC64le) | Clang 14.0.0                       | Compiled | Passed
+Ubuntu 22.04 (PPC64le) | Open XL C 17.1.1                   | Compiled | Passed
 
 Regular test builds are run on [GitHub Actions](https://github.com/saprykin/plibsys/actions/workflows/actions.yml).
 
@@ -100,6 +103,20 @@ qemu-system-ppc64 \
   -netdev user,id=net0,ipv6=off,hostfwd=tcp::10022-:22 \
   -device rtl8139,netdev=net0
 ```
+As some modern distributions for _PowerPC_ may have [problems](https://bugzilla.redhat.com/show_bug.cgi?id=2203919) with _QEMU_, another configuration may work (tested with _Ubuntu_ 22.04) better:
+```
+qemu-system-ppc64 -M pseries,cap-cfpc=workaround,cap-sbbc=workaround,cap-ibs=workaround,cap-ccf-assist=on,ic-mode=dual \
+  -m 4G -accel tcg,thread=multi -cpu POWER9 -smp 4,cores=4,maxcpus=8,threads=1 \
+  -device virtio-scsi-pci,id=scsi0,bus=pci.0,addr=0x1 \
+  -drive file=linux-le.qcow2,if=none,id=drive-scsi0-0-0-0,format=qcow2,cache=none \
+  -device scsi-hd,bus=scsi0.0,channel=0,scsi-id=0,lun=0,drive=drive-scsi0-0-0-0,id=scsi0-0-0-0,bootindex=1 \
+  -device qemu-xhci,id=usb,bus=pci.0,addr=0x4 
+  -device virtio-net-pci,netdev=net0,mac=C0:FF:EE:00:00:02,bus=pci.0,addr=0x2 \
+  -netdev user,id=net0,hostfwd=tcp::10022-:22 \
+  -nographic -nodefaults -serial mon:stdio \
+  -cdrom install.iso
+```
+
 Distributions compiled for little/big endianness should run with the same configuration.
 
 ### GCC
