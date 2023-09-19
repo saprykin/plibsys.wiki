@@ -7,8 +7,8 @@ Rocky 8 (x64)          | Intel Classic 2021.10.0 (x86, x64) | Compiled | Passed
 Fedora 38 (x64)        | Intel oneAPI 2023.2.0 (x86, x64)   | Compiled | Passed
 Fedora 38 (x64)        | GCC 13.2.1 (x86, x64)              | Compiled | Passed
 Fedora 38 (x64)        | Clang 16.0.6 (x86, x64)            | Compiled | Passed
-Fedora 38 (s390x)      | GCC 13.2.1                         | Compiled | Passed
-Fedora 38 (s390x)      | Clang 16.0.6                       | Compiled | Passed
+Fedora 38 (S390x)      | GCC 13.2.1                         | Compiled | Passed
+Fedora 38 (S390x)      | Clang 16.0.6                       | Compiled | Passed
 Fedora 38 (AArch64)    | GCC 13.2.1                         | Compiled | Passed
 Fedora 38 (AArch64)    | Clang 16.0.6                       | Compiled | Passed 
 CentOS 7 (PPC64le)     | GCC 4.8.5                          | Compiled | Passed
@@ -71,9 +71,9 @@ qemu-system-aarch64 \
 ```
 This is a scenario of virtualized machine running on _AArch64_ hardware (_Apple M1/M2_). Note that _UEFI_ firmware is required in this case.
 
-### QEMU and s390x
+### QEMU and S390x
 
-_GNU/Linux_ can be installed on emulated _s390x_ hardware of _QEMU_ using the command below:
+_GNU/Linux_ can be installed on emulated _S390x_ hardware of _QEMU_ using the command below:
 ```
 qemu-system-s390x -machine s390-ccw-virtio -cpu max,zpci=on,msa5-base=off \
   -serial telnet::4441,server -display none -m 2048 \
