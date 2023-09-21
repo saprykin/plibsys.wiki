@@ -13,6 +13,7 @@ Fedora 38 (AArch64)    | GCC 13.2.1                         | Compiled | Passed
 Fedora 38 (AArch64)    | Clang 16.0.6                       | Compiled | Passed 
 CentOS 7 (PPC64le)     | GCC 4.8.5                          | Compiled | Passed
 CentOS 7 (PPC64le)     | XL C 16.1.1                        | Compiled | Passed
+CentOS 7 (PPC64le)     | PGI 19.10                          | Compiled | Passed
 Ubuntu 22.04 (PPC64le) | GCC 11.4.0                         | Compiled | Passed
 Ubuntu 22.04 (PPC64le) | Clang 14.0.0                       | Compiled | Passed
 Ubuntu 22.04 (PPC64le) | Open XL C 17.1.1                   | Compiled | Passed
