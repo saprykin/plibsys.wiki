@@ -2,21 +2,25 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Rocky 8 (x64)          | PGI 23.7-0 (x64)                   | Compiled | Passed
-Rocky 8 (x64)          | Intel Classic 2021.10.0 (x86, x64) | Compiled | Passed
-Fedora 38 (x64)        | Intel oneAPI 2023.2.0 (x86, x64)   | Compiled | Passed
-Fedora 38 (x64)        | GCC 13.2.1 (x86, x64)              | Compiled | Passed
-Fedora 38 (x64)        | Clang 16.0.6 (x86, x64)            | Compiled | Passed
-Fedora 38 (S390x)      | GCC 13.2.1                         | Compiled | Passed
-Fedora 38 (S390x)      | Clang 16.0.6                       | Compiled | Passed
-Fedora 38 (AArch64)    | GCC 13.2.1                         | Compiled | Passed
-Fedora 38 (AArch64)    | Clang 16.0.6                       | Compiled | Passed 
-CentOS 7 (PPC64le)     | GCC 4.8.5                          | Compiled | Passed
-CentOS 7 (PPC64le)     | XL C 16.1.1                        | Compiled | Passed
-CentOS 7 (PPC64le)     | PGI 19.10                          | Compiled | Passed
-Ubuntu 22.04 (PPC64le) | GCC 11.4.0                         | Compiled | Passed
-Ubuntu 22.04 (PPC64le) | Clang 14.0.0                       | Compiled | Passed
-Ubuntu 22.04 (PPC64le) | Open XL C 17.1.1                   | Compiled | Passed
+Rocky 8 (x64)             | PGI 23.7-0 (x64)                   | Compiled | Passed
+Rocky 8 (x64)             | Intel Classic 2021.10.0 (x86, x64) | Compiled | Passed
+Fedora 38 (x64)           | Intel oneAPI 2023.2.0 (x86, x64)   | Compiled | Passed
+Fedora 38 (x64)           | GCC 13.2.1 (x86, x64)              | Compiled | Passed
+Fedora 38 (x64)           | Clang 16.0.6 (x86, x64)            | Compiled | Passed
+Fedora 38 (S390x)         | GCC 13.2.1                         | Compiled | Passed
+Fedora 38 (S390x)         | Clang 16.0.6                       | Compiled | Passed
+Fedora 38 (AArch64)       | GCC 13.2.1                         | Compiled | Passed
+Fedora 38 (AArch64)       | Clang 16.0.6                       | Compiled | Passed 
+CentOS 7 (PPC64le)        | GCC 4.8.5                          | Compiled | Passed
+CentOS 7 (PPC64le)        | XL C 16.1.1                        | Compiled | Passed
+CentOS 7 (PPC64le)        | PGI 19.10                          | Compiled | Passed
+Ubuntu 22.04 (PPC64le)    | GCC 11.4.0                         | Compiled | Passed
+Ubuntu 22.04 (PPC64le)    | Clang 14.0.0                       | Compiled | Passed
+Ubuntu 22.04 (PPC64le)    | Open XL C 17.1.1                   | Compiled | Passed
+Debian 10.13 (MIPS64)     | GCC 8.3.0 (MIPS 64, n32)           | Compiled | Passed
+Debian 10.13 (MIPS64)     | Clang 13.0.1 (MIPS 64, n32)        | Compiled | Passed
+Debian 12.0 (LoongArch64) | GCC 13.1.0                         | Compiled | Passed
+Debian 12.0 (LoongArch64) | Clang 16.0.6                       | Compiled | Passed
 
 Regular test builds are run on [GitHub Actions](https://github.com/saprykin/plibsys/actions/workflows/actions.yml).
 
@@ -143,3 +147,6 @@ _CMake_ has improved support for _Cray_ environment starting from version 3.5, t
 Usually you compile binaries on a special terminal, thus to produce an optimized binary for a compute node you need to cross-compile. This is done by passing `-DCMAKE_SYSTEM_NAME=CrayLinuxEnvironment` while configuring the library.
 
 Some tips for software compilation on _Cray_ are available [here](http://docs.cray.com/books/S-2801-1608/S-2801-1608.pdf).
+
+### Support
+[GCC Compile Farm](https://cfarm.tetaneutral.net/) kindly provides access to machines with _PowerPC_, _MIPS_ and _LoongArch_ architectures for testing and development.
