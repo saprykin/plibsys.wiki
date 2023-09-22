@@ -7,8 +7,10 @@ Windows 11 (UCRT64)     | GCC 13.2.0 (x64)       | Compiled | Passed
 Windows 11 (CLANG32)    | Clang 16.0.5 (x86)     | Compiled | Passed
 Windows 11 (CLANG64)    | Clang 16.0.5 (x64)     | Compiled | Passed
 Windows 11 (CLANGARM64) | Clang 16.0.5 (AArch64) | Compiled | Passed
-Windows 11 (MINGW32)    | Clang 13.2.0 (x86)     | Compiled | Passed
-Windows 11 (MINGW64)    | Clang 13.2.0 (x64)     | Compiled | Passed
+Windows 11 (MINGW32)    | GCC 13.2.0 (x86)       | Compiled | Passed
+Windows 11 (MINGW32)    | Clang 16.0.5 (x86)     | Compiled | Passed
+Windows 11 (MINGW64)    | GCC 13.2.0 (x64)       | Compiled | Passed
+Windows 11 (MINGW64)    | Clang 16.0.5 (x64)     | Compiled | Passed
 
 ### About
 
