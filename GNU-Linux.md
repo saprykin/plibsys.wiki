@@ -28,7 +28,7 @@ Regular test builds are run on [GitHub Actions](https://github.com/saprykin/plib
 
 There a lot of _GNU/Linux_ distributions all around the world, and _Fedora_ is used for development and testing builds right now. Please refer to documentation of your distribution to obtain information on how to install or build required software.
 
-To build _x86_ binaries on a _x64_ host (_GCC_ and _Clang_ only, for _Intel_ compiler you need _x86_ version separately) you may need to install additional multilib packages. For example, on _Debian_ it is called `g++-multilib`, and on _Fedora_ packages `glibc-devel.i686` and `libstdc++-devel.i686` are required. After that you should pass `-m32` option to the compilers.
+To build _x86_ binaries on a _x64_ host (_GCC_ and _Clang_ only, for _Intel_ compiler you need _x86_ version separately) you may need to install additional multilib packages. For example, on _Debian_ it is called `g++-multilib`, and on _Fedora_ packages `glibc-devel.i686` and `libstdc++-devel.i686` are required. After that you should pass `-m32` option to the compilers. For _MIPS_, compiler flags like `-mabi=64` and `-mabi=n32` can be used to switch between 64/32-bit builds.
 
 ### QEMU and x64
 
