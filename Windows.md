@@ -2,33 +2,38 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Windows 7 SP1 (x64)  | MinGW GCC 5.3.0 (x86, x64)    | Compiled | Passed
-Windows 7 SP1 (x64)  | Clang 3.9.0 (x86, x64)        | Compiled | Passed
-Windows 7 SP1 (x64)  | Intel XE 2013 (x86, x64)      | Compiled | Passed
-Windows 7 SP1 (x64)  | Visual Studio 2012 (x86, x64) | Compiled | Passed
-Windows 7 SP1 (x64)  | Visual Studio 2015 (x86, x64) | Compiled | Passed
-Windows XP SP3 (x86) | Visual Studio 2015 (x86)      | Compiled | Passed
-Windows XP SP3 (x86) | Borland 5.82 (x86)            | Compiled | Passed
-Windows XP SP3 (x86) | Open Watcom 1.9 (x86)         | Compiled | Passed
+Windows 11 (ARM64)   | Visual Studio 2022 (x86, x64, ARM64) | Compiled | Passed
+Windows 11 (ARM64)   | Visual Studio 2019 (x86, x64)        | Compiled | Passed
+Windows 11 (ARM64)   | Visual Studio 2017 (x86, x64)        | Compiled | Passed
+Windows 11 (ARM64)   | Clang 16.0.5 (x64, ARM64)            | Compiled | Passed
+Windows 7 SP1 (x64)  | MinGW GCC 5.3.0 (x86, x64)           | Compiled | Passed
+Windows 7 SP1 (x64)  | Clang 3.9.0 (x86, x64)               | Compiled | Passed
+Windows 7 SP1 (x64)  | Intel XE 2013 (x86, x64)             | Compiled | Passed
+Windows 7 SP1 (x64)  | Visual Studio 2012 (x86, x64)        | Compiled | Passed
+Windows 7 SP1 (x64)  | Visual Studio 2015 (x86, x64)        | Compiled | Passed
+Windows XP SP3 (x86) | Visual Studio 2015 (x86)             | Compiled | Passed
+Windows XP SP3 (x86) | Borland 5.82 (x86)                   | Compiled | Passed
+Windows XP SP3 (x86) | Open Watcom 1.9 (x86)                | Compiled | Passed
 
 Regular test builds are run on [AppVeyor](https://ci.appveyor.com/project/saprykin/plibsys).
 
 If you need _IPv6_ support on _Windows XP_ you must enable it manually using the following command: `netsh int ipv6 install`. Without enabled _IPv6_ all calls related to _IPv6_ addresses and sockets will fail.
 
 ### MinGW
-[MinGW-W64](https://linkify.me/uRc4gct) is an advance of the original [MinGW](http://www.mingw.org) project to provide _GCC_ support on _Windows_ including 64-bit API. It has easy-to-use online installer where you can select all required packages. You should have no problems with compilation using _MinGW-W64_.
+[MinGW-W64](https://www.mingw-w64.org) is an advance of the original _MinGW_ project to provide _GCC_ support on _Windows_ including 64-bit API. It has easy-to-use online installer where you can select all required packages. You should have no problems with compilation using _MinGW-W64_.
 
-[MSYS2](https://linkify.me/4qg6kKM) provides _POSIX_ environment to build native _Windows_ binaries. After installing core _MSYS2_ distribution you need to install required _MinGW-W64_ toolchains and utilities: look for `mingw-w64-i686-*` and `mingw-w64-x86_64-*` package prefixes. You need at least _GCC_ and `make` utility which provides `mingw32-make` binary. _CMake_ is also available for the each of toolchains. You may need to explicitly pass to _CMake_ name of the `make` utility and project generator: `-DCMAKE_MAKE_PROGRAM=mingw32-make -G"Unix Makefiles"`. You can read more about _MSYS2_ on its [[page|MSYS]].
+[MSYS2](https://www.msys2.org) provides _POSIX_ environment to build native _Windows_ binaries. After installing core _MSYS2_ distribution you need to install required _MinGW-W64_ toolchains and utilities: look for `mingw-w64-i686-*` and `mingw-w64-x86_64-*` package prefixes. You need at least _GCC_ and `make` utility which is provided by the `mingw-w64-make` package. _CMake_ is also available for the each of toolchains. You can read more about _MSYS2_ on its [[page|MSYS]].
 
 _MinGW-W64_ (_GCC_) builds with version greater than 4.9.x may have some problems with optimizations which can lead compiled programs to unpredictable crashes. In that case you can try to compile code with `-fno-aggressive-loop-optimizations` flag (introduced in _GCC_ 4.8.0), or disable optimisations completely (`-O0` flag).
 
 **Note.** You must use _MinGW-W64_ shell to build native binaries, do not use _MSYS2_ shell directly.
 
 ### Clang
-_Clang_ on _Windows_ is still some sort of an exotic, but the situation is better with the every release. There are three general ways to use _Clang_ on _Windows_:
-* Starting from _Visual Studio_ 2015 Update 1 _Microsoft_ offers out-of-the box _Clang_ experience. [Read](https://blogs.msdn.microsoft.com/vcblog/2015/05/01/bringing-clang-to-windows/) about _Clang_ support in _Visual Studio_. You can also [read more](https://blogs.msdn.microsoft.com/vcblog/2015/12/04/clang-with-microsoft-codegen-in-vs-2015-update-1/) about supported features. Actually it is a _Clang_ parser with _Visual Studio_'s code generator and optimizer.
-* Official [Windows builds](http://llvm.org/releases/download.html) of _Clang_ add custom toolsets into _Visual Studio_ (i.e. `LLVM-vs2014`), as well as precompiled _Clang_ binaries. In the newer versions of _CMake_ you can pass a toolset name using `-T` option. This way you can use original _Clang_ compiler for _Visual Studio_ projects. Latest _CMake_ refuses to work with these toolsets. But you can also use _Clang_ binaries directly, do not forget that you need the _MSVC_-like frontend binary `clang-cl.exe`, not the `clang.exe` or `clang++.exe`. Just use a _Visual Studio_ generator and replace the _C_ compiler variable `CMAKE_C_COMPILER` with _Clang_ one.
-* _MSYS2_ provides prebuilt packages of the latest _Clang_ versions. Use `pacman` to install it. It is a native _Clang_ compiler and the most easiest and good working path. Though it is working only for _x64_ builds.
+
+There are multiple general ways to use _Clang_ on _Windows_, including:
+* Starting from _Visual Studio_ 2015 Update 1 _Microsoft_ offers out-of-the box _Clang_ experience. [Read](https://learn.microsoft.com/en-us/cpp/build/clang-support-msbuild?view=msvc-170) about _Clang_ support in _Visual Studio_. You can also [read more](https://blogs.msdn.microsoft.com/vcblog/2015/12/04/clang-with-microsoft-codegen-in-vs-2015-update-1/) about supported features. Actually it is a _Clang_ parser with _Visual Studio_'s code generator and optimizer. When using _CMake_ to generate a project, pass `clangcl` or `clang-cl` toolset name vis `-T` option.
+* Official [Windows builds](http://llvm.org/releases/download.html) of _Clang_ provide precompiled binaries. These binaries can be used directly in _Visual Studio_ development shell with `nmake` generator.
+* _MSYS2_ provides prebuilt packages of the latest _Clang_ versions. Use `pacman` to install it. It is a native _Clang_ compiler and the most easiest and good working path.
 
 If you are going to build _Clang_ by yourself [this manual](http://here-be-braces.com/blog/building-clang-natively-on-windows-mingw) is quite a good starting point.
 
