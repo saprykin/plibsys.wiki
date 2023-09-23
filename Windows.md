@@ -20,7 +20,7 @@ Regular test builds are run on [AppVeyor](https://ci.appveyor.com/project/sapryk
 If you need _IPv6_ support on _Windows XP_ you must enable it manually using the following command: `netsh int ipv6 install`. Without enabled _IPv6_ all calls related to _IPv6_ addresses and sockets will fail.
 
 ### MinGW
-[MinGW-W64](https://www.mingw-w64.org) is an advance of the original _MinGW_ project to provide _GCC_ support on _Windows_ including 64-bit API. It has easy-to-use online installer where you can select all required packages. You should have no problems with compilation using _MinGW-W64_.
+[MinGW-W64](https://www.mingw-w64.org) is the advance of the original _MinGW_ project to provide _GCC_ support on _Windows_ including 64-bit API. It has easy-to-use online installer where you can select all required packages. You should have no problems with compilation using _MinGW-W64_.
 
 [MSYS2](https://www.msys2.org) provides _POSIX_ environment to build native _Windows_ binaries. After installing core _MSYS2_ distribution you need to install required _MinGW-W64_ toolchains and utilities: look for `mingw-w64-i686-*` and `mingw-w64-x86_64-*` package prefixes. You need at least _GCC_ and `make` utility which is provided by the `mingw-w64-make` package. _CMake_ is also available for the each of toolchains. You can read more about _MSYS2_ on its [[page|MSYS]].
 
@@ -31,7 +31,7 @@ _MinGW-W64_ (_GCC_) builds with version greater than 4.9.x may have some problem
 ### Clang
 
 There are multiple general ways to use _Clang_ on _Windows_, including:
-* Starting from _Visual Studio_ 2015 Update 1 _Microsoft_ offers out-of-the box _Clang_ experience. [Read](https://learn.microsoft.com/en-us/cpp/build/clang-support-msbuild?view=msvc-170) about _Clang_ support in _Visual Studio_. You can also [read more](https://blogs.msdn.microsoft.com/vcblog/2015/12/04/clang-with-microsoft-codegen-in-vs-2015-update-1/) about supported features. Actually it is a _Clang_ parser with _Visual Studio_'s code generator and optimizer. When using _CMake_ to configure a project, pass `clangcl` or `clang-cl` toolset name via the `-T` option.
+* Starting from _Visual Studio_ 2015 Update 1, _Microsoft_ offers out-of-the box _Clang_ experience. [Read](https://learn.microsoft.com/en-us/cpp/build/clang-support-msbuild?view=msvc-170) about _Clang_ support in _Visual Studio_. You can also [read more](https://blogs.msdn.microsoft.com/vcblog/2015/12/04/clang-with-microsoft-codegen-in-vs-2015-update-1/) about supported features. Actually it is a _Clang_ parser with _Visual Studio_'s code generator and optimizer. When using _CMake_ to configure a project, pass `ClangCL` or `clang-cl` toolset name via the `-T` option, depending on _Visual Studio_ version and installed _LLVM_.
 * Official [Windows builds](http://llvm.org/releases/download.html) of _LLVM_ provide precompiled binaries. These binaries can be used directly in _Visual Studio_ development shell with `nmake` generator. Note that _LLVM_ also comes with _MSVC_-compatible driver called `clang-cl` which can be used as a drop-in replacement for _MSVC_ compiler. An alternative way is to use a custom _LLVM_ installation starting from _Visual Studio_ 2019, refer to [instructions](https://devblogs.microsoft.com/cppblog/clang-llvm-support-in-visual-studio/).
 * _MSYS2_ provides prebuilt packages of the latest _Clang_ versions. Use `pacman` to install it.
 
