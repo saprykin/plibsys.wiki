@@ -2,7 +2,7 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Windows 7 SP1 (x64) | GCC 5.3.0 (x86, x64) | Compiled | Passed
+Windows 11 (ARM64) | GCC 11.4.0 (x64) | Compiled | Passed
 
 ### About
 
