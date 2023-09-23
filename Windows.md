@@ -31,22 +31,22 @@ _MinGW-W64_ (_GCC_) builds with version greater than 4.9.x may have some problem
 ### Clang
 
 There are multiple general ways to use _Clang_ on _Windows_, including:
-* Starting from _Visual Studio_ 2015 Update 1 _Microsoft_ offers out-of-the box _Clang_ experience. [Read](https://learn.microsoft.com/en-us/cpp/build/clang-support-msbuild?view=msvc-170) about _Clang_ support in _Visual Studio_. You can also [read more](https://blogs.msdn.microsoft.com/vcblog/2015/12/04/clang-with-microsoft-codegen-in-vs-2015-update-1/) about supported features. Actually it is a _Clang_ parser with _Visual Studio_'s code generator and optimizer. When using _CMake_ to generate a project, pass `clangcl` or `clang-cl` toolset name vis `-T` option.
-* Official [Windows builds](http://llvm.org/releases/download.html) of _Clang_ provide precompiled binaries. These binaries can be used directly in _Visual Studio_ development shell with `nmake` generator.
-* _MSYS2_ provides prebuilt packages of the latest _Clang_ versions. Use `pacman` to install it. It is a native _Clang_ compiler and the most easiest and good working path.
+* Starting from _Visual Studio_ 2015 Update 1 _Microsoft_ offers out-of-the box _Clang_ experience. [Read](https://learn.microsoft.com/en-us/cpp/build/clang-support-msbuild?view=msvc-170) about _Clang_ support in _Visual Studio_. You can also [read more](https://blogs.msdn.microsoft.com/vcblog/2015/12/04/clang-with-microsoft-codegen-in-vs-2015-update-1/) about supported features. Actually it is a _Clang_ parser with _Visual Studio_'s code generator and optimizer. When using _CMake_ to configure a project, pass `clangcl` or `clang-cl` toolset name via the `-T` option.
+* Official [Windows builds](http://llvm.org/releases/download.html) of _LLVM_ provide precompiled binaries. These binaries can be used directly in _Visual Studio_ development shell with `nmake` generator. Note that _LLVM_ also comes with _MSVC_-compatible driver called `clang-cl` which can be used as a drop-in replacement for _MSVC_ compiler. An alternative way is to use a custom _LLVM_ installation starting from _Visual Studio_ 2019, refer to [instructions](https://devblogs.microsoft.com/cppblog/clang-llvm-support-in-visual-studio/).
+* _MSYS2_ provides prebuilt packages of the latest _Clang_ versions. Use `pacman` to install it.
 
-If you are going to build _Clang_ by yourself [this manual](http://here-be-braces.com/blog/building-clang-natively-on-windows-mingw) is quite a good starting point.
+If you are going to build _Clang_ by yourself, [this manual](https://clang.llvm.org/get_started.html) is a good starting point.
 
 ### Intel
-Using _Intel_ C/C++ compiler is straightforward: setup development environment using supplied scripts with appropriate _Visual Studio_ version and target architecture (_Intel_ doesn't supply linker). Run _CMake_ from the prepared environment and point out path to _Intel_ C/C++ compiler for selected target architecture.
+Using _Intel_ C/C++ (Classic) compiler is straightforward: setup development environment using supplied scripts with appropriate _Visual Studio_ version and target architecture (_Intel_ does not supply linker). Run _CMake_ from the prepared environment and point out path to _Intel_ C/C++ compiler for selected target architecture.
 
 ### Visual Studio
-Easiest way to integrate the library into the _Visual Studio_ is to use [vcpkg](https://github.com/Microsoft/vcpkg) packaging tool which provides lot of packages out of the box. It supports builds for _Visual Studio_ 2015 and 2017.
+Easiest way to integrate the library into the _Visual Studio_ is to use [vcpkg](https://github.com/Microsoft/vcpkg) packaging tool which provides lot of packages out of the box.
 
-Using _Visual Studio_ is really easy: run _CMake_, choose required solution generator, run it and open generated solution in _Visual Studio_.
+Using _Visual Studio_ is straightforward: run _CMake_, choose required solution generator, run it and open generated solution in _Visual Studio_. Alternatively, a development shell can be used with `nmake` or `msbuild` tools.
 
 ### Open Watcom
 [Open Watcom](http://www.openwatcom.org) is an open source compiler with cross-compiling support. Works without issues.
 
 ### Borland
-[Borland C++](https://en.wikipedia.org/wiki/Borland_C%2B%2B) is a compiler developed by [Borland](https://en.wikipedia.org/wiki/Borland) and [CodeGear](https://en.wikipedia.org/wiki/CodeGear). Now it is developed by [Embarcadero](https://en.wikipedia.org/wiki/Embarcadero_Technologies). I do not recommend you to use versions prior 5.7 (_Borland C++ Builder 2006_) because they have brain-damaged socket subsystem implementation which is not fully compatible with _WinSock2_ behavior.
+[Borland C++](https://en.wikipedia.org/wiki/Borland_C%2B%2B) is a compiler developed by [Borland](https://en.wikipedia.org/wiki/Borland) and [CodeGear](https://en.wikipedia.org/wiki/CodeGear). Now it is developed by [Embarcadero](https://en.wikipedia.org/wiki/Embarcadero_Technologies). Versions prior 5.7 (_Borland C++ Builder 2006_) are not recommended because they have brain-damaged socket subsystem implementation which is not fully compatible with _WinSock2_ behaviour.
