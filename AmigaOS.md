@@ -55,7 +55,8 @@ qemu-system-ppc -M sam460ex -m 2048 \
   -device ide-hd,drive=hd,bus=ide.0 \
   -boot order=c,menu=on \
   -device rtl8139,netdev=mynet0 \
-  -netdev user,id=mynet0 -device es1370
+  -netdev user,id=mynet0 \
+  -device es1370
 ```
 The installation process is covered in detail in some tutorials ([first](http://zero.eik.bme.hu/~balaton/qemu/amiga/), [second](https://www.youtube.com/watch?v=ilc88nJQ3OM)). Below is a short list of actions to perform during the installation.
 <details>
@@ -109,7 +110,7 @@ Next, in order to use a supplied toolchain file for _AmigaOS_ cross-compiler, ex
 
 `export AMIGA_ROOT=~/Projects/adtools/native-build/root-cross`
 
-After that you can use _CMake_ with one of the toolchains file to configure and build the library:
+After that you can use _CMake_ with one of the toolchain files to configure and build the library:
 
 `cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=../plibsys/platforms/amigaos-gcc/amigaos.cmake ../plibsys `
 
@@ -117,5 +118,5 @@ This command assumes that the build folder is on the same level as directory wit
 
 ### References
 
-[AmigaOS web-site](http://www.amigaos.net) provides all the information about the _OS_ and related activities.
-[AmigaOS Wiki](http://wiki.amigaos.net/wiki/Main_Page) is a good source of information and documentation.
+* [AmigaOS web-site](http://www.amigaos.net) provides all the information about the _OS_ and related activities.
+* [AmigaOS Wiki](http://wiki.amigaos.net/wiki/Main_Page) is a good source of information and documentation.
