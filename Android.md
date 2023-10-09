@@ -40,7 +40,7 @@ Note that you need to use `emulator` binary from the _emulator_ directory, not f
 
 ### Building
 
-_CMake_ has built-in _Android_ cross-compilation support since version 3.7, however, until version 3.21 it was not synchronized with _CMake_ toolchains provided by _NDK_s. You need to select a proper version of cross-compilation toolchain: either a pre-built one (comes with _NDK_) or a custom standalone one. See [here](https://developer.android.com/ndk/guides/standalone_toolchain.html) how to select the proper toolchain based on the target device.
+_CMake_ has built-in _Android_ cross-compilation support since version 3.7, however, until version 3.21 it was not synchronized with _CMake_ toolchains provided by _NDK_. You need to select a proper version of cross-compilation toolchain: either a pre-built one (comes with _NDK_) or a custom standalone one. See [here](https://developer.android.com/ndk/guides/standalone_toolchain.html) how to select the proper toolchain based on the target device.
 
 **Note**: Starting from _NDK_ r19 version, standalone toolchains are considered obsolete. Use either [ndk-build](https://developer.android.com/ndk/guides/ndk-build) or _CMake_ toolchains to compile native code for _Android_.
 
