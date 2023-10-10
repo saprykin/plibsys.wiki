@@ -9,7 +9,7 @@ Version | Compilers | Status | Tests
 
 _BeOS_ is a proprietary 32-bit operating system originally developed by [Be Inc](https://en.wikipedia.org/wiki/Be_Inc.) for _BeBox_ hardware. It was developed to take advantage of multimedia and pervasive multithreading, as well as clean _GUI_ architecture based on _C++_ classes. It has also its own 64-bit journaling file system called [Be File System (BFS)](https://en.wikipedia.org/wiki/Be_File_System).
 
-Last official _BeOS_ version was R5.0.3, but after _Palm_'s acquisition of _Be Inc_ the latest development version of _BeOS_ R5.1 ("Dano") was leaked. One of the main improvements was _BeOS Networking Environment (BONE)_, which brought more complete network stack. After that _BeOS_ was developed by [yellowTAB](https://en.wikipedia.org/wiki/YellowTAB) using R5.1 codebase (not confirmed officially) under the name of _yellowTAB ZETA_ and by [magnussoft](https://en.wikipedia.org/wiki/Magnussoft) under the name of [magnussoft ZETA](https://en.wikipedia.org/wiki/Magnussoft_ZETA). But soon it was discontinued under the uncertainty of legal status and absence of agreement from [ACCESS CO](https://en.wikipedia.org/wiki/Access_(company)) who bought _PalmSource_ with all rights to _BeOS_ itself.
+Last official _BeOS_ version was R5.0.3, but after _Palm_'s acquisition of _Be Inc_, the latest development version of _BeOS_ R5.1 ("Dano") was leaked. One of the main improvements was _BeOS Networking Environment (BONE)_, which brought more complete network stack. After that _BeOS_ was developed by [yellowTAB](https://en.wikipedia.org/wiki/YellowTAB) using R5.1 codebase (not confirmed officially) under the name of _yellowTAB ZETA_ and by [magnussoft](https://en.wikipedia.org/wiki/Magnussoft) under the name of [magnussoft ZETA](https://en.wikipedia.org/wiki/Magnussoft_ZETA). But soon it was discontinued under the uncertainty of legal status and absence of agreement from [ACCESS CO](https://en.wikipedia.org/wiki/Access_(company)) who bought _PalmSource_ with all rights to _BeOS_ itself.
 
 _BeOS_ versions before R5.1 ("Dano") are unsupported due to the poor network stack which even does not have calls like `getsockopt()`, so the best option is to use latest _ZETA_ as the most feature complete version.
 
@@ -39,12 +39,11 @@ _CMake_ 2.8.x (early versions like 2.8.1 without _libarchive_) can be easily bui
 ### QEMU
 Older version of _BeOS_ can be run in _QEMU_, and there are [tutorials](https://john-millikin.com/running-beos-5-in-qemu-i386) available. However, using the same approach for newer versions based on the _ZETA_ kernel makes the system hangs during the boot. But, one can first use _VMware_ to install it and then convert the disk image to _QEMU_'s format, to make it possible to run:
 ```
-qemu-system-i386 -m 512 -M pc \
-  -drive media=cdrom,file=zetaboot.img \
-  -drive media=cdrom,file=zetacd.img \
-  -drive file=beos_zeta.qcow2 \
-  -device ne2k_pci,netdev=net0 \
-  -netdev vmnet-bridged,id=net0,ifname=en0
+qemu-system-i386 -m 512 \
+  -drive media=cdrom,file=beos01.iso \
+  -drive media=cdrom,file=beos02.iso,format=raw \
+  -drive file=beos.img,format=raw \
+  -nic user,model=ne2k_pci,hostfwd=tcp::10022-:22
 ```
 You may also need to disable _IDE DMA_ in the boot options to make it working in _QEMU_.
 
