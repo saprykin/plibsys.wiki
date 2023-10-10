@@ -82,7 +82,7 @@ _GNU/Linux_ can be installed on emulated _S390x_ hardware of _QEMU_ using the co
 ```
 qemu-system-s390x -machine s390-ccw-virtio -cpu max,zpci=on,msa5-base=off \
   -serial telnet::4441,server -display none -m 2048 \
-  --cdrom install.iso \
+  -cdrom install.iso \
   -drive file=s390x.img,format=raw
 ```
 To run installed distribution, another command can be used:
