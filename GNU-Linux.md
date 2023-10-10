@@ -146,7 +146,5 @@ _CMake_ has improved support for _Cray_ environment starting from version 3.5, t
 
 Usually you compile binaries on a special terminal, thus to produce an optimized binary for a compute node you need to cross-compile. This is done by passing `-DCMAKE_SYSTEM_NAME=CrayLinuxEnvironment` while configuring the library.
 
-Some tips for software compilation on _Cray_ are available [here](http://docs.cray.com/books/S-2801-1608/S-2801-1608.pdf).
-
 ### Support
 [GCC Compile Farm](https://cfarm.tetaneutral.net/) kindly provides access to machines with _PowerPC_, _MIPS_ and _LoongArch_ architectures for testing and development.
