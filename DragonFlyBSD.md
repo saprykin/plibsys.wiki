@@ -14,12 +14,12 @@ _DragonFlyBSD_ can be downloaded from the official [page](https://www.dragonflyb
 
 _DragonFlyBSD_ can be run in QEMU, see an example command below:
 ```
-sudo qemu-system-x86_64 -m 2048 -M pc -smp cpus=2,sockets=1,cores=2,threads=1 \
+qemu-system-x86_64 -m 2048 -M pc -smp cpus=2,sockets=1,cores=2,threads=1 \
   -drive if=none,media=cdrom,id=cd_main,readonly=on \
   -device ide-cd,bus=ide.0,drive=cd_main,bootindex=0 \
   -drive if=none,media=disk,id=main_hdd,file=dragonflybsd.qcow2 \
   -device ide-hd,bus=ide.1,drive=main_hdd,bootindex=1 \
-  -nic vmnet-shared,model=rtl8139
+  -nic user,model=rtl8139,hostfwd=tcp::10022-:22
 ```
 
 ### GCC
