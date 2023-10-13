@@ -22,4 +22,4 @@ _Apple_ doesn't provide direct access to the device or simulator to launch test 
 
 ### References
 
-* [Apple Developer page](https://developer.apple.com).
+* [Apple Developer](https://developer.apple.com) page.
