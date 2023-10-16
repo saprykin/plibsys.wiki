@@ -20,7 +20,7 @@ qemu-system-x86_64 -m 1024 -M q35 -smp cpus=1,sockets=1,cores=1,threads=1 \
   -device ide-hd,bus=ide.1,drive=hdd_main,bootindex=1 \
   -drive if=none,media=cdrom,id=cd_main,readonly=on \
   -device ide-cd,bus=ide.0,drive=cd_main,bootindex=0 \
-  -nic vmnet-shared,model=e1000
+  -nic user,model=e1000,hostfwd=tcp::10022-:22
 ```
 
 ### GCC
