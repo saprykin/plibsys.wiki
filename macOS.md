@@ -15,7 +15,7 @@ Use `DYLD_LIBRARY_PATH` variable instead of `LD_LIBRARY_PATH`.
 You should not have any problems compiling with _GCC_.
 
 ### Clang (Apple Clang)
-_Apple Clang_ compiler comes with _Xcode_, all other required packages can be downloaded (or built) using [MacPorts](https://www.macports.org) or [Homebrew](https://www.brew.sh).
+_Apple Clang_ compiler comes with _Xcode_, all other required packages can be downloaded (or built) using [MacPorts](https://www.macports.org) or [Homebrew](https://brew.sh).
 
 On older _macOS_ systems you may have _Apple GCC_ instead of _Apple Clang_.
 
