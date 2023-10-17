@@ -3,7 +3,7 @@
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
 7.4 (x64) | GCC 11.2.0 (x64)   | Compiled | Passed
-7.4 (x64) | Clang 13.0.0 (x64) | Compiled | Passed
+7.4 (x64) | Clang 16.0.6 (x64) | Compiled | Passed
 
 ### Installation
 
