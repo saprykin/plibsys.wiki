@@ -18,7 +18,7 @@ _OpenBSD_ can be run in _QEMU_, see an example command below:
 qemu-system-x86_64 -m 2048 -M pc -smp cpus=2,sockets=1,cores=2,threads=1 \
   -drive media=cdrom,if=none \
   -drive file=openbsd.qcow2 \
-  -nic vmnet-shared,model=rtl8139
+  -nic user,model=rtl8139,hostfwd=tcp::10022-:22
 ```
 
 ### GCC
