@@ -35,5 +35,5 @@ _QNX_ for _x86_ can be easily run in _QEMU_: make sure to use older chipset prof
 qemu-system-i386 -m 1024 -M pc \
   -drive media=cdrom,if=none \
   -drive file=qnx.qcow2 \
-  -nic vmnet-shared,model=e1000
+  -nic user,model=e1000,hostfwd=tcp::10022-:22
 ```
