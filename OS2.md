@@ -67,6 +67,6 @@ You need at least _OS/2 Warp_ version which has _TLS_ support.
 * [FixPacks](http://www.altsan.org/os2/fixpaks/index.html) information
 * [GCC options](https://trac.netlabs.org/libc/wiki/kOptions) specific for _OS/2_
 * [make](https://trac.netlabs.org/kbuild/wiki/kmk) options on _OS/2_
-* [Utilities](http://www.altsan.org/os2/utils/) and some other software for _OS/2_
-* [Memory management](http://www.laser.ru/evgen/articles/ARTofOS2/aos2p_2.html#m1) specifics
+* [Utilities](https://www.altsan.org/os2/utils/) and some other software for _OS/2_
+* [Memory management](https://web.archive.org/web/20060924232225/http://www.laser.ru/evgen/articles/ARTofOS2/aos2p_2.html#m1) specifics
 * [IBM OS/2 Developer's Toolkit 4.5](https://github.com/bitwiseworks/os2tk45)
