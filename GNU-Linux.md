@@ -4,13 +4,13 @@ Version | Compilers | Status | Tests
 --------|-----------|--------|------
 Rocky 8 (x64)             | PGI 23.7-0 (x64)                   | Compiled | Passed
 Rocky 8 (x64)             | Intel Classic 2021.10.0 (x86, x64) | Compiled | Passed
-Fedora 38 (x64)           | Intel oneAPI 2023.2.0 (x86, x64)   | Compiled | Passed
-Fedora 38 (x64)           | GCC 13.2.1 (x86, x64)              | Compiled | Passed
-Fedora 38 (x64)           | Clang 16.0.6 (x86, x64)            | Compiled | Passed
-Fedora 38 (S390x)         | GCC 13.2.1                         | Compiled | Passed
-Fedora 38 (S390x)         | Clang 16.0.6                       | Compiled | Passed
-Fedora 38 (AArch64)       | GCC 13.2.1                         | Compiled | Passed
-Fedora 38 (AArch64)       | Clang 16.0.6                       | Compiled | Passed 
+Fedora 39 (x64)           | Intel oneAPI 2023.2.0 (x86, x64)   | Compiled | Passed
+Fedora 39 (x64)           | GCC 13.2.1 (x86, x64)              | Compiled | Passed
+Fedora 39 (x64)           | Clang 17.0.3 (x86, x64)            | Compiled | Passed
+Fedora 39 (S390x)         | GCC 13.2.1                         | Compiled | Passed
+Fedora 39 (S390x)         | Clang 17.0.3                       | Compiled | Passed
+Fedora 39 (AArch64)       | GCC 13.2.1                         | Compiled | Passed
+Fedora 39 (AArch64)       | Clang 17.0.3                       | Compiled | Passed 
 CentOS 7 (PPC64le)        | GCC 4.8.5                          | Compiled | Passed
 CentOS 7 (PPC64le)        | XL C 16.1.1                        | Compiled | Passed
 CentOS 7 (PPC64le)        | PGI 19.10                          | Compiled | Passed
