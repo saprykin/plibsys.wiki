@@ -36,11 +36,13 @@ Though _OpenVMS_ starting from version 8.4 has support for _POSIX_ and _System V
 Refer to [build instructions](https://github.com/saprykin/plibsys/tree/master/platforms/vms-general/README.md) for detailed information about building the library on _OpenVMS_.
 
 ## References
+* [HoffmanLabs](https://web.archive.org/web/20111025161151/http://labs.hoffmanlabs.com/tracker) is one of the best sources of information about OpenVMS.
 * [OpenVMS Hobbyist Portal](https://www.openvmshobbyist.com/) where you can find help and lot of people with _OpenVMS_ experience.
 * [comp.os.vms](https://groups.google.com/forum/#!forum/comp.os.vms) group to ask questions and discuss everything related to _OpenVMS_.
 * [HoffmanLabs FAQ](https://www.hoffmanlabs.com/vmsfaq/) is one of the best and comprehensive FAQs.
 * [Commands FAQ](https://www.antapex.org/vms.txt) is an easy starting point for new _OpenVMS_ users.
-* [OpenVMS: VAX + AXP + IA64](http://www3.sympatico.ca/n.rieck/links/openvms_resources.html) contains a lot of information about _OpenVMS_ and historical aspects of its development.
+* [An OpenVMS Programming FAQ](https://web.archive.org/web/20160527212728/http://vms.pdv-systeme.de/users/martinv/VMS_Programming_FAQ.html)
+* [OpenVMS: VAX + AXP + IA64](https://neilrieck.net/links/openvms_resources.html) contains a lot of information about _OpenVMS_ and historical aspects of its development.
 * [VMS Software Inc.](https://www.vmssoftware.com)
 
 Also some useful manuals which could be easily found:
