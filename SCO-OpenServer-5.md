@@ -69,7 +69,7 @@ _CMake_ 2.8.12.2 compiles fine, although it might be possible to compile 3.x bra
 ### Building FSU Pthreads
 
 Before moving next, compile and install _FSU Pthreads_ 3.14. You must compile it with _GCC_ as you cannot mix object files from different compilers.
-* Make sure that `-DMALLOC` is appended to `CFLAGS` variable in _Makefile_ of `src` sub-directory. If not, then add it manually.
+* Make sure that `-DMALLOC` is appended to `CFLAGS` variable in _Makefile_ of `src` sub-directory. If not, then add it manually. Also, uncomment building in the `malloc` sub-directory.
 * Run building with `make` command. Comment out any redefined structures in library's headers.
 * Install library with `make install` command.
 * **Note.** Do not run `configure` script because _Makefile_ is tuned for _OpenServer_ 5 and you will lose all required changes.
