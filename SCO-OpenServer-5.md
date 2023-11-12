@@ -40,7 +40,7 @@ You can also check current limits using `./configure -y SHMMAX` command. Reboot 
 
 _OpenServer_ can be run in _QEMU_ taking into account some possible caveats:
 * Use standard `pc` machine profile with a single _CPU_ core.
-* Disable _USB_ and use `pcnet` card for networking.
+* Disable _USB_ keyboard/mouse inputs and use `pcnet` card for networking.
 * Drives shall be attached to _IDE_, and _HDD_ should come before _CD-ROM_.
 * During the installation, select Microsoft _PS/2_ mouse. X-server, however, will not be able to handle it proper due to the problems with a wheel. To fix it, add `kbm.wheel=no` to the end of `DEFBOOTSTR` definition in `/etc/default/boot`.
 * _DHCP_ does not really work when configured from _GUI_, use `dhcpc -i <interface>` to configure it manually.
