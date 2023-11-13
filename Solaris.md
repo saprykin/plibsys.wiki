@@ -49,14 +49,14 @@ qemu-system-x86_64 -m 4096 -M pc,vmport=off,i8042=off,hpet=off \
   -device usb-mouse,bus=usb-bus.0 \
   -device usb-kbd,bus=usb-bus.0 \
   -device nec-usb-xhci,id=usb-controller-0 \
-  -nic vmnet-shared,model=e1000
+  -nic user,model=e1000,hostfwd=tcp::10022-:22
 ```
 
 _Solaris_ 10/11 for _SPARCv9_ hardware, in general, are not supported well, and only limited functionality is present. _Solaris_ 9 and older versions, however, should work well with _QEMU_, images are available through [UTM](https://mac.getutm.app/gallery/). Most of required software is available through [tgcware](https://jupiterrise.com/tgcware/) repository, where builds for _Solaris_ 7 shall be used. When using _tgcware_, you need to make sure that proper `PATH` variable is set (e.g., ```export PATH=/usr/tgcware/sparc-sun-solaris2.7/bin:/usr/tgcware/bin:$PATH```), as well as `LD_LIBRARY_PATH` (e.g., ```export LD_LIBRARY_PATH=/usr/tgcware/lib```). These variables must be set before building _CMake_ (versions 2.8.x should work). As _GCC_ from _tgcware_ is built on an older system, its internal headers like `<sys/types.h>` clash with the system headers, hence, re-run header generation: `/usr/tgcware/libexec/gcc/sparc-sun-solaris2.7/4.5.4/install-tools/mkheaders`. As alternative, _Sun Studio_ 8 compiler can be used.
 
 _Solaris 9_ image from _UTM_ can be run in _QEMU_ using the command below:
 ```
-sudo qemu-system-sparc -m 256 -M SS-5 -bios ss5.bin \
+qemu-system-sparc -m 256 -M SS-5 -bios ss5.bin \
   -vga tcx \
   -smp cpus=1,sockets=1,cores=1,threads=1 \
   -accel tcg,tb-size=64 \
@@ -74,7 +74,7 @@ sudo qemu-system-sparc -m 256 -M SS-5 -bios ss5.bin \
   -device scsi-hd,bus=scsi.0,channel=0,scsi-id=5,drive=main_hdd_5,bootindex=5 \
   -drive if=none,media=cdrom,id=main_cd,readonly=on \
   -device scsi-cd,bus=scsi.0,channel=0,scsi-id=6,drive=main_cd,bootindex=6 \
-  -nic vmnet-shared,model=lance
+  -nic user,model=lance,hostfwd=tcp::10022-:22
 ```
 
 ### GCC
