@@ -16,7 +16,7 @@ To compile and run _x86_ software on _x64_ host you need to install _lib32_ pack
 
 _FreeBSD_ can be run in _QEMU_, see example for _x64_ build below:
 ```
-qemu-system-x86_64 -m 2048 -M q35 -smp cpus=2,sockets=1,cores=2,threads=1 \
+qemu-system-x86_64 -m 2048 -M pc -smp cpus=2,sockets=1,cores=2,threads=1 \
   -drive media=cdrom,if=none \
   -drive file=freebsd.qcow2 \
   -nic user,model=e1000,hostfwd=tcp::10022-:22
