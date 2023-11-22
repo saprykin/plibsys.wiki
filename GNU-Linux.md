@@ -21,6 +21,8 @@ Debian 10.13 (MIPS64)     | GCC 8.3.0 (MIPS 64, n32)           | Compiled | Pass
 Debian 10.13 (MIPS64)     | Clang 13.0.1 (MIPS 64, n32)        | Compiled | Passed
 Debian 12.0 (LoongArch64) | GCC 13.1.0                         | Compiled | Passed
 Debian 12.0 (LoongArch64) | Clang 16.0.6                       | Compiled | Passed
+Ubuntu 22.04 (RISC-V64)   | GCC 11.4.0                         | Compiled | Passed
+Ubuntu 22.04 (RISC-V64)   | Clang 14.0.0                       | Compiled | Passed
 
 Regular test builds are run on [GitHub Actions](https://github.com/saprykin/plibsys/actions/workflows/actions.yml).
 
