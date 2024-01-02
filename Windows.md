@@ -21,13 +21,13 @@ Regular test builds are run on [AppVeyor](https://ci.appveyor.com/project/sapryk
 If you need _IPv6_ support on _Windows XP_ you must enable it manually using the following command: `netsh int ipv6 install`. Without enabled _IPv6_ all calls related to _IPv6_ addresses and sockets will fail.
 
 ### MinGW
-[MinGW-W64](https://www.mingw-w64.org) is the advance of the original _MinGW_ project to provide _GCC_ support on _Windows_ including 64-bit API. It has easy-to-use online installer where you can select all required packages. You should have no problems with compilation using _MinGW-W64_.
+[MinGW-w64](https://www.mingw-w64.org) is the advance of the original _MinGW_ project to provide _GCC_ support on _Windows_ including 64-bit API. It has easy-to-use online installer where you can select all required packages. You should have no problems with compilation using _MinGW-w64_.
 
-[MSYS2](https://www.msys2.org) provides _POSIX_ environment to build native _Windows_ binaries. After installing core _MSYS2_ distribution you need to install required _MinGW-W64_ toolchains and utilities: look for `mingw-w64-i686-*` and `mingw-w64-x86_64-*` package prefixes. You need at least _GCC_ and `make` utility which is provided by the `mingw-w64-make` package. _CMake_ is also available for the each of toolchains. You can read more about _MSYS2_ on its [[page|MSYS]].
+[MSYS2](https://www.msys2.org) provides _POSIX_ environment to build native _Windows_ binaries. After installing core _MSYS2_ distribution you need to install required _MinGW-w64_ toolchains and utilities: look for `mingw-w64-i686-*` and `mingw-w64-x86_64-*` package prefixes. You need at least _GCC_ and `make` utility which is provided by the `mingw-w64-make` package. _CMake_ is also available for the each of toolchains. You can read more about _MSYS2_ on its [[page|MSYS]].
 
-_MinGW-W64_ (_GCC_) builds with version greater than 4.9.x may have some problems with optimizations which can lead compiled programs to unpredictable crashes. In that case you can try to compile code with `-fno-aggressive-loop-optimizations` flag (introduced in _GCC_ 4.8.0), or disable optimisations completely (`-O0` flag).
+_MinGW-w64_ (_GCC_) builds with version greater than 4.9.x may have some problems with optimizations which can lead compiled programs to unpredictable crashes. In that case you can try to compile code with `-fno-aggressive-loop-optimizations` flag (introduced in _GCC_ 4.8.0), or disable optimisations completely (`-O0` flag).
 
-**Note.** You must use _MinGW-W64_ shell to build native binaries, do not use _MSYS2_ shell directly.
+**Note.** You must use _MinGW-w64_ shell to build native binaries, do not use _MSYS2_ shell directly.
 
 ### Clang
 
