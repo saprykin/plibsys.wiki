@@ -2,14 +2,21 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-9.3 (x64) | GCC 6.5.0 (x64)         | Compiled | Passed
-9.3 (x64) | GCC 7.5.0 (x64)         | Compiled | Passed
-9.3 (x64) | GCC 12.2.0 (x64)        | Compiled | Passed
-9.3 (x64) | Clang 15.0.7 (x86, x64) | Compiled | Passed
+10.0 (x64) | GCC 6.5.0 (x64)         | Compiled | Passed
+10.0 (x64) | GCC 7.5.0 (x64)         | Compiled | Passed
+10.0 (x64) | GCC 13.2.0 (x64)        | Compiled | Passed
+10.0 (x64) | Clang 16.0.6 (x86, x64) | Compiled | Passed
 
 ### Installation
 
 _NetBSD_ can be downloaded from the official [page](https://www.netbsd.org/releases/). After installation you can configure repository for [pkksrc](https://www.netbsd.org/docs/pkgsrc/using.html) with binary and source based packages to get required software. Read [more](https://www.netbsd.org/docs/pkgsrc/) about package management on _NetBSD_. _GCC_ and _Clang_ are both distributed through the packages.
+
+In some cases, it may take very long time to download binary packages due to IPv6. To fix it, add the following into `/etc/rc.conf`:
+```
+ip6addrctl=YES
+ip6addrctl_policy=ipv4_prefer
+```
+and restart the service with `service ip6addrctl restart`.
 
 ### QEMU
 
