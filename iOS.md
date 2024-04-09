@@ -2,7 +2,7 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Xcode 14.3.1 | AppleClang 14.0.3 | Compiled | Not run
+Xcode 15.3 | AppleClang 15.0.0 | Compiled | Not run
 
 ### About
 
@@ -18,7 +18,7 @@ Newer versions of _CMake_ for _iOS_ cross-compilation are recommended. Initial (
 
 ### Testing
 
-_Apple_ doesn't provide direct access to the device or simulator to launch test executables.
+_Apple_ does not provide direct access to the device or simulator to launch test executables.
 
 ### References
 
