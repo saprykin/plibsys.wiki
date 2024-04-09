@@ -5,7 +5,7 @@ Version | Compilers | Status | Tests
 Rocky 8 (x64)             | PGI 23.7.0 (x64)                   | Compiled | Passed
 Rocky 8 (x64)             | PGI 24.3.0 (x64)                   | Compiled | Passed
 Rocky 8 (x64)             | Intel Classic 2021.10.0 (x86, x64) | Compiled | Passed
-Fedora 39 (x64)           | Intel oneAPI 2023.2.0 (x86, x64)   | Compiled | Passed
+Fedora 39 (x64)           | Intel oneAPI 2024.1.0 (x86, x64)   | Compiled | Passed
 Fedora 39 (x64)           | GCC 13.2.1 (x86, x64)              | Compiled | Passed
 Fedora 39 (x64)           | Clang 17.0.3 (x86, x64)            | Compiled | Passed
 Fedora 39 (S390x)         | GCC 13.2.1                         | Compiled | Passed
