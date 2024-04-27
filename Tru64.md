@@ -18,10 +18,8 @@ There is a [FreeAXP](https://www.migrationspecialties.com/index.php/virtual-syst
 ### GCC
 There are some official versions of _GCC_ provided by _HP_ under the name of _gnupro_, but they are quite old like 2.97 or so. You can build your own version of _GCC_ up to 4.8.x, but you can also download the prebuilt version of _GCC_ 4.2.3 from [this announcement](https://mail-index.netbsd.org/pkgsrc-users/2008/02/19/msg000417.html).
 
-To make it working after unpacking, set the `GCC_EXEC_PREFIX` environment variable to something like that (the trailing backslash is important): `export GCC_EXEC_PREFIX=/home/user/gcc-4.2.3-osf1-5.1b/gcc4/lib/gcc/`. To run compiled software set the `LD_LIBRARY_PATH` environment variable properly also: `LD_LIBRARY_PATH=/home/user/gcc-4.2.3-osf1-5.1b/gcc4/lib`.
+To make it working after unpacking to non-standard location (standard is `/usr/local/gcc4`), set the `GCC_EXEC_PREFIX` environment variable to something like that (the trailing backslash is important): `export GCC_EXEC_PREFIX=/home/user/gcc-4.2.3-osf1-5.1b/gcc4/lib/gcc/`. To run compiled software set the `LD_LIBRARY_PATH` environment variable properly also: `LD_LIBRARY_PATH=/home/user/gcc-4.2.3-osf1-5.1b/gcc4/lib`. Note, however, that you would need to fix the headers of _GCC_ as some system headers (i.e., `/usr/include/pthread.h`) are broken. To fix the headers, call the
+`/usr/local/gcc4/libexec/gcc/alpha-dec-osf5.1b/4.2.3/install-tools/mkheaders` script, non-standard location of _GCC_ will require to pass installation prefix.
 
 ### Compaq
 You should not have any problems compiling with _Compaq_. Use _GCC_ to compile tests.
-
-### Support
-Currently, there is no access to _Tru64_-powered machine; in case somebody can provide remote access for testing - please, contact.
