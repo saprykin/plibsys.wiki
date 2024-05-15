@@ -2,8 +2,9 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-8.4 (FreeAXP) | HP C 7.3-009 (x86) | Compiled | 25/28
-8.4-1H1 (IA-64) | VSI C V7.4-001 (x64) | Compiled | 25/28
+8.4 (FreeAXP)   | HP C 7.3-009   | Compiled | 25/28
+8.4-1H1 (IA-64) | VSI C V7.4-001 | Compiled | 25/28
+9.2-2 (x64)     | VSI C V7.5-009 | Compiled | 25/28
 
 ### About
 
@@ -14,8 +15,7 @@ _OpenVMS_ supports several hardware architectures:
 * VAX
 * Alpha
 * Itanium (IA64)
-
-According to _VMS Software_ roadmap work for x86-64 port is going on.
+* X86-64
 
 _VAX_ platform is not supported by the library for several reasons:
 * No support for 64-bit integer types.
