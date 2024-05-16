@@ -44,6 +44,7 @@ Refer to [build instructions](https://github.com/saprykin/plibsys/tree/master/pl
 * [An OpenVMS Programming FAQ](https://web.archive.org/web/20160527212728/http://vms.pdv-systeme.de/users/martinv/VMS_Programming_FAQ.html)
 * [OpenVMS: VAX + AXP + IA64](https://neilrieck.net/links/openvms_resources.html) contains a lot of information about _OpenVMS_ and historical aspects of its development.
 * [VMS Software Inc.](https://www.vmssoftware.com)
+* [Community license for X86-64](https://vmssoftware.com/community/community-license/)
 
 Also some useful manuals which could be easily found:
 
