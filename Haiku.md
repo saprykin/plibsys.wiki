@@ -11,7 +11,7 @@ R1.hrev57736 (x64) | Clang 17.0.6 | Compiled | Passed
 
 ### Installation
 
-_Haiku_ is available for [download](https://download.haiku-os.org) in several variants. You should choose between stable version (R1.B4) and nightly builds (possibly unstable and broken). I highly recommend to use the latest version as it has significant improvements over the stable release.
+_Haiku_ is available for [download](https://download.haiku-os.org) in several variants. You should choose between stable version (R1.B4) and nightly builds (possibly unstable and broken). The latest version is highly recommended as it has significant improvements over the stable release.
 
 As _Haiku_ claims binary compatibility with _BeOS_ it is shipped in hybrid variant with both old _GCC_ 2.95.3 and a newer versions of _GCC_ (4 and above). By default the hybrid version uses old _GCC_ but you can switch to a new one with `setgcc x86 gcc4` command on older stable builds and `setarch x86` on a nightly build. There are also non-hybrid variants including some other architectures, but they are claimed to be officially unsupported.
 
