@@ -2,11 +2,12 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Windows 11 (ARM64)   | Visual Studio 2022 (x86, x64, ARM64) | Compiled | Passed
-Windows 11 (ARM64)   | Visual Studio 2019 (x86, x64)        | Compiled | Passed
-Windows 11 (ARM64)   | Visual Studio 2017 (x86, x64)        | Compiled | Passed
-Windows 11 (ARM64)   | Clang 16.0.5 (x64, ARM64)            | Compiled | Passed
-Windows 11 (ARM64)   | Clang-cl 17.0.1 (x64).               | Compiled | Passed
+Windows 11 (ARM64)   | Visual Studio 2022 (ARM64)           | Compiled | Passed
+Windows 11 (ARM64)   | Clang 16.0.5 (ARM64)                 | Compiled | Passed
+Windows 10 (x64)     | Visual Studio 2019 (x86, x64)        | Compiled | Passed
+Windows 10 (x64)     | Visual Studio 2017 (x86, x64)        | Compiled | Passed
+Windows 10 (x64)     | Clang 17.0.1 (x64)                   | Compiled | Passed
+Windows 10 (x64)     | Clang-cl 18.1.6 (x64).               | Compiled | Passed
 Windows 7 SP1 (x64)  | MinGW GCC 5.3.0 (x86, x64)           | Compiled | Passed
 Windows 7 SP1 (x64)  | Clang 3.9.0 (x86, x64)               | Compiled | Passed
 Windows 7 SP1 (x64)  | Intel XE 2013 (x86, x64)             | Compiled | Passed
