@@ -135,6 +135,13 @@ You should not have any problems compiling with _Clang_.
 ### Intel
 _Intel_ C/C++ compiler was a part of the [Intel Parallel Studio (XE)](https://software.intel.com/en-us/intel-parallel-studio-xe) which is a commercial software. However, in 2021, _Intel_ announced a move to _LLVM_-based _DPC++/C++_ compiler as part of [oneAPI](https://www.intel.com/content/www/us/en/developer/tools/oneapi/overview.html) toolkit, while renaming the existing by then compilers to _classic_ versions. On some old distributions you may encounter problems with _Parallel Studio (XE)_ installation due to _wget_ security certificates check for _Intel_'s site. To fix it you can edit an installation script and pass `--no-check-certificate` option to _wget_ everywhere in the script. You should also setup `LD_LIBRARY_PATH` variable to make _Intel_ libraries available for dynamic linker to run compiled binaries, or use provided `setvars.sh` (or `vars.sh`) script with either `intel64` or `ia32` argument passed. Note that for _x86_ builds with _oneAPI_ you need to install the 32-bit version of the toolkit from the same repository. You would also need a recent _CMake_ 3.20+ version which supports _oneAPI_ compilers.
 
+Compiler| Description 
+--------|-----------
+icc     | Intel classic C compiler
+icpc    | Intel classic C++ compiler
+icx     | Intel LLVM-based (oneAPI) C compiler
+icpx    | Intel LLVM-based (oneAPI) C++ compiler     
+
 **Note**. _Intel_ has deprecated support for classic versions of the compilers, and marked them for removal since 2024. The classic compilers also do not work properly on modern _Linux_ distributions due to the [lack of compatibility maintenance](https://community.intel.com/t5/Intel-C-Compiler/ICC-17-0-4-GCC-7-glibc-2-26-error-identifier-quot-Float128-quot/td-p/1170601) with _glibc_ and _GCC_.
 
 ### XL C
