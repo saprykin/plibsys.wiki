@@ -20,7 +20,7 @@ The recommended way to manage _Android_ development is using _Android Studio_. T
 
 `sdkmanager ndk-bundle`
 
-To communicate with device or emulator (upload binaries, execute binaries, etc.) a special tool called [Android Debug Bridge](https://developer.android.com/studio/command-line/adb.html), or simply _ADB_, is used. It comes with `platform-tools` package. For emulator you need to install the package `emulator`, as well as system images you want to used with the emulator. For example, to be able to launch _x86_ emulator with _Android_ and _Google API_ version 33, install system image package `system-images;android-33;google_apis;x86`.
+To communicate with device or emulator (upload binaries, execute binaries, etc.) a special tool called [Android Debug Bridge](https://developer.android.com/studio/command-line/adb.html), or simply _ADB_, is used. It comes with `platform-tools` package. For emulator you need to install the package `emulator`, as well as system images you want to used with the emulator. For example, to be able to launch _x86_ emulator with _Android_ and _Google API_ version 33, install system image package `system-images;android-33;google_apis;x86_64`.
 
 **Note**: To have root access to the emulator, you must use `google_apis`, not the `google_apis_playstore`. You may also want to try `google_atd` version of an image as it could provide better performance when running the emulator.
 
@@ -28,7 +28,7 @@ To communicate with device or emulator (upload binaries, execute binaries, etc.)
 
 To create an emulator (or _Android Virtual Device_, _AVD_), there is a handy tool `avdmanager`. For example, to create a _Pixel 5_ emulator with previously downloaded _x86_ system image:
 
-`avdmanager create avd --abi google_apis/x86 --package "system-images;android-33;google_apis;x86" --device 28 --name "pixel_5"` 
+`avdmanager create avd --abi google_apis/x86_64 --package "system-images;android-33;google_apis;x86_64" --device 28 --name "pixel_5"` 
 
 To start emulator:
 
