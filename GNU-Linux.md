@@ -2,7 +2,7 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Fedora 40 (x64)           | PGI 24.5.0 (x64)                   | Compiled | Passed
+Rocky 8.9 (x64)           | PGI 24.5.0 (x64)                   | Compiled | Passed
 Fedora 40 (x64)           | Intel Classic 2021.10.0 (x86, x64) | Compiled | Passed
 Fedora 40 (x64)           | Intel oneAPI 2024.1.0 (x86, x64)   | Compiled | Passed
 Fedora 40 (x64)           | GCC 14.1.1 (x86, x64)              | Compiled | Passed
