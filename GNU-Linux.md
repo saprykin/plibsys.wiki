@@ -144,6 +144,8 @@ icpx    | Intel LLVM-based (oneAPI) C++ compiler
 
 **Note**. _Intel_ has deprecated support for classic versions of the compilers, and marked them for removal since 2024. The classic compilers also do not work properly on modern _Linux_ distributions due to the [lack of compatibility maintenance](https://community.intel.com/t5/Intel-C-Compiler/ICC-17-0-4-GCC-7-glibc-2-26-error-identifier-quot-Float128-quot/td-p/1170601) with _glibc_ and _GCC_. One solution to bypass this problem is to use the _classic_ compiler for the _C_ code and a new _oneAPI_ _C++_ compiler for the rest; however, their versions should match.
 
+**Note**. _Intel_ dropeed support for _32-bit_ binaries in _oneAPI_ since version 2025.0.
+
 ### XL C
 _IBM XL C_ compiler builds the library without any problem. Note that there are two versions of the _XL C_ compilers: general and thread-safe, the latter one has `_r` suffix in its name and is highly recommended to use. Note that there are multiple versions of _IBM XL _C_ compiler available: original one, Clang-based, and modernized and re-branded _IBM Open XL C_ (also Clang-based). All versions are supported.
 
