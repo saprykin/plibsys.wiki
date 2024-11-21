@@ -4,8 +4,8 @@ Version | Compilers | Status | Tests
 --------|-----------|--------|------
 10.0 (x64) | GCC 6.5.0 (x64)         | Compiled | Passed
 10.0 (x64) | GCC 7.5.0 (x64)         | Compiled | Passed
-10.0 (x64) | GCC 13.2.0 (x64)        | Compiled | Passed
-10.0 (x64) | Clang 16.0.6 (x86, x64) | Compiled | Passed
+10.0 (x64) | GCC 13.3.0 (x64)        | Compiled | Passed
+10.0 (x64) | Clang 18.1.8 (x86, x64) | Compiled | Passed
 
 ### Installation
 
