@@ -46,7 +46,7 @@ _SSH_ server can be installed through _openssh_ package from the same _CD_.
 
 ### Building CMake
 
-Now we can prepare working _CMake_. I have picked up version 2.8.12.2 (maybe 3.x branch can be also compiled, I haven't checked). The building process is a bit tricky, so you should carefully follow the steps.
+Now we can prepare working _CMake_, version 2.8.12.2 should work (maybe 3.x branch can be also compiled). The building process is a bit tricky, so you should carefully follow the steps.
 * In system header `/usr/include/unistd.h` comment out `exit()` declaration which has C++ linkage): it would be messed up with C-styled one.
 * You need to place proper `/usr/include/elf.h` header file instead of the system one which lacks several structures and definitions. You can take proper file from the [glibc](http://sourceware.org/git/?p=glibc.git;a=blob_plain;f=elf/elf.h).
 * Setup _GCC_ environment variables explicitly: set `CC` to `/usr/local/bin/gcc`, `CXX` to `/usr/local/bin/g++`, `CPP` to `/usr/local/bin/cpp`.
