@@ -2,7 +2,7 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Windows 10 (x64)   | GCC 13.2.1 (x64) | Compiled | Passed
+Windows 10 (x64)   | GCC 15.0.0 (x64) | Compiled | Passed
 
 ### About
 
