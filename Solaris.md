@@ -6,9 +6,9 @@ Version | Compilers | Status | Tests
 11.4.42 (x64)     | GCC 7.5.0 (x86, x64)    | Compiled | Passed
 11.4.42 (x64)     | Clang 11.0.0 (x86, x64) | Compiled | Passed
 11.4.42 (x64)     | ODS 12.6 (x86, x64)     | Compiled | Passed
-11.4.67 (SPARCv9) | GCC 13.2.0 (m32, m64)   | Compiled | Passed
-11.4.67 (SPARCv9) | Clang 18.1.2 (m32, m64) | Compiled | Passed
-11.4.67 (SPARCv9) | ODS 12.6 (m32, m64)     | Compiled | Passed
+11.4.74 (SPARCv9) | GCC 14.1.0 (m32, m64)   | Compiled | Passed
+11.4.74 (SPARCv9) | Clang 19.1.0 (m32, m64) | Compiled | Passed
+11.4.74 (SPARCv9) | ODS 12.6 (m32, m64)     | Compiled | Passed
 10 1/13 (SPARCv9) | GCC 4.9.2 (m32, m64)    | Compiled | Passed
 10 1/13 (SPARCv9) | OSS 12.3 (m32, m64)     | Compiled | Passed
 9 (SPARCv8)       | GCC 4.5.4 (m32)         | Compiled | Passed
