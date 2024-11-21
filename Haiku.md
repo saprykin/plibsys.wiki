@@ -2,8 +2,8 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-R1.hrev57736 (x64) | GCC 13.2.0   | Compiled | Passed
-R1.hrev57736 (x64) | Clang 17.0.6 | Compiled | Passed
+R1.hrev58344 (x64) | GCC 13.3.0   | Compiled | Passed
+R1.hrev58344 (x64) | Clang 19.1.3 | Compiled | Passed
 
 ### About
 
@@ -11,13 +11,11 @@ R1.hrev57736 (x64) | Clang 17.0.6 | Compiled | Passed
 
 ### Installation
 
-_Haiku_ is available for [download](https://download.haiku-os.org) in several variants. You should choose between stable version (R1.B4) and nightly builds (possibly unstable and broken). The latest version is highly recommended as it has significant improvements over the stable release.
+_Haiku_ is available for [download](https://download.haiku-os.org) in several variants. You should choose between stable version (R1.B5) and nightly builds (possibly unstable and broken). The latest version is highly recommended as it has significant improvements over the stable release.
 
 As _Haiku_ claims binary compatibility with _BeOS_ it is shipped in hybrid variant with both old _GCC_ 2.95.3 and a newer versions of _GCC_ (4 and above). By default the hybrid version uses old _GCC_ but you can switch to a new one with `setgcc x86 gcc4` command on older stable builds and `setarch x86` on a nightly build. There are also non-hybrid variants including some other architectures, but they are claimed to be officially unsupported.
 
 _Haiku_ has a package system for [application management](https://www.haiku-os.org/docs/userguide/en/applications.html). Older stable versions have a limited [package management](https://www.haiku-os.org/guides/daily-tasks/install-applications) support mostly using a script or zipped archives. Development version has a great package management support using [HaikuDepot](https://www.haiku-os.org/docs/userguide/en/applications/haikudepot.html) GUI application or `pkgman` command line tool, repositories provide a vast number of software, including modern versions of _GCC_, _Clang_, _CMake_.
-
-There is [bug](https://dev.haiku-os.org/ticket/12755) in readdir_r() implementation, so it is another one reason to use the latest nightly build.
 
 ### QEMU
 
