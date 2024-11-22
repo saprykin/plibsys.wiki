@@ -25,7 +25,7 @@ To build the library (as well as most of other available software) you need a _U
 * libc-devel
 * os2tk45
 
-Use Paul Smedley's [ports](http://os2ports.smedley.id.au) to get the latest versions of _CMake_ and _GCC_. A great source of software for _OS/2_ is [Hobbes](http://hobbes.nmsu.edu) archive, also. Please note, that _CMake_ is __not capable__ to run compiled tests, so use library's own script.
+Use Paul Smedley's [ports](http://os2ports.smedley.id.au) to get the latest versions of _CMake_ and _GCC_. A great source of software for _OS/2_ was [Hobbes](https://web.archive.org/web/20240415052424/https://hobbes.nmsu.edu/) archive (discontinued). Please note, that _CMake_ is __not capable__ to run compiled tests, so use library's own script.
 
 __Note:__ _OS/2_ lacks support for process-wide names semaphores, thus they are not available across it. Also memory mapping commits all the pages at the moment of allocation.
 
