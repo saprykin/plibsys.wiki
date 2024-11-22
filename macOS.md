@@ -2,12 +2,8 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Sonoma 14.0.0 (M2)        | GCC 12.3.0 (AArch64)         | Compiled | Passed
-Sonoma 14.0.0 (M2)        | Apple Clang 15.0.0 (AArch64) | Compiled | Passed
-Sonoma 14.0.0 (M2)        | Intel oneAPI 2021.9.0 (x64)  | Compiled | Passed
-High Sierra 10.13.3 (x64) | PGI 18.4 (x64)               | Compiled | Passed
-Leopard 10.5.8 (PPC32be)  | Apple GCC 4.2.1              | Compiled | Passed
-Leopard 10.5.8 (PPC32be)  | Clang 3.4.0                  | Compiled | Passed
+Sequoia 15.1.0 (M2) | GCC 14.2.0 (AArch64)         | Compiled | Passed
+Sequoia 15.1.0 (M2) | Apple Clang 16.0.0 (AArch64) | Compiled | Passed
 
 Use `DYLD_LIBRARY_PATH` variable instead of `LD_LIBRARY_PATH`.
 
