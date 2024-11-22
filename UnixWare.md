@@ -6,7 +6,7 @@ Version | Compilers | Status | Tests
 
 ### About
 
-Currently _UnixWare_ is distributed by _Xinuos_, developed by _Novell_ and _SCO_. _UnixWare_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Lot of additional software packages are available from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/uw7/Packages/) repository. I would recommend you to install at least _bash_, _tar_, _gzip_ and _openssh_ packages to make life a bit easier. _CMake_ is not available there. Many open-source packages are also available on _CD_#6 from the distribution set.
+Currently _UnixWare_ is distributed by _Xinuos_, developed by _Novell_ and _SCO_. _UnixWare_ is a closed-source shareware so you must buy a license after a trial period. You can download evaluation version (x86) from the [SCO server](http://www.sco.com/support/update/download/). This ISO is capable to run on _VMware_ (or similar virtualization platform which supports x86). Lot of additional software packages are available from the [Skunkware](ftp://ftp2.sco.com/pub/skunkware/uw7/Packages/) repository. It is recommended that you install at least _bash_, _tar_, _gzip_ and _openssh_ packages to make life a bit easier. _CMake_ is not available there. Many open-source packages are also available on _CD_#6 from the distribution set.
 
 ### Installation
 
@@ -24,7 +24,7 @@ Please note that it is recommended to use `bash` for building, especially for _G
 
 First of all, we need _GNU_ assembler and linker because native friends have some bugs and not working as expected.
 * Install latest `make` utility package from _Skunkware_ (it should be version 3.79.1).
-* Download and unpack _GNU_ [binutils](http://ftp.gnu.org/gnu/binutils/), I have used version 2.14. Build and install it using installed `make` version, the process is fast and straight forward.
+* Download and unpack _GNU_ [binutils](http://ftp.gnu.org/gnu/binutils/), version 2.14 should work. Build and install it using installed `make` version, the process is fast and straight forward.
 * You need to replace native `as` and `ld` utilities: rename them in `/usr/bin` and `/usr/ccs/bin`, then prepend _binutils_ installation binary directory to the `PATH` environment variable.
 
 ### QEMU
