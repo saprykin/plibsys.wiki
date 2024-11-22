@@ -2,15 +2,16 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Rocky 8.9 (x64)           | PGI 24.5.0 (x64)                   | Compiled | Passed
-Fedora 40 (x64)           | Intel Classic 2021.10.0 (x86, x64) | Compiled | Passed
-Fedora 40 (x64)           | Intel oneAPI 2024.1.0 (x86, x64)   | Compiled | Passed
-Fedora 40 (x64)           | GCC 14.1.1 (x86, x64)              | Compiled | Passed
-Fedora 40 (x64)           | Clang 18.1.1 (x86, x64)            | Compiled | Passed
-Fedora 40 (S390x)         | GCC 14.0.1                         | Compiled | Passed
-Fedora 40 (S390x)         | Clang 18.1.1                       | Compiled | Passed
-Fedora 40 (AArch64)       | GCC 14.0.1                         | Compiled | Passed
-Fedora 40 (AArch64)       | Clang 18.1.1                       | Compiled | Passed 
+Rocky 9.5 (x64)           | PGI 24.11.0 (x64)                  | Compiled | Passed
+Fedora 41 (x64)           | Intel Classic 2021.10.0 (x86, x64) | Compiled | Passed
+Fedora 41 (x64)           | Intel oneAPI 2025.1.0 (x64)        | Compiled | Passed
+Fedora 41 (x64)           | Intel oneAPI 2024.2.0 (x86)        | Compiled | Passed
+Fedora 41 (x64)           | GCC 14.2.1 (x86, x64)              | Compiled | Passed
+Fedora 41 (x64)           | Clang 19.1.0 (x86, x64)            | Compiled | Passed
+Fedora 41 (S390x)         | GCC 14.2.1                         | Compiled | Passed
+Fedora 41 (S390x)         | Clang 19.1.0                       | Compiled | Passed
+Fedora 41 (AArch64)       | GCC 14.2.1                         | Compiled | Passed
+Fedora 41 (AArch64)       | Clang 19.1.0                       | Compiled | Passed 
 CentOS 7 (PPC64le)        | GCC 4.8.5                          | Compiled | Passed
 CentOS 7 (PPC64le)        | XL C 16.1.1                        | Compiled | Passed
 CentOS 7 (PPC64le)        | PGI 19.10                          | Compiled | Passed
@@ -19,8 +20,8 @@ Ubuntu 22.04 (PPC64le)    | Clang 14.0.0                       | Compiled | Pass
 Ubuntu 22.04 (PPC64le)    | Open XL C 17.1.1                   | Compiled | Passed
 Debian 10.13 (MIPS64)     | GCC 8.3.0 (MIPS 64, n32)           | Compiled | Passed
 Debian 10.13 (MIPS64)     | Clang 13.0.1 (MIPS 64, n32)        | Compiled | Passed
-Debian 12.0 (LoongArch64) | GCC 13.1.0                         | Compiled | Passed
-Debian 12.0 (LoongArch64) | Clang 16.0.6                       | Compiled | Passed
+Debian 13.0 (LoongArch64) | GCC 14.2.0                         | Compiled | Passed
+Debian 13.0 (LoongArch64) | Clang 17.0.6                       | Compiled | Passed
 Ubuntu 22.04 (RISC-V64)   | GCC 11.4.0                         | Compiled | Passed
 Ubuntu 22.04 (RISC-V64)   | Clang 14.0.0                       | Compiled | Passed
 
@@ -142,7 +143,7 @@ icpc    | Intel classic C++ compiler
 icx     | Intel LLVM-based (oneAPI) C compiler
 icpx    | Intel LLVM-based (oneAPI) C++ compiler     
 
-**Note**. _Intel_ has deprecated support for classic versions of the compilers, and marked them for removal since 2024. The classic compilers also do not work properly on modern _Linux_ distributions due to the [lack of compatibility maintenance](https://community.intel.com/t5/Intel-C-Compiler/ICC-17-0-4-GCC-7-glibc-2-26-error-identifier-quot-Float128-quot/td-p/1170601) with _glibc_ and _GCC_. One solution to bypass this problem is to use the _classic_ compiler for the _C_ code and a new _oneAPI_ _C++_ compiler for the rest; however, their versions should match.
+**Note**. _Intel_ has deprecated support for classic versions of the compilers, and marked them for removal since 2024. The classic compilers also do not work properly on modern _Linux_ distributions due to the lack of compatibility maintenance with _glibc_ and _GCC_. One solution to bypass this problem is to use the _classic_ compiler for the _C_ code and a new _oneAPI_ _C++_ compiler for the rest; however, their versions should match.
 
 **Note**. _Intel_ dropeed support for _32-bit_ binaries in _oneAPI_ since version 2025.0.
 
