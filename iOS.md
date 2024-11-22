@@ -2,7 +2,7 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Xcode 15.3 | AppleClang 15.0.0 | Compiled | Not run
+Xcode 16.1 | AppleClang 16.0.0 | Compiled | Not run
 
 ### About
 
@@ -14,7 +14,7 @@ The development for _iOS_ is done using cross-compilation tools through official
 
 ### Building
 
-Newer versions of _CMake_ for _iOS_ cross-compilation are recommended. Initial (built-in) support for _iOS_ was added in _CMake_ 3.14, please refer to [documentation](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html#cross-compiling-for-ios-tvos-or-watchos).
+Newer versions of _CMake_ for _iOS_ cross-compilation are recommended. Initial (built-in) support for _iOS_ was added in _CMake_ 3.14, please refer to [documentation](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html#cross-compiling-for-ios-tvos-or-watchos). The same toolchain is capable of building for _tvOS_, _visionOS_ and _watchOS_.
 
 ### Testing
 
