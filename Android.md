@@ -2,7 +2,7 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-14.0 Upside Down Cake (AArch64) | Clang 17.0.2 | Compiled | 25/28
+13.0 Tiramusi (AArch64) | Clang 17.0.2 | Compiled | 25/28
 
 ### About
 
@@ -46,9 +46,9 @@ _CMake_ has built-in _Android_ cross-compilation support since version 3.7, howe
 
 In order to properly configure project with _CMake_ for _Android_, you must pass appropriate parameters to specify target _ABI_, platform, device, etc. Refer to a detailed [description](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html#cross-compiling-for-android) of _CMake_ cross-compiling options for _Android_. [Here](https://developer.android.com/ndk/guides/cmake.html) is a description of supported architectures, platforms and other parameters you may pass. Please note, that some parameters (in the latter case) are specific only for _CMake_ builds inside _Android Studio_. 
 
-Here is an example of how to configure the library for _x86_ emulator with _API_ level 33 (_Tiramisu_ 13.0):
+Here is an example of how to configure the library for _x86_64_ emulator with _API_ level 33 (_Tiramisu_ 13.0):
 
-`cmake -DCMAKE_SYSTEM_NAME=Android -DCMAKE_SYSTEM_VERSION=33 -DCMAKE_ANDROID_ARCH_ABI=x86 -DCMAKE_ANDROID_NDK=<path_to_andorid_ndk_dir> <path_to_library_sources>`
+`cmake -DCMAKE_SYSTEM_NAME=Android -DCMAKE_SYSTEM_VERSION=33 -DCMAKE_ANDROID_ARCH_ABI=x86_64 -DCMAKE_ANDROID_NDK=<path_to_andorid_ndk_dir> <path_to_library_sources>`
 
 You can switch between _GCC_ and _Clang_ compiler, however, availability depends on the host system. Use `-DCMAKE_ANDROID_NDK_TOOLCHAIN_VERSION=clang` to switch to _Clang_ (you may also specify version using values like `clang<major>.<minor>`). For _GCC_ you just specify a version in format `<major>.<minor>`.
 
