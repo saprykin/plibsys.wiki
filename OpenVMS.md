@@ -36,7 +36,7 @@ Though _OpenVMS_ starting from version 8.4 has support for _POSIX_ and _System V
 Refer to [build instructions](https://github.com/saprykin/plibsys/tree/master/platforms/vms-general/README.md) for detailed information about building the library on _OpenVMS_.
 
 ### Community license
-_VMS Software_ provides a community license for the _x86-64_ port, which includes a _VMDK_ image for virtual machines. One should refer to [installation guide](https://docs.vmssoftware.com/vsi-openvms-x86-64-v922-installation-guide/) in order to start using the image. It is important to properly configure a terminal emulator like _Putty_, refer to the tips given in [OpenVMS Boot Manager User Guide](https://docs.vmssoftware.com/docs/vsi-openvms-x86-64-boot-manager-user-guide-921.pdf).
+_VMS Software_ provides a community license for the _x86-64_ port, which includes a _VMDK_ image for virtual machines. One should refer to [installation guide](https://docs.vmssoftware.com/vsi-openvms-x86-64-v922-installation-guide/) in order to start using the image. It is important to properly configure a terminal emulator like _Putty_, refer to the tips given in [OpenVMS Boot Manager User Guide](https://docs.vmssoftware.com/docs/vsi-openvms-x86-64-boot-manager-user-guide-921.pdf). When using _VirtualBox_ on _Windows_, make sure do [disable Hyper-V](https://wiki.vmssoftware.com/Windows_host_compatibility_settings_for_OpenVMS_on_x86_VirtualBox_guests) completely if there are any issues with the XSAVE instruction.
 
 ## References
 * [HoffmanLabs](https://web.archive.org/web/20111025161151/http://labs.hoffmanlabs.com/tracker) is one of the best sources of information about OpenVMS.
