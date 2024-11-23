@@ -42,7 +42,7 @@ _VMS Software_ provides a community license for the _x86-64_ port, which include
 * [HoffmanLabs](https://web.archive.org/web/20111025161151/http://labs.hoffmanlabs.com/tracker) is one of the best sources of information about OpenVMS.
 * [OpenVMS Hobbyist Portal](https://www.openvmshobbyist.com/) where you can find help and lot of people with _OpenVMS_ experience.
 * [comp.os.vms](https://groups.google.com/forum/#!forum/comp.os.vms) group to ask questions and discuss everything related to _OpenVMS_.
-* [HoffmanLabs FAQ](https://www.hoffmanlabs.com/vmsfaq/) is one of the best and comprehensive FAQs.
+* [HoffmanLabs FAQ](https://web.archive.org/web/20220428210058/https://www.hoffmanlabs.com/vmsfaq/) is one of the best and most comprehensive FAQs.
 * [Commands FAQ](https://www.antapex.org/vms.txt) is an easy starting point for new _OpenVMS_ users.
 * [An OpenVMS Programming FAQ](https://web.archive.org/web/20160527212728/http://vms.pdv-systeme.de/users/martinv/VMS_Programming_FAQ.html)
 * [OpenVMS: VAX + AXP + IA64](https://neilrieck.net/links/openvms_resources.html) contains a lot of information about _OpenVMS_ and historical aspects of its development.
