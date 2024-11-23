@@ -2,7 +2,7 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-13.0 Tiramusi (AArch64) | Clang 17.0.2 | Compiled | 25/28
+13.0 Tiramusi (x64) | Clang 17.0.2 | Compiled | 25/28
 
 ### About
 
