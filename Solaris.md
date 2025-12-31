@@ -3,7 +3,6 @@
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
 11.4.81 (x64)     | GCC 14.2.0 (x86, x64)   | Compiled | Passed
-11.4.81 (x64)     | GCC 7.5.0 (x86, x64)    | Compiled | Passed
 11.4.81 (x64)     | Clang 19.1.7 (x86, x64) | Compiled | Passed
 11.4.81 (x64)     | ODS 12.6 (x86, x64)     | Compiled | Passed
 11.4.74 (SPARCv9) | GCC 14.1.0 (m32, m64)   | Compiled | Passed
