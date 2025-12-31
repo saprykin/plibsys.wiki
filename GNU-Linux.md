@@ -2,12 +2,12 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Rocky 9.5 (x64)           | PGI 24.11.0 (x64)                  | Compiled | Passed
-Fedora 41 (x64)           | Intel Classic 2021.10.0 (x86, x64) | Compiled | Passed
-Fedora 41 (x64)           | Intel oneAPI 2025.1.0 (x64)        | Compiled | Passed
-Fedora 41 (x64)           | Intel oneAPI 2024.2.0 (x86)        | Compiled | Passed
-Fedora 41 (x64)           | GCC 14.2.1 (x86, x64)              | Compiled | Passed
-Fedora 41 (x64)           | Clang 19.1.0 (x86, x64)            | Compiled | Passed
+Rocky 9.7 (x64)           | PGI 25.11.0 (x64)                  | Compiled | Passed
+Fedora 43 (x64)           | Intel Classic 2021.10.0 (x86, x64) | Compiled | Passed
+Fedora 43 (x64)           | Intel oneAPI 2025.3.1 (x64)        | Compiled | Passed
+Fedora 43 (x64)           | Intel oneAPI 2024.2.0 (x86)        | Compiled | Passed
+Fedora 43 (x64)           | GCC 15.2.1 (x86, x64)              | Compiled | Passed
+Fedora 43 (x64)           | Clang 21.1.7 (x86, x64)            | Compiled | Passed
 Fedora 41 (S390x)         | GCC 14.2.1                         | Compiled | Passed
 Fedora 41 (S390x)         | Clang 19.1.0                       | Compiled | Passed
 Fedora 41 (AArch64)       | GCC 14.2.1                         | Compiled | Passed
