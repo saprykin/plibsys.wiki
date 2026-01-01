@@ -10,8 +10,8 @@ Fedora 43 (x64)           | GCC 15.2.1 (x86, x64)              | Compiled | Pass
 Fedora 43 (x64)           | Clang 21.1.7 (x86, x64)            | Compiled | Passed
 Fedora 41 (S390x)         | GCC 14.2.1                         | Compiled | Passed
 Fedora 41 (S390x)         | Clang 19.1.0                       | Compiled | Passed
-Fedora 41 (AArch64)       | GCC 14.2.1                         | Compiled | Passed
-Fedora 41 (AArch64)       | Clang 19.1.0                       | Compiled | Passed 
+Fedora 43 (AArch64)       | GCC 15.2.1                         | Compiled | Passed
+Fedora 43 (AArch64)       | Clang 21.1.7                       | Compiled | Passed 
 CentOS 7 (PPC64le)        | GCC 4.8.5                          | Compiled | Passed
 CentOS 7 (PPC64le)        | XL C 16.1.1                        | Compiled | Passed
 CentOS 7 (PPC64le)        | PGI 19.10                          | Compiled | Passed
