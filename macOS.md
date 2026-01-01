@@ -2,8 +2,8 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Sequoia 15.1.0 (M2) | GCC 14.2.0 (AArch64)         | Compiled | Passed
-Sequoia 15.1.0 (M2) | Apple Clang 16.0.0 (AArch64) | Compiled | Passed
+Tahoe 26.2.0 (M4) | GCC 15.2.0 (AArch64)         | Compiled | Passed
+Tahoe 26.2.0 (M4) | Apple Clang 17.0.0 (AArch64) | Compiled | Passed
 
 Use `DYLD_LIBRARY_PATH` variable instead of `LD_LIBRARY_PATH`.
 
