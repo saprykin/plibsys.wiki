@@ -5,6 +5,7 @@ Version | Compilers | Status | Tests
 Windows 11 (ARM64)   | Visual Studio 2022 (ARM64)           | Compiled | Passed
 Windows 11 (ARM64)   | Clang 18.1.8 (ARM64)                 | Compiled | Passed
 Windows 11 (ARM64)   | Clang-cl 19.1.0 (ARM64)              | Compiled | Passed
+Windows 10 (x64)     | Visual Studio 2026 (x86, x64)        | Compiled | Passed
 Windows 10 (x64)     | Visual Studio 2022 (x86, x64)        | Compiled | Passed
 Windows 10 (x64)     | Visual Studio 2019 (x86, x64)        | Compiled | Passed
 Windows 10 (x64)     | Visual Studio 2017 (x86, x64)        | Compiled | Passed
