@@ -2,15 +2,14 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Windows 10 (MSYS)       | GCC 13.3.0 (x64)       | Compiled | 25/28
-Windows 10 (UCRT64)     | GCC 14.2.0 (x64)       | Compiled | Passed
-Windows 10 (CLANG32)    | Clang 19.1.3 (x86)     | Compiled | Passed
-Windows 10 (CLANG64)    | Clang 19.1.3 (x64)     | Compiled | Passed
-Windows 11 (CLANGARM64) | Clang 18.1.6 (AArch64) | Compiled | Passed
-Windows 10 (MINGW32)    | GCC 14.2.0 (x86)       | Compiled | Passed
-Windows 10 (MINGW32)    | Clang 19.1.3 (x86)     | Compiled | Passed
-Windows 10 (MINGW64)    | GCC 14.2.0 (x64)       | Compiled | Passed
-Windows 10 (MINGW64)    | Clang 19.1.3 (x64)     | Compiled | Passed
+Windows 10 (MSYS)       | GCC 15.2.0 (x64)       | Compiled | 25/28
+Windows 10 (UCRT64)     | GCC 15.2.0 (x64)       | Compiled | Passed
+Windows 10 (CLANG64)    | Clang 21.1.8 (x64)     | Compiled | Passed
+Windows 11 (CLANGARM64) | Clang 21.1.1 (AArch64) | Compiled | Passed
+Windows 10 (MINGW32)    | GCC 15.2.0 (x86)       | Compiled | Passed
+Windows 10 (MINGW32)    | Clang 21.1.8 (x86)     | Compiled | Passed
+Windows 10 (MINGW64)    | GCC 15.2.0 (x64)       | Compiled | Passed
+Windows 10 (MINGW64)    | Clang 21.1.8 (x64)     | Compiled | Passed
 
 ### About
 
