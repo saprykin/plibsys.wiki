@@ -8,8 +8,8 @@ Windows 11 (ARM64)   | Clang-cl 19.1.0 (ARM64)              | Compiled | Passed
 Windows 10 (x64)     | Visual Studio 2022 (x86, x64)        | Compiled | Passed
 Windows 10 (x64)     | Visual Studio 2019 (x86, x64)        | Compiled | Passed
 Windows 10 (x64)     | Visual Studio 2017 (x86, x64)        | Compiled | Passed
-Windows 10 (x64)     | Clang 20.1.8 (x64)                   | Compiled | Passed
-Windows 10 (x64)     | Clang-cl 19.1.3 (x64)                | Compiled | Passed
+Windows 10 (x64)     | Clang 21.1.8 (x64)                   | Compiled | Passed
+Windows 10 (x64)     | Clang-cl 20.1.8 (x64)                | Compiled | Passed
 Windows XP SP3 (x86) | Visual Studio 2015 (x86)             | Compiled | Passed
 Windows XP SP3 (x86) | Borland 5.82 (x86)                   | Compiled | Passed
 Windows XP SP3 (x86) | Open Watcom 1.9 (x86)                | Compiled | Passed
