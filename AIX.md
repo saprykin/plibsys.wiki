@@ -2,7 +2,7 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-7.3.0 (PPC64be) | GCC 10.3.0 (PPC32, PPC64)       | Compiled | Passed
+7.3.0 (PPC64be) | GCC 13.3.0 (PPC32, PPC64)       | Compiled | Passed
 7.3.0 (PPC64be) | Open XL C 17.1.1 (PPC32, PPC64) | Compiled | Passed
 
 _AIX_ is a UNIX-like proprietary _IBM_'s operating system. Usually you can get it only with the hardware from _IBM_.
