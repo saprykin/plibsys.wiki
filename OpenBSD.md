@@ -2,8 +2,8 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-7.8 (x64) | GCC 11.2.0 (x64)   | Compiled | Passed
-7.8 (x64) | Clang 19.1.7 (x64) | Compiled | Passed
+8.0 (x64) | GCC 16.1.0 (x64)   | Compiled | Passed
+8.0 (x64) | Clang 22.1.6 (x64) | Compiled | Passed
 
 ### Installation
 
