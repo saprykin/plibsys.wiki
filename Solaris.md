@@ -2,12 +2,12 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-11.4.81 (x64)     | GCC 14.2.0 (x86, x64)   | Compiled | Passed
-11.4.81 (x64)     | Clang 19.1.7 (x86, x64) | Compiled | Passed
-11.4.81 (x64)     | ODS 12.6 (x86, x64)     | Compiled | Passed
-11.4.74 (SPARCv9) | GCC 14.1.0 (m32, m64)   | Compiled | Passed
-11.4.74 (SPARCv9) | Clang 19.1.0 (m32, m64) | Compiled | Passed
-11.4.74 (SPARCv9) | ODS 12.6 (m32, m64)     | Compiled | Passed
+11.4.90 (x64)     | GCC 15.2.0 (x86, x64)   | Compiled | Passed
+11.4.90 (x64)     | Clang 21.1.0 (x86, x64) | Compiled | Passed
+11.4.90 (x64)     | ODS 12.6 (x86, x64)     | Compiled | Passed
+11.4.97 (SPARCv9) | GCC 16.1.0 (m32, m64)   | Compiled | Passed
+11.4.97 (SPARCv9) | Clang 23.1.0 (m32, m64) | Compiled | Passed
+11.4.97 (SPARCv9) | ODS 12.6 (m32, m64)     | Compiled | Passed
 10 1/13 (SPARCv9) | GCC 5.5.0 (m32, m64)    | Compiled | Passed
 10 1/13 (SPARCv9) | OSS 12.6 (m32, m64)     | Compiled | Passed
 10 1/13 (SPARCv9) | SunPro 5.9 (m32, m64)   | Compiled | Passed
