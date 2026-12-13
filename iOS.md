@@ -2,7 +2,7 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Xcode 16.1 | AppleClang 16.0.0 | Compiled | Not run
+Xcode 27.2 | AppleClang 21.0.0 | Compiled | Not run
 
 ### About
 
