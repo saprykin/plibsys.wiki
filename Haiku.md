@@ -2,8 +2,8 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-R1.hrev59256 (x64) | GCC 13.3.0   | Compiled | Passed
-R1.hrev59256 (x64) | Clang 21.1.8 | Compiled | Passed
+R1.hrev60623 (x64) | GCC 15.3.0   | Compiled | Passed
+R1.hrev60623 (x64) | Clang 23.1.6 | Compiled | Passed
 
 ### About
 
