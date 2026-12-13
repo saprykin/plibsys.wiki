@@ -2,8 +2,8 @@
 
 Version | Compilers | Status | Tests
 --------|-----------|--------|------
-Tahoe 26.2.0 (M4) | GCC 15.2.0 (AArch64)         | Compiled | Passed
-Tahoe 26.2.0 (M4) | Apple Clang 17.0.0 (AArch64) | Compiled | Passed
+Golden Gate 27.2.1 (M4) | GCC 16.2.0 (AArch64)         | Compiled | Passed
+Golden Gate 27.2.1 (M4) | Apple Clang 21.0.0 (AArch64) | Compiled | Passed
 
 Use `DYLD_LIBRARY_PATH` variable instead of `LD_LIBRARY_PATH`.
 
